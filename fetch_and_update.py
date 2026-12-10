@@ -73,7 +73,6 @@ NSE_INDEX_FILES = {
     "Nifty Services Sector": "ind_niftyservicelist.csv",
 }
 
-
 def load_status():
     if STATUS_FILE.exists():
         try:
@@ -83,30 +82,23 @@ def load_status():
             pass
     return {"NSE": {}, "US": {}}
 
-
 def save_status(status_obj):
     with open(STATUS_FILE, "w", encoding="utf-8") as f:
         json.dump(status_obj, f, indent=2)
 
-
-def get_expected_trading_date(market: str) -> str:
-    """Returns expected latest trading date string (YYYY-MM-DD) for NSE (IST) or US (EST)."""
+def get_expected_trading_date(market):
     now_utc = datetime.now(timezone.utc)
     if market == "NSE":
         local_now = now_utc + timedelta(hours=5, minutes=30)
-        # Before 3:30 PM IST, expected latest close is previous trading day
         if local_now.hour < 15 or (local_now.hour == 15 and local_now.minute < 30):
             local_now -= timedelta(days=1)
     else:
         local_now = now_utc - timedelta(hours=5)
-        # Before 4:00 PM EST, expected latest close is previous trading day
         if local_now.hour < 16:
             local_now -= timedelta(days=1)
-
     while local_now.weekday() >= 5:
         local_now -= timedelta(days=1)
     return local_now.strftime("%Y-%m-%d")
-
 
 def fetch_csv_with_cache(url, cache_name, headers=None):
     cache_path = CACHE_DIR / cache_name
@@ -125,11 +117,9 @@ def fetch_csv_with_cache(url, cache_name, headers=None):
         print(f"[WARN] Could not fetch {cache_name}: {exc}")
         return pd.DataFrame()
 
-
 def build_nse_hierarchy_and_shares():
     print("--- [NSE] Checking Index Constituents & 4-Tier Hierarchy ---")
     tier_cache_path = DATA_DIR / "nse_hierarchy.json"
-    # Only refresh constituent lists once per day to keep hourly retries fast
     if tier_cache_path.exists():
         with open(tier_cache_path, "r", encoding="utf-8") as f:
             cached = json.load(f)
@@ -227,7 +217,6 @@ def build_nse_hierarchy_and_shares():
         json.dump(hierarchy_payload, f, indent=2)
     return hierarchy_payload
 
-
 def download_nse_bhavcopy_for_date(dt, session):
     ddmmyyyy = dt.strftime("%d%m%Y")
     url = f"https://nseindia.com_{ddmmyyyy}.csv"
@@ -241,91 +230,97 @@ def download_nse_bhavcopy_for_date(dt, session):
                 return pd.DataFrame()
             out = pd.DataFrame()
             out["date"] = pd.to_datetime(dt.strftime("%Y-%m-%d"))
-out["symbol"] = df["SYMBOL"].astype(str).str.strip()
-out["close"] = pd.to_numeric(df["CLOSE_PRICE"], errors="coerce").astype("float32")
-out["volume"] = pd.to_numeric(df["TTL_TRD_QNTY"], errors="coerce").fillna(0).astype("float32")
-turnover_lacs = pd.to_numeric(df["TURNOVER_LACS"], errors="coerce").fillna(0)
-out["traded_val_cr"] = (turnover_lacs / 100.0).astype("float32")
-deliv_qty = pd.to_numeric(df["DELIV_QTY"], errors="coerce").fillna(0)
-out["deliv_qty"] = deliv_qty.astype("float32")
-out["deliv_val_cr"] = ((deliv_qty * out["close"]) / 1e7).astype("float32")
-out["deliv_pct"] = pd.to_numeric(df["DELIV_PER"], errors="coerce").fillna(0).astype("float32")
-return out.dropna(subset=["close"])
-except Exception:
-pass
-return pd.DataFrame()
+            out["symbol"] = df["SYMBOL"].astype(str).str.strip()
+            out["close"] = pd.to_numeric(df["CLOSE_PRICE"], errors="coerce").astype("float32")
+            out["volume"] = pd.to_numeric(df["TTL_TRD_QNTY"], errors="coerce").fillna(0).astype("float32")
+            turnover_lacs = pd.to_numeric(df["TURNOVER_LACS"], errors="coerce").fillna(0)
+            out["traded_val_cr"] = (turnover_lacs / 100.0).astype("float32")
+            deliv_qty = pd.to_numeric(df["DELIV_QTY"], errors="coerce").fillna(0)
+            out["deliv_qty"] = deliv_qty.astype("float32")
+            out["deliv_val_cr"] = ((deliv_qty * out["close"]) / 1e7).astype("float32")
+            out["deliv_pct"] = pd.to_numeric(df["DELIV_PER"], errors="coerce").fillna(0).astype("float32")
+            return out.dropna(subset=["close"])
+    except Exception as exc:
+        print(f"[WARN] Bhavcopy error {ddmmyyyy}: {exc}")
+    return pd.DataFrame()
+
 def update_nse_daily_data(hierarchy, status_obj):
-expected_dt = get_expected_trading_date("NSE")
-parquet_path = DATA_DIR / "nse_daily.parquet"
-existing_df = pd.read_parquet(parquet_path) if parquet_path.exists() else pd.DataFrame()
-if not existing_df.empty:
-existing_df["date"] = pd.to_datetime(existing_df["date"])
-latest_saved = existing_df["date"].max().strftime("%Y-%m-%d")
-if latest_saved >= expected_dt:
-print(f"[NSE] Already up to date ({latest_saved}). Skipping.")
-status_obj["NSE"] = {
-"is_latest": True,
-"latest_data_date": latest_saved,
-"expected_date": expected_dt,
-"message": f"NSE data is up to date ({latest_saved}).",
-"checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-}
-return
-start_date = existing_df["date"].max().to_pydatetime() + timedelta(days=1)
-else:
-latest_saved = "None"
-start_date = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=365 * BACKFILL_YEARS)
-end_date = datetime.now(timezone.utc).replace(tzinfo=None)
-session = requests.Session()
-try:
-session.get("nseindia.com", headers=NSE_HEADERS, timeout=10)
-except Exception:
-pass
-new_frames = []
-cur = start_date
-days_checked = 0
-while cur.date() <= end_date.date():
-if cur.weekday() < 5:
-day_df = download_nse_bhavcopy_for_date(cur, session)
-if not day_df.empty:
-new_frames.append(day_df)
-print(f"[NSE] Fetched {cur.strftime('%Y-%m-%d')} ({len(day_df)} stocks)")
-days_checked += 1
-if days_checked % 15 == 0:
-time.sleep(1.0)
-cur += timedelta(days=1)
-if new_frames:
-added_df = pd.concat(new_frames, ignore_index=True)
-shares_map = {k: v.get("shares", 0.0) for k, v in hierarchy["stocks"].items()}
-added_df["mcap_cr"] = ((added_df["symbol"].map(shares_map).fillna(0.0) * added_df["close"]) / 1e7).astype("float32")
-if not existing_df.empty:
-combined = pd.concat([existing_df, added_df], ignore_index=True)
-combined = combined.drop_duplicates(subset=["date", "symbol"], keep="last")
-else:
-combined = added_df
-cutoff = pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
-combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
-combined.to_parquet(parquet_path, index=False, compression="snappy")
-latest_saved = combined["date"].max().strftime("%Y-%m-%d")
-is_latest = latest_saved >= expected_dt
-msg = (
-f"NSE data is up to date ({latest_saved})."
-if is_latest
-else f"Today's/latest NSE data ({expected_dt}) not updated yet. Showing data up to {latest_saved}. Will retry automatically every hour."
-)
-print(f"[NSE STATUS] {msg}")
-status_obj["NSE"] = {
-"is_latest": is_latest,
-"latest_data_date": latest_saved,
-"expected_date": expected_dt,
-"message": msg,
-"checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-}
+    expected_dt = get_expected_trading_date("NSE")
+    parquet_path = DATA_DIR / "nse_daily.parquet"
+    existing_df = pd.read_parquet(parquet_path) if parquet_path.exists() else pd.DataFrame()
+
+    if not existing_df.empty:
+        existing_df["date"] = pd.to_datetime(existing_df["date"])
+        latest_saved = existing_df["date"].max().strftime("%Y-%m-%d")
+        if latest_saved >= expected_dt:
+            print(f"[NSE] Already up to date ({latest_saved}). Skipping.")
+            status_obj["NSE"] = {
+                "is_latest": True,
+                "latest_data_date": latest_saved,
+                "expected_date": expected_dt,
+                "message": f"NSE data is up to date ({latest_saved}).",
+                "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+            }
+            return
+        start_date = existing_df["date"].max().to_pydatetime() + timedelta(days=1)
+    else:
+        latest_saved = "None"
+        start_date = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=365 * BACKFILL_YEARS)
+
+    end_date = datetime.now(timezone.utc).replace(tzinfo=None)
+    session = requests.Session()
+    try:
+        session.get("https://nseindia.com", headers=NSE_HEADERS, timeout=10)
+    except Exception:
+        pass
+
+    new_frames = []
+    cur = start_date
+    days_checked = 0
+    while cur.date() <= end_date.date():
+        if cur.weekday() < 5:
+            day_df = download_nse_bhavcopy_for_date(cur, session)
+            if not day_df.empty:
+                new_frames.append(day_df)
+                print(f"[NSE] Fetched {cur.strftime('%Y-%m-%d')} ({len(day_df)} stocks)")
+            days_checked += 1
+            if days_checked % 15 == 0:
+                time.sleep(1.0)
+        cur += timedelta(days=1)
+
+    if new_frames:
+        added_df = pd.concat(new_frames, ignore_index=True)
+        shares_map = {k: v.get("shares", 0.0) for k, v in hierarchy["stocks"].items()}
+        added_df["mcap_cr"] = ((added_df["symbol"].map(shares_map).fillna(0.0) * added_df["close"]) / 1e7).astype("float32")
+        if not existing_df.empty:
+            combined = pd.concat([existing_df, added_df], ignore_index=True)
+            combined = combined.drop_duplicates(subset=["date", "symbol"], keep="last")
+        else:
+            combined = added_df
+        cutoff = pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
+        combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
+        combined.to_parquet(parquet_path, index=False, compression="snappy")
+        latest_saved = combined["date"].max().strftime("%Y-%m-%d")
+
+    is_latest = latest_saved >= expected_dt
+    msg = (
+        f"NSE data is up to date ({latest_saved})."
+        if is_latest
+        else f"Today's/latest NSE data ({expected_dt}) not updated yet. Showing data up to {latest_saved}. Will retry automatically every hour."
+    )
+    print(f"[NSE STATUS] {msg}")
+    status_obj["NSE"] = {
+        "is_latest": is_latest,
+        "latest_data_date": latest_saved,
+        "expected_date": expected_dt,
+        "message": msg,
+        "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    }
 
 def fetch_all_us_stocks_master():
     cache_path = CACHE_DIR / "us_all_screener.csv"
     try:
-        url = "https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=25000&offset=0&download=true"
+        url = "https://nasdaq.com"
         resp = requests.get(url, headers=US_HEADERS, timeout=25)
         resp.raise_for_status()
         rows = resp.json().get("data", {}).get("rows", [])
@@ -340,7 +335,7 @@ def fetch_all_us_stocks_master():
         return pd.read_csv(cache_path)
 
     frames = []
-    base_dir = "https://www.nasdaqtrader.com/dynamic/SymDir/"
+    base_dir = "https://nasdaqtrader.com"
     for fname, exch in [("nasdaqlisted.txt", "NASDAQ"), ("otherlisted.txt", "NYSE")]:
         try:
             r = requests.get(base_dir + fname, timeout=20)
@@ -361,7 +356,6 @@ def fetch_all_us_stocks_master():
         except Exception:
             pass
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
-
 
 def build_us_hierarchy_and_update(status_obj):
     expected_dt = get_expected_trading_date("US")
@@ -388,7 +382,7 @@ def build_us_hierarchy_and_update(status_obj):
     print("--- [US] Fetching Full NYSE + NASDAQ + AMEX Universe ---")
     master_df = fetch_all_us_stocks_master()
     if master_df.empty:
-        msg = f"Today's/latest US data ({expected_dt}) not updated yet (directory fetch failed). Showing up to {latest_saved}."
+        msg = f"Today's/latest US data ({expected_dt}) not updated yet. Showing up to {latest_saved}."
         status_obj["US"] = {"is_latest": False, "latest_data_date": latest_saved, "expected_date": expected_dt, "message": msg}
         return
 
@@ -408,7 +402,7 @@ def build_us_hierarchy_and_update(status_obj):
 
     gics_lookup = {}
     try:
-        sp500_df = pd.read_html("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies")[0]
+        sp500_df = pd.read_html("https://wikipedia.org")[0]
         sp500_df["yf_symbol"] = sp500_df["Symbol"].astype(str).str.replace(".", "-", regex=False).str.strip()
         indices_map["S&P 500"] = sorted(sp500_df["yf_symbol"].tolist())
         for _, r in sp500_df.iterrows():
@@ -420,7 +414,7 @@ def build_us_hierarchy_and_update(status_obj):
         pass
 
     try:
-        ndx_tables = pd.read_html("https://en.wikipedia.org/wiki/Nasdaq-100")
+        ndx_tables = pd.read_html("https://wikipedia.org")
         ndx_df = next((t for t in ndx_tables if "Ticker" in t.columns or "Symbol" in t.columns), pd.DataFrame())
         if not ndx_df.empty:
             col = "Ticker" if "Ticker" in ndx_df.columns else "Symbol"
@@ -429,7 +423,7 @@ def build_us_hierarchy_and_update(status_obj):
         pass
 
     try:
-        dow_tables = pd.read_html("https://en.wikipedia.org/wiki/Dow_Jones_Industrial_Average")
+        dow_tables = pd.read_html("https://wikipedia.org")
         dow_df = next((t for t in dow_tables if "Symbol" in t.columns), pd.DataFrame())
         if not dow_df.empty:
             indices_map["Dow Jones 30"] = sorted(dow_df["Symbol"].astype(str).str.replace(".", "-", regex=False).str.strip().tolist())
@@ -548,37 +542,39 @@ def build_us_hierarchy_and_update(status_obj):
         time.sleep(1.0)
 
     if records:
-      added_df = pd.concat(records, ignore_index=True)
-if not existing_df.empty:
-combined = pd.concat([existing_df, added_df], ignore_index=True)
-combined = combined.drop_duplicates(subset=["date", "symbol"], keep="last")
-else:
-combined = added_df
-cutoff = pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
-combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
-combined.to_parquet(us_parquet_path, index=False, compression="snappy")
-latest_saved = combined["date"].max().strftime("%Y-%m-%d")
-is_latest = latest_saved >= expected_dt
-msg = (
-f"US market data is up to date ({latest_saved})."
-if is_latest
-else f"Today's/latest US market data ({expected_dt}) not updated yet. Showing data up to {latest_saved}. Will retry automatically every hour."
-)
-print(f"[US STATUS] {msg}")
-status_obj["US"] = {
-"is_latest": is_latest,
-"latest_data_date": latest_saved,
-"expected_date": expected_dt,
-"message": msg,
-"checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-}
-if name == "main":
-status = load_status()
-if TARGET_MARKET in ("ALL", "NSE"):
-nse_hier = build_nse_hierarchy_and_shares()
-update_nse_daily_data(nse_hier, status)
-if TARGET_MARKET in ("ALL", "US"):
-build_us_hierarchy_and_update(status)
-save_status(status)
-print("=== Data Pipeline Completed ===")
-      
+        added_df = pd.concat(records, ignore_index=True)
+        if not existing_df.empty:
+            combined = pd.concat([existing_df, added_df], ignore_index=True)
+            combined = combined.drop_duplicates(subset=["date", "symbol"], keep="last")
+        else:
+            combined = added_df
+        cutoff = pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
+        combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
+        combined.to_parquet(us_parquet_path, index=False, compression="snappy")
+        latest_saved = combined["date"].max().strftime("%Y-%m-%d")
+
+    is_latest = latest_saved >= expected_dt
+    msg = (
+        f"US market data is up to date ({latest_saved})."
+        if is_latest
+        else f"Today's/latest US market data ({expected_dt}) not updated yet. Showing data up to {latest_saved}. Will retry automatically every hour."
+    )
+    print(f"[US STATUS] {msg}")
+    status_obj["US"] = {
+        "is_latest": is_latest,
+        "latest_data_date": latest_saved,
+        "expected_date": expected_dt,
+        "message": msg,
+        "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    }
+
+if __name__ == "__main__":
+    status = load_status()
+    if TARGET_MARKET in ("ALL", "NSE"):
+        nse_hier = build_nse_hierarchy_and_shares()
+        update_nse_daily_data(nse_hier, status)
+    if TARGET_MARKET in ("ALL", "US"):
+        build_us_hierarchy_and_update(status)
+    save_status(status)
+    print("=== Data Pipeline Completed ===")
+    1
