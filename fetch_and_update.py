@@ -117,6 +117,7 @@ def fetch_csv_with_cache(url, cache_name, headers=None):
         print(f"[WARN] Could not fetch {cache_name}: {exc}")
         return pd.DataFrame()
 
+
 def build_nse_hierarchy_and_shares():
     print("--- [NSE] Checking Index Constituents & 4-Tier Hierarchy ---")
     tier_cache_path = DATA_DIR / "nse_hierarchy.json"
@@ -218,6 +219,7 @@ def build_nse_hierarchy_and_shares():
         json.dump(hierarchy_payload, f, indent=2)
     return hierarchy_payload
 
+
 def download_nse_bhavcopy_for_date(dt, session):
     ddmmyyyy = dt.strftime("%d%m%Y")
     url = "https://nseindia.com" + f"/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
@@ -276,7 +278,7 @@ def update_nse_daily_data(hierarchy, status_obj):
     except Exception:
         pass
 
-    new_frames = []
+    new_frames = list()
     cur = start_date
     days_checked = 0
     while cur.date() <= end_date.date():
@@ -284,15 +286,58 @@ def update_nse_daily_data(hierarchy, status_obj):
             day_df = download_nse_bhavcopy_for_date(cur, session)
             if not day_df.empty:
                 new_frames.append(day_df)
-                print(f"[NSE] Fetched {cur.strftime('%Y-%m-%d')} ({len(day_df)} stocks)")
             days_checked += 1
+            if days_checked >= 5 and len(new_frames) == 0:
+                print("[NSE] Direct Bhavcopy blocked on cloud IP; switching to batch .NS feed...")
+                break
             if days_checked % 15 == 0:
                 time.sleep(1.0)
         cur += timedelta(days=1)
 
+    shares_map = {k: v.get("shares", 0.0) for k, v in hierarchy["stocks"].items()}
+
+    if not new_frames:
+        all_nse_syms = sorted(hierarchy["stocks"].keys())
+        period = "7d" if not existing_df.empty else f"{BACKFILL_YEARS}y"
+        print(f"[NSE] Downloading {period} batch history for {len(all_nse_syms)} NSE stocks...")
+        chunk_size = 400
+        for idx in range(0, len(all_nse_syms), chunk_size):
+            chunk = all_nse_syms[idx : idx + chunk_size]
+            yf_tickers = [f"{s}.NS" for s in chunk]
+            try:
+                raw = yf.download(
+                    yf_tickers,
+                    period=period,
+                    interval="1d",
+                    group_by="ticker",
+                    auto_adjust=True,
+                    threads=True,
+                    progress=False,
+                )
+                for sym, ytk in zip(chunk, yf_tickers):
+                    try:
+                        sub = raw[ytk].dropna(subset=["Close"]) if len(yf_tickers) > 1 else raw.dropna(subset=["Close"])
+                        if sub.empty:
+                            continue
+                        df_s = pd.DataFrame({
+                            "date": pd.to_datetime(sub.index).tz_localize(None),
+                            "symbol": sym,
+                            "close": sub["Close"].values.astype("float32"),
+                            "volume": sub["Volume"].fillna(0).values.astype("float32"),
+                        })
+                        df_s["traded_val_cr"] = ((df_s["close"] * df_s["volume"]) / 1e7).astype("float32")
+                        df_s["deliv_qty"] = np.float32(0.0)
+                        df_s["deliv_val_cr"] = np.float32(0.0)
+                        df_s["deliv_pct"] = np.float32(0.0)
+                        new_frames.append(df_s)
+                    except Exception:
+                        continue
+            except Exception as exc:
+                print(f"[WARN] NSE chunk {idx} error: {exc}")
+            time.sleep(1.0)
+
     if new_frames:
         added_df = pd.concat(new_frames, ignore_index=True)
-        shares_map = {k: v.get("shares", 0.0) for k, v in hierarchy["stocks"].items()}
         added_df["mcap_cr"] = ((added_df["symbol"].map(shares_map).fillna(0.0) * added_df["close"]) / 1e7).astype("float32")
         if not existing_df.empty:
             combined = pd.concat([existing_df, added_df], ignore_index=True)
@@ -317,7 +362,8 @@ def update_nse_daily_data(hierarchy, status_obj):
         "expected_date": expected_dt,
         "message": msg,
         "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-    }
+        }
+
 
 def fetch_all_us_stocks_master():
     cache_path = CACHE_DIR / "us_all_screener.csv"
@@ -325,7 +371,7 @@ def fetch_all_us_stocks_master():
         url = "https://nasdaq.com" + "/api/screener/stocks?tableonly=true&limit=25000&offset=0&download=true"
         resp = requests.get(url, headers=US_HEADERS, timeout=25)
         resp.raise_for_status()
-        rows = resp.json().get("data", {}).get("rows", [])
+        rows = resp.json().get("data", {}).get("rows", list())
         if rows:
             df = pd.DataFrame(rows)
             df.to_csv(cache_path, index=False)
@@ -336,7 +382,7 @@ def fetch_all_us_stocks_master():
     if cache_path.exists():
         return pd.read_csv(cache_path)
 
-    frames = []
+    frames = list()
     base_dir = "https://nasdaqtrader.com" + "/dynamic/SymDir/"
     for fname, exch in [("nasdaqlisted.txt", "NASDAQ"), ("otherlisted.txt", "NYSE")]:
         try:
@@ -358,6 +404,7 @@ def fetch_all_us_stocks_master():
         except Exception:
             pass
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
 
 def build_us_hierarchy_and_update(status_obj):
     expected_dt = get_expected_trading_date("US")
@@ -488,7 +535,7 @@ def build_us_hierarchy_and_update(status_obj):
 
     sec_groups = {}
     for sym, meta in stocks_meta.items():
-        sec_groups.setdefault(meta["macro_sector"], []).append(sym)
+        sec_groups.setdefault(meta["macro_sector"], list()).append(sym)
     for sec_name, syms in sec_groups.items():
         if sec_name != "Other / Unclassified" and len(syms) >= 5:
             indices_map[f"US Sector: {sec_name}"] = sorted(syms)
@@ -505,7 +552,7 @@ def build_us_hierarchy_and_update(status_obj):
     period = "7d" if not existing_df.empty else f"{BACKFILL_YEARS}y"
     print(f"[US] Downloading {period} history for {len(all_us_syms):,} tickers in chunks of 500...")
 
-    records = []
+    records = list()
     shares_map = {k: v["shares"] for k, v in stocks_meta.items()}
     chunk_size = 500
 
