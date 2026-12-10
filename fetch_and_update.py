@@ -23,16 +23,16 @@ NSE_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
-    "Referer": "https://niftyindices.com",
+    "Referer": "https://niftyindices.com" + "/",
 }
 
 US_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
     "Accept": "application/json, text/plain, */*",
-    "Referer": "https://nasdaq.com",
+    "Referer": "https://nasdaq.com" + "/",
 }
 
-NSE_BASE = "https://niftyindices.com"
+NSE_BASE = "https://niftyindices.com" + "/IndexConstituent/"
 NSE_INDEX_FILES = {
     "Nifty 50": "ind_nifty50list.csv",
     "Nifty Next 50": "ind_niftynext50list.csv",
@@ -123,7 +123,7 @@ def build_nse_hierarchy_and_shares():
     if tier_cache_path.exists():
         with open(tier_cache_path, "r", encoding="utf-8") as f:
             cached = json.load(f)
-        if cached.get("updated_date") == datetime.now(timezone.utc).strftime("%Y-%m-%d"):
+        if cached.get("updated_date") == datetime.now(timezone.utc).strftime("%Y-%m-%d") and len(cached.get("indices", {})) > 0:
             return cached
 
     index_map = {}
@@ -147,8 +147,9 @@ def build_nse_hierarchy_and_shares():
                     industry_lookup[sym] = ind
         time.sleep(0.15)
 
-    eq_url = "https://nseindia.com"
-    eq_df = fetch_csv_with_cache(eq_url, "nse_equity_l.csv", headers={**NSE_HEADERS, "Referer": "https://nseindia.com"})
+    eq_url = "https://nseindia.com" + "/content/equities/EQUITY_L.csv"
+    nse_ref = {"Referer": "https://nseindia.com" + "/"}
+    eq_df = fetch_csv_with_cache(eq_url, "nse_equity_l.csv", headers={**NSE_HEADERS, **nse_ref})
     if not eq_df.empty:
         eq_df.columns = [c.strip() for c in eq_df.columns]
         if "SYMBOL" in eq_df.columns:
@@ -219,9 +220,10 @@ def build_nse_hierarchy_and_shares():
 
 def download_nse_bhavcopy_for_date(dt, session):
     ddmmyyyy = dt.strftime("%d%m%Y")
-    url = f"https://nseindia.com_{ddmmyyyy}.csv"
+    url = "https://nseindia.com" + f"/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
+    nse_ref = {"Referer": "https://nseindia.com" + "/"}
     try:
-        resp = session.get(url, headers={**NSE_HEADERS, "Referer": "https://nseindia.com"}, timeout=15)
+        resp = session.get(url, headers={**NSE_HEADERS, **nse_ref}, timeout=15)
         if resp.status_code == 200 and "SYMBOL" in resp.text:
             df = pd.read_csv(io.StringIO(resp.text))
             df.columns = [c.strip() for c in df.columns]
@@ -270,7 +272,7 @@ def update_nse_daily_data(hierarchy, status_obj):
     end_date = datetime.now(timezone.utc).replace(tzinfo=None)
     session = requests.Session()
     try:
-        session.get("https://nseindia.com", headers=NSE_HEADERS, timeout=10)
+        session.get("https://nseindia.com" + "/", headers=NSE_HEADERS, timeout=10)
     except Exception:
         pass
 
@@ -320,7 +322,7 @@ def update_nse_daily_data(hierarchy, status_obj):
 def fetch_all_us_stocks_master():
     cache_path = CACHE_DIR / "us_all_screener.csv"
     try:
-        url = "https://nasdaq.com"
+        url = "https://nasdaq.com" + "/api/screener/stocks?tableonly=true&limit=25000&offset=0&download=true"
         resp = requests.get(url, headers=US_HEADERS, timeout=25)
         resp.raise_for_status()
         rows = resp.json().get("data", {}).get("rows", [])
@@ -335,7 +337,7 @@ def fetch_all_us_stocks_master():
         return pd.read_csv(cache_path)
 
     frames = []
-    base_dir = "https://nasdaqtrader.com"
+    base_dir = "https://nasdaqtrader.com" + "/dynamic/SymDir/"
     for fname, exch in [("nasdaqlisted.txt", "NASDAQ"), ("otherlisted.txt", "NYSE")]:
         try:
             r = requests.get(base_dir + fname, timeout=20)
@@ -400,9 +402,10 @@ def build_us_hierarchy_and_update(status_obj):
             if ex_syms:
                 indices_map[f"{ex} Listed"] = sorted(ex_syms)
 
+    wiki_base = "https://wikipedia.org" + "/wiki/"
     gics_lookup = {}
     try:
-        sp500_df = pd.read_html("https://wikipedia.org")[0]
+        sp500_df = pd.read_html(wiki_base + "List_of_S%26P_500_companies")[0]
         sp500_df["yf_symbol"] = sp500_df["Symbol"].astype(str).str.replace(".", "-", regex=False).str.strip()
         indices_map["S&P 500"] = sorted(sp500_df["yf_symbol"].tolist())
         for _, r in sp500_df.iterrows():
@@ -414,7 +417,7 @@ def build_us_hierarchy_and_update(status_obj):
         pass
 
     try:
-        ndx_tables = pd.read_html("https://wikipedia.org")
+        ndx_tables = pd.read_html(wiki_base + "Nasdaq-100")
         ndx_df = next((t for t in ndx_tables if "Ticker" in t.columns or "Symbol" in t.columns), pd.DataFrame())
         if not ndx_df.empty:
             col = "Ticker" if "Ticker" in ndx_df.columns else "Symbol"
@@ -423,7 +426,7 @@ def build_us_hierarchy_and_update(status_obj):
         pass
 
     try:
-        dow_tables = pd.read_html("https://wikipedia.org")
+        dow_tables = pd.read_html(wiki_base + "Dow_Jones_Industrial_Average")
         dow_df = next((t for t in dow_tables if "Symbol" in t.columns), pd.DataFrame())
         if not dow_df.empty:
             indices_map["Dow Jones 30"] = sorted(dow_df["Symbol"].astype(str).str.replace(".", "-", regex=False).str.strip().tolist())
@@ -577,4 +580,4 @@ if __name__ == "__main__":
         build_us_hierarchy_and_update(status)
     save_status(status)
     print("=== Data Pipeline Completed ===")
-    1
+    
