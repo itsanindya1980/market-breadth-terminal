@@ -3,10 +3,10 @@
     "is_latest": true,
     "has_delivery": true,
     "latest_data_date": "2026-12-10",
-    "latest_delivery_date": "None",
+    "latest_delivery_date": "2026-12-10",
     "expected_date": "2026-12-10",
     "message": "NSE price & delivery data up to date (2026-12-10).",
-    "checked_at_utc": "2026-12-11 04:28 UTC"
+    "checked_at_utc": "2026-12-11 06:12 UTC"
   },
   "US": {
     "is_latest": true,
