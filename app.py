@@ -706,27 +706,22 @@ def main():
             active_df = scoped_meta
             parent_syms = list(scoped_syms)
             parent_label = sel_index
-        elif sel_sec == "All Sectors":
-            u_sec = sub_m1["sector"].dropna().unique().tolist()
-            group_col = "industry" if (len(u_sec) == 1 and u_sec[0] == sel_macro) else "sector"
-            active_df = sub_m1
-            parent_syms = sub_m1["symbol"].tolist()
-            parent_label = sel_macro
-        elif sel_ind == "All Industries":
-            group_col = "industry"
-            active_df = sub_m2
-            parent_syms = sub_m2["symbol"].tolist()
-            parent_label = sel_sec
-        elif sel_basic == "All Basic Industries":
-            group_col = "basic_industry"
-            active_df = sub_m3
-            parent_syms = sub_m3["symbol"].tolist()
-            parent_label = sel_ind
         else:
-            group_col = "symbol"
-            active_df = sub_m3[sub_m3["basic_industry"] == sel_basic]
+            if sel_sec == "All Sectors":
+                active_df, parent_label, tiers = sub_m1, sel_macro, ["sector", "industry", "basic_industry", "symbol"]
+            elif sel_ind == "All Industries":
+                active_df, parent_label, tiers = sub_m2, sel_sec, ["industry", "basic_industry", "symbol"]
+            elif sel_basic == "All Basic Industries":
+                active_df, parent_label, tiers = sub_m3, sel_ind, ["basic_industry", "symbol"]
+            else:
+                active_df = sub_m3[sub_m3["basic_industry"] == sel_basic]
+                parent_label, tiers = sel_basic, ["symbol"]
             parent_syms = active_df["symbol"].tolist()
-            parent_label = sel_basic
+            group_col = tiers[-1]
+            for t in tiers:
+                if active_df[t].dropna().nunique() > 1:
+                    group_col = t
+                    break
 
         parent_px = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(parent_syms)], "MCap") if auto_parent else broad_bench_px
         parent_name = parent_label if auto_parent else broad_bench_short_name
