@@ -231,8 +231,8 @@ def download_nse_bhavcopy_for_date(dt, session):
             if df.empty:
                 return pd.DataFrame()
             out = pd.DataFrame()
-            out["date"] = pd.to_datetime(dt.strftime("%Y-%m-%d"))
             out["symbol"] = df["SYMBOL"].astype(str).str.strip()
+            out["date"] = pd.to_datetime(dt.strftime("%Y-%m-%d"))
             out["close"] = pd.to_numeric(df["CLOSE_PRICE"], errors="coerce").astype("float32")
             out["volume"] = pd.to_numeric(df["TTL_TRD_QNTY"], errors="coerce").fillna(0).astype("float32")
             turnover_lacs = pd.to_numeric(df["TURNOVER_LACS"], errors="coerce").fillna(0)
@@ -363,7 +363,7 @@ def update_nse_daily_data(hierarchy, status_obj):
         else:
             combined = added_df
 
-        cutoff = pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
+        cutoff = pd.Timestamp.now("UTC").tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
         combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
         combined.to_parquet(parquet_path, index=False, compression="snappy")
 
@@ -626,7 +626,7 @@ def build_us_hierarchy_and_update(status_obj):
             combined = combined.drop_duplicates(subset=["date", "symbol"], keep="last")
         else:
             combined = added_df
-        cutoff = pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
+        cutoff = pd.Timestamp.now("UTC").tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
         combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
         combined.to_parquet(us_parquet_path, index=False, compression="snappy")
         latest_saved = combined["date"].max().strftime("%Y-%m-%d")
