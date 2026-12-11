@@ -4,13 +4,13 @@
     "latest_data_date": "2026-12-10",
     "expected_date": "2026-12-10",
     "message": "NSE data is up to date (2026-12-10).",
-    "checked_at_utc": "2026-12-11 00:04 UTC"
+    "checked_at_utc": "2026-12-11 00:59 UTC"
   },
   "US": {
     "is_latest": true,
     "latest_data_date": "2026-12-10",
     "expected_date": "2026-12-10",
     "message": "US market data is up to date (2026-12-10).",
-    "checked_at_utc": "2026-12-11 00:04 UTC"
+    "checked_at_utc": "2026-12-11 00:59 UTC"
   }
 }
