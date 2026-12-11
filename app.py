@@ -264,7 +264,7 @@ def style_heatmap(df, pct_cols, signed_cols):
         styler = styler.map(color_signed, subset=valid_sgn)
     return styler.format(precision=1, na_rep="-")
 
-def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels):
+def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
         st.warning("No historical data available for this selection.")
@@ -291,12 +291,12 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         dec = (diff < 0).astype(float)
         val_m = piv_c.notna().astype(float)
 
-        net_eq = ((adv.sum(axis=1) - dec.sum(axis=1)) / val_m.sum(axis=1).replace(0, np.nan)) * 100.0
-        rasi_eq = compute_zero_calibrated_rasi(net_eq.fillna(0.0))
-
-        w_flow = piv_d if is_nse else piv_v
-        net_flow = (((adv * w_flow).sum(axis=1) - (dec * w_flow).sum(axis=1)) / w_flow.sum(axis=1).replace(0, np.nan)) * 100.0
-        rasi_del = compute_zero_calibrated_rasi(net_flow.fillna(0.0))
+        piv_m = sub.pivot(index="date", columns="symbol", values="mcap_cr").sort_index().ffill().fillna(0.0)
+        rasi_map = {}
+        for k, wm in [("Equal", val_m), ("MCap", piv_m.where(piv_c.notna(), 0.0)), ("Volume", piv_v), ("Delivery", piv_d)]:
+            nb = (((adv * wm).sum(axis=1) - (dec * wm).sum(axis=1)) / wm.sum(axis=1).replace(0, np.nan)) * 100.0
+            rasi_map[k] = compute_zero_calibrated_rasi(nb.fillna(0.0)).reindex(px_series.iloc[-180:].index).fillna(0.0)
+        rasi_eq, rasi_del = rasi_map["Equal"], rasi_map["Delivery"]
 
     px_series = px_series.iloc[-180:]
     vol_val = vol_val.reindex(px_series.index).fillna(0.0)
@@ -315,7 +315,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         subtitles = [
             f"{title_name} Synthetic Index & SMAs",
             f"Dual RS Ratio ({broad_bench_name} vs {parent_bench_name})",
-            "Zero-Calibrated RASI (Equal vs Flow-Weighted)",
+            f"Zero-Calibrated RASI ({', '.join(selected_rasi_modes) if selected_rasi_modes else 'Equal'})",
             f"Traded & Delivery Value ({vol_lookback}P Avg)",
         ]
 
@@ -350,9 +350,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
 
     vol_row = 3
     if not is_single_stock:
-        fig.add_trace(go.Scatter(x=rasi_eq.index, y=rasi_eq.values, name="Equal RASI", line=dict(color="#60a5fa", width=2)), row=3, col=1)
-        flow_lbl = "Delivery RASI" if is_nse else "Volume RASI"
-        fig.add_trace(go.Scatter(x=rasi_del.index, y=rasi_del.values, name=flow_lbl, line=dict(color="#34d399", width=1.6)), row=3, col=1)
+        pal = {"Equal": "#60a5fa", "MCap": "#f59e0b", "Volume": "#c084fc", "Delivery": "#34d399"}
+        for k in (selected_rasi_modes or ["Equal"]):
+            if k in locals().get("rasi_map", {}):
+                fig.add_trace(go.Scatter(x=rasi_map[k].index, y=rasi_map[k].values, name=f"{k} RASI", line=dict(color=pal[k], width=1.9)), row=3, col=1)
         fig.add_hline(y=50, line_dash="dot", line_color="#22c55e", row=3, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
         fig.add_hline(y=-50, line_dash="dot", line_color="#ef4444", row=3, col=1)
@@ -546,6 +547,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
         picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
     with g3:
+        rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
+        selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
         show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
 
     if picked_stock != "None (Use Group Above)":
@@ -576,6 +579,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         se_trio=se_trio,
         is_nse=is_nse,
         show_bar_labels=show_bar_labels,
+        selected_rasi_modes=selected_rasi_modes,
     )
 
 def main():
@@ -703,7 +707,8 @@ def main():
             parent_syms = list(scoped_syms)
             parent_label = sel_index
         elif sel_sec == "All Sectors":
-            group_col = "sector"
+            u_sec = sub_m1["sector"].dropna().unique().tolist()
+            group_col = "industry" if (len(u_sec) == 1 and u_sec[0] == sel_macro) else "sector"
             active_df = sub_m1
             parent_syms = sub_m1["symbol"].tolist()
             parent_label = sel_macro
