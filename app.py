@@ -228,6 +228,9 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     return row
 
 def style_heatmap(df, pct_cols, signed_cols):
+    # Setting Name as index automatically pins/freezes it on the left during horizontal scroll
+    work_df = df.set_index("Name") if "Name" in df.columns else df.copy()
+
     def color_pct(val):
         if pd.isna(val):
             return ""
@@ -252,14 +255,15 @@ def style_heatmap(df, pct_cols, signed_cols):
             return "background-color: #9a3412; color: #ffffff;"
         return "background-color: #7f1d1d; color: #ffffff;"
 
-    styler = df.style
-    valid_pct = [c for c in pct_cols if c in df.columns]
-    valid_sgn = [c for c in signed_cols if c in df.columns]
+    styler = work_df.style
+    valid_pct = [c for c in pct_cols if c in work_df.columns]
+    valid_sgn = [c for c in signed_cols if c in work_df.columns]
     if valid_pct:
         styler = styler.map(color_pct, subset=valid_pct)
     if valid_sgn:
         styler = styler.map(color_signed, subset=valid_sgn)
     return styler.format(precision=1, na_rep="-")
+
 def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
@@ -319,22 +323,27 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         rows=rows_cnt,
         cols=1,
         shared_xaxes=True,
-        vertical_spacing=0.05,
+        vertical_spacing=0.055,
         row_heights=heights,
         subplot_titles=subtitles,
     )
 
-    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name="Price/Index", line=dict(color="#38bdf8", width=2)), row=1, col=1)
     sma_p1, sma_p2 = (20, 50) if tf != "Monthly" else (12, 24)
-    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.rolling(sma_p1).mean(), name=f"SMA {sma_p1}", line=dict(color="#facc15", width=1.2)), row=1, col=1)
-    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.rolling(sma_p2).mean(), name=f"SMA {sma_p2}", line=dict(color="#f97316", width=1.2)), row=1, col=1)
+    sma1_s = px_series.rolling(sma_p1).mean()
+    sma2_s = px_series.rolling(sma_p2).mean()
 
+    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name="Price/Index", line=dict(color="#38bdf8", width=2)), row=1, col=1)
+    fig.add_trace(go.Scatter(x=px_series.index, y=sma1_s, name=f"SMA {sma_p1}", line=dict(color="#facc15", width=1.2)), row=1, col=1)
+    fig.add_trace(go.Scatter(x=px_series.index, y=sma2_s, name=f"SMA {sma_p2}", line=dict(color="#f97316", width=1.2)), row=1, col=1)
+
+    rs_norm = pd.Series(dtype="float64")
     if not raw_rs_broad.empty:
         rs_norm = (raw_rs_broad / raw_rs_broad.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_norm.index, y=rs_norm.values, name=f"RS vs {broad_bench_name}", line=dict(color="#22c55e", width=2)), row=2, col=1)
         mid_m = m_trio[1]
         fig.add_trace(go.Scatter(x=rs_norm.index, y=rs_norm.ewm(span=mid_m, adjust=False).mean(), name=f"RS EMA-{mid_m}", line=dict(color="#a855f7", width=1.3, dash="dot")), row=2, col=1)
 
+    rs_p_norm = pd.Series(dtype="float64")
     if not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#f43f5e", width=1.5, dash="dash")), row=2, col=1)
@@ -390,16 +399,25 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         col=1,
     )
 
+    # Bottom-positioned legend so it never overlaps top subplot titles on portrait mobile
     fig.update_layout(
-        height=760 if not is_single_stock else 620,
+        height=820 if not is_single_stock else 680,
         barmode="overlay",
         template="plotly_dark",
-        margin=dict(l=10, r=10, t=40, b=10),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1, font=dict(size=10)),
+        margin=dict(l=8, r=8, t=35, b=95),
+        legend=dict(
+            orientation="h",
+            yanchor="top",
+            y=-0.05,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=10),
+        ),
         hovermode="x unified",
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
 
+    # Live Numerical Badge Card for Mansfield & StockEdge Trios
     c1, c2 = st.columns(2)
     with c1:
         st.caption(f"**Mansfield RS vs {broad_bench_name}:** " + " | ".join([f"M-{p}: `{m_broad.get(p, 0):+.2f}%`" for p in m_trio]))
@@ -407,6 +425,43 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     with c2:
         st.caption(f"**Mansfield RS vs {parent_bench_name}:** " + " | ".join([f"M-{p}: `{m_parent.get(p, 0):+.2f}%`" for p in m_trio]))
         st.caption(f"**StockEdge RS vs {parent_bench_name}:** " + " | ".join([f"SE-{p}: `{se_parent.get(p, 0):+.2f}%`" for p in se_trio]))
+
+    # Graph & Time-Series Export Buttons
+    safe_slug = "".join(ch if ch.isalnum() else "_" for ch in title_name).strip("_")
+    export_ts = pd.DataFrame({
+        "Date": px_series.index.strftime("%Y-%m-%d"),
+        "Price_or_Index": px_series.values,
+        f"SMA_{sma_p1}": sma1_s.values,
+        f"SMA_{sma_p2}": sma2_s.values,
+        f"RS_vs_{broad_bench_name}": rs_norm.reindex(px_series.index).values if not rs_norm.empty else np.nan,
+        f"RS_vs_{parent_bench_name}": rs_p_norm.reindex(px_series.index).values if not rs_p_norm.empty else np.nan,
+        "Equal_RASI": rasi_eq.values,
+        "Flow_RASI": rasi_del.values,
+        f"Traded_Val_{unit_lbl}": vol_val.values,
+        "Delivery_Val_Cr": del_val.values,
+        "Delivery_Pct": del_pct_arr,
+        f"Avg_Vol_{vol_lookback}P": vol_ma.values,
+    })
+
+    dl1, dl2 = st.columns(2)
+    with dl1:
+        html_bytes = fig.to_html(include_plotlyjs="cdn").encode("utf-8")
+        st.download_button(
+            label="📥 Download Interactive Graph (HTML)",
+            data=html_bytes,
+            file_name=f"{safe_slug}_{tf}_chart.html",
+            mime="text/html",
+            key=f"dl_chart_html_{safe_slug}_{tf}",
+        )
+    with dl2:
+        csv_chart_bytes = export_ts.to_csv(index=False).encode("utf-8")
+        st.download_button(
+            label="📥 Download Graph Data (CSV)",
+            data=csv_chart_bytes,
+            file_name=f"{safe_slug}_{tf}_timeseries.csv",
+            mime="text/csv",
+            key=f"dl_chart_csv_{safe_slug}_{tf}",
+        )
 
 def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf):
     if label_str.startswith("[Index] "):
@@ -426,7 +481,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf):
         syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], "MCap")
 
-def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse):
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
@@ -445,24 +500,39 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse):
 
     with t1:
         cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Peer M-{m_mid}", f"Broad SE-{se_mid}", f"Peer SE-{se_mid}"] + sma_cols[-2:] + [f"Vol vs {vol_lookback}P%", "Deliv %"]
-        st.dataframe(style_heatmap(res_df[[c for c in cols_t1 if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+        df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
+        st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
+        st.download_button("📥 Export Master Scorecard (CSV)", df_t1.to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
 
     with t2:
         rs_cols = ["Name", "Stocks"]
         for mp, sep in [(m_short, se_short), (m_mid, se_mid), (m_long, se_long)]:
             rs_cols.extend([f"Broad M-{mp}", f"Peer M-{mp}", f"Broad SE-{sep}", f"Peer SE-{sep}"])
-        st.dataframe(style_heatmap(res_df[[c for c in rs_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+        df_t2 = res_df[[c for c in rs_cols if c in res_df.columns]]
+        st.dataframe(style_heatmap(df_t2, pct_cols, signed_cols), use_container_width=True, height=420)
+        st.download_button("📥 Export Dual RS Matrix (CSV)", df_t2.to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf}.csv", "text/csv", key="dl_tab2")
 
     with t3:
         tech_cols = ["Name", "Stocks", "RASI", "RSI>50 %"] + sma_cols
-        st.dataframe(style_heatmap(res_df[[c for c in tech_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+        df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
+        st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
+        st.download_button("📥 Export Technical Breadth (CSV)", df_t3.to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf}.csv", "text/csv", key="dl_tab3")
 
     with t4:
         vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
         if is_nse:
             vol_cols.extend(["Deliv Val", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
-        st.dataframe(style_heatmap(res_df[[c for c in vol_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+        df_t4 = res_df[[c for c in vol_cols if c in res_df.columns]]
+        st.dataframe(style_heatmap(df_t4, pct_cols, signed_cols), use_container_width=True, height=420)
+        st.download_button("📥 Export Volume & Delivery (CSV)", df_t4.to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf}.csv", "text/csv", key="dl_tab4")
 
+    st.download_button(
+        label="📦 Export Full Combined Dataset (All Metrics CSV)",
+        data=res_df.to_csv(index=False).encode("utf-8"),
+        file_name=f"full_breadth_report_{tf}.csv",
+        mime="text/csv",
+        key="dl_all_combined",
+    )
 
 def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse):
     st.divider()
@@ -669,7 +739,7 @@ def main():
         parent_px_for_chart = parent_px
         parent_name_for_chart = parent_name
 
-    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse)
+    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
         broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse
