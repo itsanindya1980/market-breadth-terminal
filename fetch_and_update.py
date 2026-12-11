@@ -160,7 +160,7 @@ def build_nse_hierarchy_and_shares():
             existing_tiers = json.load(f).get("stocks", {})
 
     # Bulk-load official 4-tier NSE classification master in 1 request
-    master_df = fetch_csv_with_cache("https://https://raw.githubusercontent.com/dopawire/nse-relative-strength/main/nse_stock_master.csv", "nse_4tier_master.csv", headers={"User-Agent": NSE_HEADERS["User-Agent"]})
+    master_df = fetch_csv_with_cache("https://raw.githubusercontent.com/dopawire/nse-relative-strength/main/nse_stock_master.csv", "nse_4tier_master.csv", headers={"User-Agent": NSE_HEADERS["User-Agent"]})
     if not master_df.empty:
         master_df.columns = [c.strip().lower() for c in master_df.columns]
         sym_col = next((c for c in ["symbol", "ticker"] if c in master_df.columns), None)
