@@ -163,51 +163,68 @@ def build_nse_hierarchy_and_shares():
         with open(tier_cache_path, "r", encoding="utf-8") as f:
             existing_tiers = json.load(f).get("stocks", {})
 
-    missing_meta = [s for s in sorted(all_symbols) if s not in existing_tiers or not existing_tiers[s].get("shares")]
-    for i, sym in enumerate(missing_meta[:350]):
+    def _needs_4tier(sym):
+        rec = existing_tiers.get(sym)
+        if not rec:
+            return True
+        vals = {rec.get("macro_sector"), rec.get("sector"), rec.get("industry"), rec.get("basic_industry")}
+        return len(vals) <= 1
+
+    nse_sess = requests.Session()
+    nse_api_hdrs = {
+        "User-Agent": NSE_HEADERS["User-Agent"],
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://nseindia.com",
+    }
+    try:
+        nse_sess.get("https://nseindia.com", headers=nse_api_hdrs, timeout=12)
+    except Exception:
+        pass
+
+    from concurrent.futures import ThreadPoolExecutor
+    missing_meta = [s for s in sorted(all_symbols) if _needs_4tier(s)]
+    print(f"[NSE] Fetching official 4-tier industryInfo for ALL {len(missing_meta)} symbols via 12 workers...")
+
+    def _fetch_one(sym):
+        rec = dict(existing_tiers.get(sym, {"shares": 0.0}))
         try:
-            tk = yf.Ticker(f"{sym}.NS")
-            info = tk.fast_info
-            shares = getattr(info, "shares", None)
-            if not shares and getattr(info, "market_cap", None) and getattr(info, "last_price", None):
-                shares = info.market_cap / info.last_price
-            full_info = tk.info if i < 150 else {}
-            macro = full_info.get("sector") or industry_lookup.get(sym, "Other")
-            sector = industry_lookup.get(sym) or full_info.get("industry") or macro
-            industry = full_info.get("industry") or sector
-            basic_ind = full_info.get("industryDisp") or industry
-            existing_tiers[sym] = {
-                "macro_sector": str(macro),
-                "sector": str(sector),
-                "industry": str(industry),
-                "basic_industry": str(basic_ind),
-                "shares": float(shares) if shares else 0.0,
-            }
+            r = nse_sess.get(f"https://nseindia.com{requests.utils.quote(sym)}", headers=nse_api_hdrs, timeout=10)
+            if r.status_code == 200:
+                j = r.json()
+                ii = j.get("industryInfo") or {}
+                sec_i = j.get("securityInfo") or {}
+                issued = float(sec_i.get("issuedSize") or 0.0)
+                if issued > 0:
+                    rec["shares"] = issued
+                if ii.get("macro"):
+                    rec["macro_sector"] = str(ii["macro"]).strip()
+                    rec["sector"] = str(ii.get("sector") or ii["macro"]).strip()
+                    rec["industry"] = str(ii.get("industry") or rec["sector"]).strip()
+                    rec["basic_industry"] = str(ii.get("basicIndustry") or rec["industry"]).strip()
+                    return sym, rec
         except Exception:
-            ind_val = industry_lookup.get(sym, "Other")
-            existing_tiers[sym] = {
-                "macro_sector": ind_val,
-                "sector": ind_val,
-                "industry": ind_val,
-                "basic_industry": ind_val,
-                "shares": 0.0,
-            }
+            pass
+        ind_val = industry_lookup.get(sym, "Other")
+        return sym, {
+            "macro_sector": rec.get("macro_sector") or ind_val,
+            "sector": rec.get("sector") or ind_val,
+            "industry": rec.get("industry") or ind_val,
+            "basic_industry": rec.get("basic_industry") or ind_val,
+            "shares": rec.get("shares", 0.0),
+        }
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for sym, rec in pool.map(_fetch_one, missing_meta):
+            existing_tiers[sym] = rec
 
     stocks_meta = {}
     for sym in sorted(all_symbols):
         if sym in existing_tiers:
-            if sym in industry_lookup and industry_lookup[sym] != "Unclassified":
-                existing_tiers[sym]["sector"] = industry_lookup[sym]
             stocks_meta[sym] = existing_tiers[sym]
         else:
             ind_val = industry_lookup.get(sym, "Other")
-            stocks_meta[sym] = {
-                "macro_sector": ind_val,
-                "sector": ind_val,
-                "industry": ind_val,
-                "basic_industry": ind_val,
-                "shares": 0.0,
-            }
+            stocks_meta[sym] = {"macro_sector": ind_val, "sector": ind_val, "industry": ind_val, "basic_industry": ind_val, "shares": 0.0}
 
     hierarchy_payload = {
         "updated_date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
