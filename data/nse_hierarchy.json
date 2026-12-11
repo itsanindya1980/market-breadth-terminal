@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-10",
+  "updated_date": "2026-12-11",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -1664,6 +1664,158 @@
       "ZYDUSWELL",
       "ECLERX"
     ],
+    "Nifty Midcap 150": [
+      "360ONE",
+      "AIAENG",
+      "APLAPOLLO",
+      "AUBANK",
+      "ABBOTINDIA",
+      "ATGL",
+      "ABCAPITAL",
+      "AJANTPHARM",
+      "ALKEM",
+      "ANTHEM",
+      "APARINDS",
+      "ASHOKLEY",
+      "ASTERDM",
+      "ASTRAL",
+      "AUROPHARMA",
+      "AIIL",
+      "BAJAJHFL",
+      "BALKRISIND",
+      "BANKINDIA",
+      "MAHABANK",
+      "BERGEPAINT",
+      "BDL",
+      "BHARATFORG",
+      "BHEL",
+      "BHARTIHEXA",
+      "GROWW",
+      "BIOCON",
+      "BLUESTARCO",
+      "CRISIL",
+      "COCHINSHIP",
+      "COFORGE",
+      "COLPAL",
+      "CONCOR",
+      "COROMANDEL",
+      "DABUR",
+      "DALBHARAT",
+      "DIXON",
+      "EMBASSY",
+      "ENDURANCE",
+      "ESCORTS",
+      "EXIDEIND",
+      "NYKAA",
+      "FEDERALBNK",
+      "FACT",
+      "FORTIS",
+      "GVT&D",
+      "GMRAIRPORT",
+      "GICRE",
+      "GLAXO",
+      "GLENMARK",
+      "MEDANTA",
+      "GODFRYPHLP",
+      "GODREJIND",
+      "GODREJPROP",
+      "FLUOROCHEM",
+      "HDBFS",
+      "HAVELLS",
+      "HEROMOTOCO",
+      "HEXT",
+      "HINDCOPPER",
+      "HINDPETRO",
+      "HUDCO",
+      "ICICILIFE",
+      "ICICIGI",
+      "ICICIAMC",
+      "IDFCFIRSTB",
+      "ITCHOTELS",
+      "INDIANB",
+      "INDHOTEL",
+      "IOB",
+      "IRCTC",
+      "IREDA",
+      "INDUSTOWER",
+      "INDUSINDBK",
+      "NAUKRI",
+      "IPCALAB",
+      "JKCEMENT",
+      "JSWENERGY",
+      "JSWINFRA",
+      "JSL",
+      "JUBLFOOD",
+      "KPRMILL",
+      "KEI",
+      "KALYANKJIL",
+      "LTF",
+      "LTTS",
+      "LGEINDIA",
+      "LICHSGFIN",
+      "LAURUSLABS",
+      "LENSKART",
+      "LICI",
+      "LINDEINDIA",
+      "LLOYDSME",
+      "LODHA",
+      "LUPIN",
+      "MRF",
+      "M&MFIN",
+      "MANKIND",
+      "MARICO",
+      "MFSL",
+      "MEESHO",
+      "MOTILALOFS",
+      "MPHASIS",
+      "MCX",
+      "NHPC",
+      "NLCINDIA",
+      "NMDC",
+      "NTPCGREEN",
+      "NH",
+      "NATIONALUM",
+      "NAM-INDIA",
+      "OBEROIRLTY",
+      "OIL",
+      "PAYTM",
+      "OFSS",
+      "POLICYBZR",
+      "PIIND",
+      "PAGEIND",
+      "PATANJALI",
+      "PERSISTENT",
+      "PETRONET",
+      "PHOENIXLTD",
+      "PIRAMALFIN",
+      "PREMIERENE",
+      "PRESTIGE",
+      "RECLTD",
+      "RADICO",
+      "RVNL",
+      "SBICARD",
+      "SRF",
+      "SCHAEFFLER",
+      "SHREECEM",
+      "SAIL",
+      "SUNDARMFIN",
+      "SUPREMEIND",
+      "SUZLON",
+      "SWIGGY",
+      "TATACOMM",
+      "TATAINVEST",
+      "THERMAX",
+      "TORNTPOWER",
+      "TIINDIA",
+      "UNOMINDA",
+      "UPL",
+      "UBL",
+      "UNITDSPR",
+      "VMM",
+      "VOLTAS",
+      "WAAREEENER",
+      "YESBANK"
+    ],
     "Nifty Midcap 50": [
       "APLAPOLLO",
       "AUBANK",
@@ -1715,6 +1867,258 @@
       "VMM",
       "WAAREEENER",
       "YESBANK"
+    ],
+    "Nifty Smallcap 250": [
+      "ACC",
+      "ACMESOLAR",
+      "AWL",
+      "AADHARHFC",
+      "AARTIIND",
+      "AAVAS",
+      "ACE",
+      "ACUTAAS",
+      "ABREL",
+      "ABSLAMC",
+      "CPPLUS",
+      "AEGISLOG",
+      "AEGISVOPAK",
+      "AETHER",
+      "AFCONS",
+      "AFFLE",
+      "ABDL",
+      "ARE&M",
+      "AMBER",
+      "ANANDRATHI",
+      "ANANTRAJ",
+      "ANGELONE",
+      "ANURAS",
+      "APOLLOTYRE",
+      "APTUS",
+      "ASAHIINDIA",
+      "ATHERENERG",
+      "ATUL",
+      "AVANTIFEED",
+      "AZAD",
+      "BEML",
+      "BLS",
+      "BAGMANE",
+      "BALRAMCHIN",
+      "BANDHANBNK",
+      "BATAINDIA",
+      "BELRISE",
+      "BHARATCOAL",
+      "BSOFT",
+      "BBOX",
+      "FIRSTCRY",
+      "BRIGADE",
+      "BIRET",
+      "CCL",
+      "CESC",
+      "CIEINDIA",
+      "CANFINHOME",
+      "CANHLIFE",
+      "CAPLIPOINT",
+      "CGCL",
+      "CARBORUNIV",
+      "CARTRADE",
+      "CASTROLIND",
+      "CEATLTD",
+      "CEMPRO",
+      "CENTRALBK",
+      "CDSL",
+      "CMPDI",
+      "CHAMBLFERT",
+      "CHENNPETRO",
+      "CHOICEIN",
+      "CHOLAHLDNG",
+      "CUB",
+      "CLEANMAX",
+      "CLEAN",
+      "COHANCE",
+      "CAMS",
+      "CONCORDBIO",
+      "CRAFTSMAN",
+      "CREDITACC",
+      "CROMPTON",
+      "CUPID",
+      "CYIENT",
+      "DOMS",
+      "DATAPATTNS",
+      "DEEPAKFERT",
+      "DEEPAKNTR",
+      "DELHIVERY",
+      "DEVYANI",
+      "LALPATHLAB",
+      "EIDPARRY",
+      "EIHOTEL",
+      "ELECON",
+      "ELGIEQUIP",
+      "EMAMILTD",
+      "EMCURE",
+      "EMMVEE",
+      "ENGINERSIN",
+      "FINCABLES",
+      "FSL",
+      "FIVESTAR",
+      "FORCEMOT",
+      "FRACTAL",
+      "GABRIEL",
+      "GALLANTT",
+      "GRSE",
+      "GILLETTE",
+      "GLAND",
+      "GPIL",
+      "GRANULES",
+      "GRAPHITE",
+      "GRAVITA",
+      "GESHIP",
+      "GMDCLTD",
+      "HBLENGINE",
+      "HEGAM",
+      "HFCL",
+      "HSCL",
+      "HOMEFIRST",
+      "HONASA",
+      "HONAUT",
+      "IDBI",
+      "IFCI",
+      "IIFL",
+      "INOXINDIA",
+      "IRB",
+      "IRCON",
+      "ITI",
+      "INDIACEM",
+      "INDIAMART",
+      "IEX",
+      "IGL",
+      "INOXWIND",
+      "INTELLECT",
+      "IGIL",
+      "IKS",
+      "JBMA",
+      "JKTYRE",
+      "JMFINANCIL",
+      "JSWCEMENT",
+      "JAINREC",
+      "JPPOWER",
+      "J&KBANK",
+      "JINDALSAW",
+      "JUBLINGREA",
+      "JWL",
+      "JYOTICNC",
+      "KPITTECH",
+      "KSB",
+      "KAJARIACER",
+      "KPIL",
+      "KARURVYSYA",
+      "KAYNES",
+      "KEC",
+      "KFINTECH",
+      "KIRLOSBROS",
+      "KIRLOSENG",
+      "KIMS",
+      "LTFOODS",
+      "LEMONTREE",
+      "MMTC",
+      "MTARTECH",
+      "MGL",
+      "MANAPPURAM",
+      "MRPL",
+      "MINDACORP",
+      "MSUMI",
+      "NATCOPHARM",
+      "NBCC",
+      "NCC",
+      "NSLNISP",
+      "NAVA",
+      "NAVINFLUOR",
+      "NETWEB",
+      "NEULANDLAB",
+      "NUVAMA",
+      "NUVOCO",
+      "OLAELEC",
+      "OLECTRA",
+      "ONESOURCE",
+      "PCBL",
+      "PGEL",
+      "PNBHOUSING",
+      "PTCIL",
+      "PVRINOX",
+      "PARADEEP",
+      "PWL",
+      "PINELABS",
+      "PPLPHARMA",
+      "POLYMED",
+      "POONAWALLA",
+      "PFOCUS",
+      "PRIVISCL",
+      "RRKABEL",
+      "RBLBANK",
+      "RHIM",
+      "RITES",
+      "RAILTEL",
+      "RAINBOW",
+      "RKFORGE",
+      "REDINGTON",
+      "RPOWER",
+      "RUBICON",
+      "SJVN",
+      "SHRIPISTON",
+      "SAGILITY",
+      "SAILIFE",
+      "SAMMAANCAP",
+      "SANSERA",
+      "SARDAEN",
+      "SCHNEIDER",
+      "SCI",
+      "SHYAMMETL",
+      "SIGNATURE",
+      "SOBHA",
+      "SONACOMS",
+      "STARHEALTH",
+      "STLTECH",
+      "SUMICHEM",
+      "SUNTV",
+      "SWANCORP",
+      "SYNGENE",
+      "SYRMA",
+      "TBOTEK",
+      "TDPOWERSYS",
+      "TATACHEM",
+      "TATAELXSI",
+      "TATATECH",
+      "TTML",
+      "TECHNOE",
+      "TEGA",
+      "TEJASNET",
+      "TENNIND",
+      "THANGAMAYL",
+      "NIACL",
+      "RAMCOCEM",
+      "TIMKEN",
+      "TITAGARH",
+      "TARIL",
+      "TRIDENT",
+      "TRITURBINE",
+      "UCOBANK",
+      "UTIAMC",
+      "URBANCO",
+      "USHAMART",
+      "VTL",
+      "VISL",
+      "VOGL",
+      "VEDPOWER",
+      "VIJAYA",
+      "WELCORP",
+      "WELSPUNLIV",
+      "WHIRLPOOL",
+      "WOCKPHARMA",
+      "ZFCVINDIA",
+      "ZEEL",
+      "ZENTEC",
+      "ZENSARTECH",
+      "ZYDUSWELL",
+      "ECLERX"
     ],
     "Nifty Smallcap 100": [
       "AARTIIND",
@@ -3818,17 +4222,17 @@
       "shares": 117605536.0
     },
     "CMPDI": {
-      "macro_sector": "Services",
+      "macro_sector": "Basic Materials",
       "sector": "Services",
-      "industry": "Services",
-      "basic_industry": "Services",
+      "industry": "Other Industrial Metals & Mining",
+      "basic_industry": "Other Industrial Metals & Mining",
       "shares": 0.0
     },
     "CMRGREEN": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Basic Materials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
+      "industry": "Aluminum",
+      "basic_industry": "Aluminum",
       "shares": 0.0
     },
     "CMSINFO": {
@@ -5211,2419 +5615,2419 @@
       "shares": 970998244.0
     },
     "JBMA": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 236494264.0
     },
     "JINDALSAW": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Basic Materials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 637869949.0
     },
     "JINDALSTEL": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 1017972361.0
     },
     "JIOFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Asset Management",
+      "basic_industry": "Asset Management",
+      "shares": 6853141623.0
     },
     "JKCEMENT": {
-      "macro_sector": "Construction Materials",
+      "macro_sector": "Basic Materials",
       "sector": "Construction Materials",
-      "industry": "Construction Materials",
-      "basic_industry": "Construction Materials",
-      "shares": 0.0
+      "industry": "Building Materials",
+      "basic_industry": "Building Materials",
+      "shares": 77268251.0
     },
     "JKPAPER": {
-      "macro_sector": "Forest Materials",
+      "macro_sector": "Basic Materials",
       "sector": "Forest Materials",
-      "industry": "Forest Materials",
-      "basic_industry": "Forest Materials",
-      "shares": 0.0
+      "industry": "Paper & Paper Products",
+      "basic_industry": "Paper & Paper Products",
+      "shares": 181318771.0
     },
     "JKTYRE": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 288289511.0
     },
     "JMFINANCIL": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Capital Markets",
+      "basic_industry": "Capital Markets",
+      "shares": 957004936.0
     },
     "JPPOWER": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Independent Power Producers",
+      "basic_industry": "Utilities - Independent Power Producers",
+      "shares": 6853458827.0
     },
     "JSFB": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Banks - Regional",
+      "basic_industry": "Banks - Regional",
+      "shares": 105845356.0
     },
     "JSL": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 823949824.0
     },
     "JSLL": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Healthcare",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Medical Care Facilities",
+      "basic_industry": "Medical Care Facilities",
+      "shares": 124343294.0
     },
     "JSWCEMENT": {
-      "macro_sector": "Construction Materials",
+      "macro_sector": "Basic Materials",
       "sector": "Construction Materials",
-      "industry": "Construction Materials",
-      "basic_industry": "Construction Materials",
-      "shares": 0.0
+      "industry": "Building Materials",
+      "basic_industry": "Building Materials",
+      "shares": 1352668446.0
     },
     "JSWENERGY": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Independent Power Producers",
+      "basic_industry": "Utilities - Independent Power Producers",
+      "shares": 1833011884.0
     },
     "JSWINFRA": {
-      "macro_sector": "Services",
+      "macro_sector": "Industrials",
       "sector": "Services",
-      "industry": "Services",
-      "basic_industry": "Services",
-      "shares": 0.0
+      "industry": "Marine Shipping",
+      "basic_industry": "Marine Shipping",
+      "shares": 2326114941.0
     },
     "JSWSTEEL": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 2441881468.0
     },
     "JUBLFOOD": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Restaurants",
+      "basic_industry": "Restaurants",
+      "shares": 657674557.0
     },
     "JUBLINGREA": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
-      "industry": "Chemicals",
-      "basic_industry": "Chemicals",
-      "shares": 0.0
+      "industry": "Specialty Chemicals",
+      "basic_industry": "Specialty Chemicals",
+      "shares": 157758538.0
     },
     "JUBLPHARMA": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - Specialty & Generic",
+      "basic_industry": "Drug Manufacturers - Specialty & Generic",
+      "shares": 158387168.0
     },
     "JUSTDIAL": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Communication Services",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Internet Content & Information",
+      "basic_industry": "Internet Content & Information",
+      "shares": 85049032.0
     },
     "JWL": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Railroads",
+      "basic_industry": "Railroads",
+      "shares": 427370389.0
     },
     "JYOTHYLAB": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Household & Personal Products",
+      "basic_industry": "Household & Personal Products",
+      "shares": 367235520.0
     },
     "JYOTICNC": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 227423096.0
     },
     "KAJARIACER": {
-      "macro_sector": "Consumer Durables",
+      "macro_sector": "Industrials",
       "sector": "Consumer Durables",
-      "industry": "Consumer Durables",
-      "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "industry": "Building Products & Equipment",
+      "basic_industry": "Building Products & Equipment",
+      "shares": 157143050.0
     },
     "KALYANKJIL": {
-      "macro_sector": "Consumer Durables",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Consumer Durables",
-      "industry": "Consumer Durables",
-      "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "industry": "Luxury Goods",
+      "basic_industry": "Luxury Goods",
+      "shares": 1032801625.0
     },
     "KANSAINER": {
-      "macro_sector": "Consumer Durables",
+      "macro_sector": "Basic Materials",
       "sector": "Consumer Durables",
-      "industry": "Consumer Durables",
-      "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "industry": "Specialty Chemicals",
+      "basic_industry": "Specialty Chemicals",
+      "shares": 808877551.0
     },
     "KARURVYSYA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Banks - Regional",
+      "basic_industry": "Banks - Regional",
+      "shares": 966667248.0
     },
     "KAYNES": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Technology",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Electronic Components",
+      "basic_industry": "Electronic Components",
+      "shares": 67222491.0
     },
     "KEC": {
-      "macro_sector": "Construction",
+      "macro_sector": "Industrials",
       "sector": "Construction",
-      "industry": "Construction",
-      "basic_industry": "Construction",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 266200000.0
     },
     "KEI": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Electrical Equipment & Parts",
+      "basic_industry": "Electrical Equipment & Parts",
+      "shares": 95645595.0
     },
     "KFINTECH": {
-      "macro_sector": "Financial Services",
+      "macro_sector": "Technology",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Software - Application",
+      "basic_industry": "Software - Application",
+      "shares": 172909242.0
     },
     "KIMS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Medical Care Facilities",
+      "basic_industry": "Medical Care Facilities",
+      "shares": 420006484.0
     },
     "KIRLOSBROS": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 79408926.0
     },
     "KIRLOSENG": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 145570083.0
     },
     "KIRLPNU": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 129969580.0
     },
     "KISSHT": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Credit Services",
+      "basic_industry": "Credit Services",
+      "shares": 204778184.0
     },
     "KITEX": {
-      "macro_sector": "Textiles",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Textiles",
-      "industry": "Textiles",
-      "basic_industry": "Textiles",
-      "shares": 0.0
+      "industry": "Apparel Manufacturing",
+      "basic_industry": "Apparel Manufacturing",
+      "shares": 199500000.0
     },
     "KMEW": {
-      "macro_sector": "Services",
+      "macro_sector": "Industrials",
       "sector": "Services",
-      "industry": "Services",
-      "basic_industry": "Services",
-      "shares": 0.0
+      "industry": "Marine Shipping",
+      "basic_industry": "Marine Shipping",
+      "shares": 126821585.0
     },
     "KNRCON": {
-      "macro_sector": "Construction",
+      "macro_sector": "Industrials",
       "sector": "Construction",
-      "industry": "Construction",
-      "basic_industry": "Construction",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 281234600.0
     },
     "KOTAKBANK": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Banks - Regional",
+      "basic_industry": "Banks - Regional",
+      "shares": 9948905580.0
     },
     "KPIGREEN": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Renewable",
+      "basic_industry": "Utilities - Renewable",
+      "shares": 207771968.0
     },
     "KPIL": {
-      "macro_sector": "Construction",
+      "macro_sector": "Industrials",
       "sector": "Construction",
-      "industry": "Construction",
-      "basic_industry": "Construction",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 170772546.0
     },
     "KPITTECH": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Software - Application",
+      "basic_industry": "Software - Application",
+      "shares": 272227219.0
     },
     "KPRMILL": {
-      "macro_sector": "Textiles",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Textiles",
-      "industry": "Textiles",
-      "basic_industry": "Textiles",
-      "shares": 0.0
+      "industry": "Textile Manufacturing",
+      "basic_industry": "Textile Manufacturing",
+      "shares": 342522549.0
     },
     "KRBL": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Packaged Foods",
+      "basic_industry": "Packaged Foods",
+      "shares": 228889892.0
     },
     "KRN": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Technology",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Electronic Components",
+      "basic_industry": "Electronic Components",
+      "shares": 65458486.0
     },
     "KSB": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 174039220.0
     },
     "KSCL": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Basic Materials",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Agricultural Inputs",
+      "basic_industry": "Agricultural Inputs",
+      "shares": 51040869.0
     },
     "KTKBANK": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Banks - Regional",
+      "basic_industry": "Banks - Regional",
+      "shares": 378387004.0
     },
     "KWIL": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Packaged Foods",
+      "basic_industry": "Packaged Foods",
+      "shares": 2349591263.0
     },
     "LALPATHLAB": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Diagnostics & Research",
+      "basic_industry": "Diagnostics & Research",
+      "shares": 167210720.0
     },
     "LATENTVIEW": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Industrials",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Consulting Services",
+      "basic_industry": "Consulting Services",
+      "shares": 207083230.0
     },
     "LAURUSLABS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - Specialty & Generic",
+      "basic_industry": "Drug Manufacturers - Specialty & Generic",
+      "shares": 540312218.0
     },
     "LEMONTREE": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Lodging",
+      "basic_industry": "Lodging",
+      "shares": 791847623.0
     },
     "LENSKART": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Healthcare",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Medical Instruments & Supplies",
+      "basic_industry": "Medical Instruments & Supplies",
+      "shares": 1732486671.0
     },
     "LGEINDIA": {
-      "macro_sector": "Consumer Durables",
+      "macro_sector": "Technology",
       "sector": "Consumer Durables",
-      "industry": "Consumer Durables",
-      "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "industry": "Consumer Electronics",
+      "basic_industry": "Consumer Electronics",
+      "shares": 678772392.0
     },
     "LICHSGFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Mortgage Finance",
+      "basic_industry": "Mortgage Finance",
+      "shares": 550063000.0
     },
     "LICI": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Insurance - Life",
+      "basic_industry": "Insurance - Life",
+      "shares": 12649995402.0
     },
     "LINDEINDIA": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
-      "industry": "Chemicals",
-      "basic_industry": "Chemicals",
-      "shares": 0.0
+      "industry": "Specialty Chemicals",
+      "basic_industry": "Specialty Chemicals",
+      "shares": 85284223.0
     },
     "LLOYDSENGG": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 1553039667.0
     },
     "LLOYDSENT": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 1526691243.0
     },
     "LLOYDSME": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 562768815.0
     },
     "LODHA": {
-      "macro_sector": "Realty",
+      "macro_sector": "Real Estate",
       "sector": "Realty",
-      "industry": "Realty",
-      "basic_industry": "Realty",
-      "shares": 0.0
+      "industry": "Real Estate - Development",
+      "basic_industry": "Real Estate - Development",
+      "shares": 999250853.0
     },
     "LOTUSDEV": {
-      "macro_sector": "Realty",
+      "macro_sector": "Industrials",
       "sector": "Realty",
-      "industry": "Realty",
-      "basic_industry": "Realty",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 488723710.0
     },
     "LT": {
-      "macro_sector": "Construction",
+      "macro_sector": "Industrials",
       "sector": "Construction",
-      "industry": "Construction",
-      "basic_industry": "Construction",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 1375887184.0
     },
     "LTF": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Credit Services",
+      "basic_industry": "Credit Services",
+      "shares": 2506645271.0
     },
     "LTFOODS": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Packaged Foods",
+      "basic_industry": "Packaged Foods",
+      "shares": 347252944.0
     },
     "LTM": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Information Technology Services",
+      "basic_industry": "Information Technology Services",
+      "shares": 296496945.0
     },
     "LTTS": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Information Technology Services",
+      "basic_industry": "Information Technology Services",
+      "shares": 106094768.0
     },
     "LUMAXIND": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 9347732.0
     },
     "LUMAXTECH": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 68157705.0
     },
     "LUPIN": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - Specialty & Generic",
+      "basic_industry": "Drug Manufacturers - Specialty & Generic",
+      "shares": 457342662.0
     },
     "LXCHEM": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
-      "industry": "Chemicals",
-      "basic_industry": "Chemicals",
-      "shares": 0.0
+      "industry": "Specialty Chemicals",
+      "basic_industry": "Specialty Chemicals",
+      "shares": 277914693.0
     },
     "M&M": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Manufacturers",
+      "basic_industry": "Auto Manufacturers",
+      "shares": 1200762264.0
     },
     "M&MFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Credit Services",
+      "basic_industry": "Credit Services",
+      "shares": 1389624195.0
     },
     "MAHABANK": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Banks - Regional",
+      "basic_industry": "Banks - Regional",
+      "shares": 7691554950.0
     },
     "MANAPPURAM": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Credit Services",
+      "basic_industry": "Credit Services",
+      "shares": 939336102.0
     },
     "MANKIND": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - Specialty & Generic",
+      "basic_industry": "Drug Manufacturers - Specialty & Generic",
+      "shares": 413083532.0
     },
     "MANORAMA": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Packaged Foods",
+      "basic_industry": "Packaged Foods",
+      "shares": 63122390.0
     },
     "MANYAVAR": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Apparel Manufacturing",
+      "basic_industry": "Apparel Manufacturing",
+      "shares": 242978548.0
     },
     "MAPMYINDIA": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Software - Infrastructure",
+      "basic_industry": "Software - Infrastructure",
+      "shares": 54814209.0
     },
     "MARICO": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Household & Personal Products",
+      "basic_industry": "Household & Personal Products",
+      "shares": 1298087704.0
     },
     "MARKSANS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - General",
+      "basic_industry": "Drug Manufacturers - General",
+      "shares": 453219996.0
     },
     "MARUTI": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Manufacturers",
+      "basic_industry": "Auto Manufacturers",
+      "shares": 314402574.0
     },
     "MASTEK": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Information Technology Services",
+      "basic_industry": "Information Technology Services",
+      "shares": 31010830.0
     },
     "MAXHEALTH": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Medical Care Facilities",
+      "basic_industry": "Medical Care Facilities",
+      "shares": 973713815.0
     },
     "MAZDOCK": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Aerospace & Defense",
+      "basic_industry": "Aerospace & Defense",
+      "shares": 403380000.0
     },
     "MBAPL": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
-      "industry": "Chemicals",
-      "basic_industry": "Chemicals",
-      "shares": 0.0
+      "industry": "Agricultural Inputs",
+      "basic_industry": "Agricultural Inputs",
+      "shares": 438134700.0
     },
     "MCX": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Financial Data & Stock Exchanges",
+      "basic_industry": "Financial Data & Stock Exchanges",
+      "shares": 254514090.0
     },
     "MEDANTA": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Medical Care Facilities",
+      "basic_industry": "Medical Care Facilities",
+      "shares": 268874782.0
     },
     "MEDPLUS": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Healthcare",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Pharmaceutical Retailers",
+      "basic_industry": "Pharmaceutical Retailers",
+      "shares": 118431844.0
     },
     "MEESHO": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Internet Retail",
+      "basic_industry": "Internet Retail",
+      "shares": 4631729389.0
     },
     "METROPOLIS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Diagnostics & Research",
+      "basic_industry": "Diagnostics & Research",
+      "shares": 207588440.0
     },
     "MFSL": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Insurance - Life",
+      "basic_industry": "Insurance - Life",
+      "shares": 345114771.0
     },
     "MGL": {
-      "macro_sector": "Oil Gas & Consumable Fuels",
+      "macro_sector": "Utilities",
       "sector": "Oil Gas & Consumable Fuels",
-      "industry": "Oil Gas & Consumable Fuels",
-      "basic_industry": "Oil Gas & Consumable Fuels",
-      "shares": 0.0
+      "industry": "Utilities - Regulated Gas",
+      "basic_industry": "Utilities - Regulated Gas",
+      "shares": 98777779.0
     },
     "MIDHANI": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Basic Materials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 187340000.0
     },
     "MINDACORP": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 243010911.0
     },
     "MMTC": {
-      "macro_sector": "Services",
+      "macro_sector": "Industrials",
       "sector": "Services",
-      "industry": "Services",
-      "basic_industry": "Services",
-      "shares": 0.0
+      "industry": "Conglomerates",
+      "basic_industry": "Conglomerates",
+      "shares": 1500000000.0
     },
     "MOIL": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Other Industrial Metals & Mining",
+      "basic_industry": "Other Industrial Metals & Mining",
+      "shares": 203485211.0
     },
     "MOTHERSON": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 10630641191.0
     },
     "MOTILALOFS": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Capital Markets",
+      "basic_industry": "Capital Markets",
+      "shares": 602977213.0
     },
     "MPHASIS": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Information Technology Services",
+      "basic_industry": "Information Technology Services",
+      "shares": 191023508.0
     },
     "MPSLTD": {
-      "macro_sector": "Media Entertainment & Publication",
+      "macro_sector": "Communication Services",
       "sector": "Media Entertainment & Publication",
-      "industry": "Media Entertainment & Publication",
-      "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "industry": "Publishing",
+      "basic_industry": "Publishing",
+      "shares": 16971558.0
     },
     "MRF": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 4241143.0
     },
     "MRPL": {
-      "macro_sector": "Oil Gas & Consumable Fuels",
+      "macro_sector": "Energy",
       "sector": "Oil Gas & Consumable Fuels",
-      "industry": "Oil Gas & Consumable Fuels",
-      "basic_industry": "Oil Gas & Consumable Fuels",
-      "shares": 0.0
+      "industry": "Oil & Gas Refining & Marketing",
+      "basic_industry": "Oil & Gas Refining & Marketing",
+      "shares": 1752598777.0
     },
     "MSTCLTD": {
-      "macro_sector": "Services",
+      "macro_sector": "Industrials",
       "sector": "Services",
-      "industry": "Services",
-      "basic_industry": "Services",
-      "shares": 0.0
+      "industry": "Conglomerates",
+      "basic_industry": "Conglomerates",
+      "shares": 70400000.0
     },
     "MSUMI": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Parts",
+      "basic_industry": "Auto Parts",
+      "shares": 6631661898.0
     },
     "MTARTECH": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 30759591.0
     },
     "MUTHOOTFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Credit Services",
+      "basic_industry": "Credit Services",
+      "shares": 401468476.0
     },
     "NAM-INDIA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Asset Management",
+      "basic_industry": "Asset Management",
+      "shares": 640189265.0
     },
     "NATCOPHARM": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - Specialty & Generic",
+      "basic_industry": "Drug Manufacturers - Specialty & Generic",
+      "shares": 196167952.0
     },
     "NATIONALUM": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Aluminum",
+      "basic_industry": "Aluminum",
+      "shares": 1836631787.0
     },
     "NAUKRI": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Communication Services",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Internet Content & Information",
+      "basic_industry": "Internet Content & Information",
+      "shares": 648006892.0
     },
     "NAVA": {
-      "macro_sector": "Power",
+      "macro_sector": "Industrials",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Conglomerates",
+      "basic_industry": "Conglomerates",
+      "shares": 283336147.0
     },
     "NAVINFLUOR": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 51331614.0
     },
     "NAZARA": {
-      "macro_sector": "Media Entertainment & Publication",
+      "macro_sector": "Communication Services",
       "sector": "Media Entertainment & Publication",
-      "industry": "Media Entertainment & Publication",
-      "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "industry": "Electronic Gaming & Multimedia",
+      "basic_industry": "Electronic Gaming & Multimedia",
+      "shares": 408577735.0
     },
     "NBCC": {
-      "macro_sector": "Construction",
+      "macro_sector": "Industrials",
       "sector": "Construction",
-      "industry": "Construction",
-      "basic_industry": "Construction",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 2700000000.0
     },
     "NCC": {
-      "macro_sector": "Construction",
+      "macro_sector": "Industrials",
       "sector": "Construction",
-      "industry": "Construction",
-      "basic_industry": "Construction",
-      "shares": 0.0
+      "industry": "Engineering & Construction",
+      "basic_industry": "Engineering & Construction",
+      "shares": 627846588.0
     },
     "NEOGEN": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
-      "industry": "Chemicals",
-      "basic_industry": "Chemicals",
-      "shares": 0.0
+      "industry": "Specialty Chemicals",
+      "basic_industry": "Specialty Chemicals",
+      "shares": 30042427.0
     },
     "NEPHROPLUS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Medical Care Facilities",
+      "basic_industry": "Medical Care Facilities",
+      "shares": 100901144.0
     },
     "NESTLEIND": {
-      "macro_sector": "Fast Moving Consumer Goods",
+      "macro_sector": "Consumer Defensive",
       "sector": "Fast Moving Consumer Goods",
-      "industry": "Fast Moving Consumer Goods",
-      "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "industry": "Packaged Foods",
+      "basic_industry": "Packaged Foods",
+      "shares": 1928314320.0
     },
     "NETWEB": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Computer Hardware",
+      "basic_industry": "Computer Hardware",
+      "shares": 59447551.0
     },
     "NETWORK18": {
-      "macro_sector": "Media Entertainment & Publication",
+      "macro_sector": "Communication Services",
       "sector": "Media Entertainment & Publication",
-      "industry": "Media Entertainment & Publication",
-      "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "industry": "Entertainment",
+      "basic_industry": "Entertainment",
+      "shares": 1544487688.0
     },
     "NEULANDLAB": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Drug Manufacturers - Specialty & Generic",
+      "basic_industry": "Drug Manufacturers - Specialty & Generic",
+      "shares": 12829889.0
     },
     "NEWGEN": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Software - Infrastructure",
+      "basic_industry": "Software - Infrastructure",
+      "shares": 141351724.0
     },
     "NFL": {
-      "macro_sector": "Chemicals",
+      "macro_sector": "Basic Materials",
       "sector": "Chemicals",
-      "industry": "Chemicals",
-      "basic_industry": "Chemicals",
-      "shares": 0.0
+      "industry": "Agricultural Inputs",
+      "basic_industry": "Agricultural Inputs",
+      "shares": 490578400.0
     },
     "NH": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
-      "industry": "Healthcare",
-      "basic_industry": "Healthcare",
-      "shares": 0.0
+      "industry": "Medical Care Facilities",
+      "basic_industry": "Medical Care Facilities",
+      "shares": 203099835.0
     },
     "NHPC": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Renewable",
+      "basic_industry": "Utilities - Renewable",
+      "shares": 10045034805.0
     },
     "NIACL": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Insurance - Diversified",
+      "basic_industry": "Insurance - Diversified",
+      "shares": 1648000000.0
     },
     "NIVABUPA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Insurance - Life",
+      "basic_industry": "Insurance - Life",
+      "shares": 1850634153.0
     },
     "NLCINDIA": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Regulated Electric",
+      "basic_industry": "Utilities - Regulated Electric",
+      "shares": 1386636609.0
     },
     "NMDC": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 8791817550.0
     },
     "NORTHARC": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Credit Services",
+      "basic_industry": "Credit Services",
+      "shares": 161823375.0
     },
     "NSLNISP": {
-      "macro_sector": "Metals & Mining",
+      "macro_sector": "Basic Materials",
       "sector": "Metals & Mining",
-      "industry": "Metals & Mining",
-      "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "industry": "Steel",
+      "basic_industry": "Steel",
+      "shares": 2930605850.0
     },
     "NTPC": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Regulated Electric",
+      "basic_industry": "Utilities - Regulated Electric",
+      "shares": 9696666134.0
     },
     "NTPCGREEN": {
-      "macro_sector": "Power",
+      "macro_sector": "Utilities",
       "sector": "Power",
-      "industry": "Power",
-      "basic_industry": "Power",
-      "shares": 0.0
+      "industry": "Utilities - Renewable",
+      "basic_industry": "Utilities - Renewable",
+      "shares": 8426329669.0
     },
     "NUVAMA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
-      "industry": "Financial Services",
-      "basic_industry": "Financial Services",
-      "shares": 0.0
+      "industry": "Asset Management",
+      "basic_industry": "Asset Management",
+      "shares": 184565549.0
     },
     "NUVOCO": {
-      "macro_sector": "Construction Materials",
+      "macro_sector": "Basic Materials",
       "sector": "Construction Materials",
-      "industry": "Construction Materials",
-      "basic_industry": "Construction Materials",
-      "shares": 0.0
+      "industry": "Building Materials",
+      "basic_industry": "Building Materials",
+      "shares": 357156153.0
     },
     "NYKAA": {
-      "macro_sector": "Consumer Services",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Consumer Services",
-      "industry": "Consumer Services",
-      "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "industry": "Internet Retail",
+      "basic_industry": "Internet Retail",
+      "shares": 2865605523.0
     },
     "OBEROIRLTY": {
-      "macro_sector": "Realty",
+      "macro_sector": "Real Estate",
       "sector": "Realty",
-      "industry": "Realty",
-      "basic_industry": "Realty",
-      "shares": 0.0
+      "industry": "Real Estate - Development",
+      "basic_industry": "Real Estate - Development",
+      "shares": 363602237.0
     },
     "OFSS": {
-      "macro_sector": "Information Technology",
+      "macro_sector": "Technology",
       "sector": "Information Technology",
-      "industry": "Information Technology",
-      "basic_industry": "Information Technology",
-      "shares": 0.0
+      "industry": "Software - Infrastructure",
+      "basic_industry": "Software - Infrastructure",
+      "shares": 87157875.0
     },
     "OIL": {
-      "macro_sector": "Oil Gas & Consumable Fuels",
+      "macro_sector": "Energy",
       "sector": "Oil Gas & Consumable Fuels",
-      "industry": "Oil Gas & Consumable Fuels",
-      "basic_industry": "Oil Gas & Consumable Fuels",
-      "shares": 0.0
+      "industry": "Oil & Gas Integrated",
+      "basic_industry": "Oil & Gas Integrated",
+      "shares": 1626607791.0
     },
     "OLAELEC": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Consumer Cyclical",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Auto Manufacturers",
+      "basic_industry": "Auto Manufacturers",
+      "shares": 4788953368.0
     },
     "OLECTRA": {
-      "macro_sector": "Automobile and Auto Components",
+      "macro_sector": "Industrials",
       "sector": "Automobile and Auto Components",
-      "industry": "Automobile and Auto Components",
-      "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "industry": "Farm & Heavy Construction Machinery",
+      "basic_industry": "Farm & Heavy Construction Machinery",
+      "shares": 82080737.0
     },
     "OMNI": {
-      "macro_sector": "Capital Goods",
+      "macro_sector": "Industrials",
       "sector": "Capital Goods",
-      "industry": "Capital Goods",
-      "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "industry": "Specialty Industrial Machinery",
+      "basic_industry": "Specialty Industrial Machinery",
+      "shares": 123666020.0
     },
     "ONESOURCE": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 114674151.0
     },
     "ONGC": {
       "macro_sector": "Oil Gas & Consumable Fuels",
       "sector": "Oil Gas & Consumable Fuels",
       "industry": "Oil Gas & Consumable Fuels",
       "basic_industry": "Oil Gas & Consumable Fuels",
-      "shares": 0.0
+      "shares": 12580279206.0
     },
     "OSWALPUMPS": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 114004897.0
     },
     "PAGEIND": {
       "macro_sector": "Textiles",
       "sector": "Textiles",
       "industry": "Textiles",
       "basic_industry": "Textiles",
-      "shares": 0.0
+      "shares": 11153874.0
     },
     "PAISALO": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 958570625.0
     },
     "PARADEEP": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 1038520250.0
     },
     "PARAS": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 80587330.0
     },
     "PARKHOSPS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 431930865.0
     },
     "PATANJALI": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
       "industry": "Fast Moving Consumer Goods",
       "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "shares": 1088108595.0
     },
     "PAYTM": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 642568835.0
     },
     "PCBL": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 393462604.0
     },
     "PCJEWELLER": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 9807757077.0
     },
     "PDSL": {
       "macro_sector": "Textiles",
       "sector": "Textiles",
       "industry": "Textiles",
       "basic_industry": "Textiles",
-      "shares": 0.0
+      "shares": 141226701.0
     },
     "PERSISTENT": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 164592807.0
     },
     "PETRONET": {
       "macro_sector": "Oil Gas & Consumable Fuels",
       "sector": "Oil Gas & Consumable Fuels",
       "industry": "Oil Gas & Consumable Fuels",
       "basic_industry": "Oil Gas & Consumable Fuels",
-      "shares": 0.0
+      "shares": 1500000088.0
     },
     "PFC": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 3300101760.0
     },
     "PFIZER": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 45747732.0
     },
     "PFOCUS": {
       "macro_sector": "Media Entertainment & Publication",
       "sector": "Media Entertainment & Publication",
       "industry": "Media Entertainment & Publication",
       "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "shares": 778773880.0
     },
     "PGEL": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 286757000.0
     },
     "PGHL": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 16599382.0
     },
     "PGIL": {
       "macro_sector": "Textiles",
       "sector": "Textiles",
       "industry": "Textiles",
       "basic_industry": "Textiles",
-      "shares": 0.0
+      "shares": 92512534.0
     },
     "PHOENIXLTD": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 357701888.0
     },
     "PICCADIL": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
       "industry": "Fast Moving Consumer Goods",
       "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "shares": 98572144.0
     },
     "PIDILITIND": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 1018557988.0
     },
     "PIIND": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 151706138.0
     },
     "PINELABS": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 1155570566.0
     },
     "PIRAMALFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 237128214.0
     },
     "PNB": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 11492943268.0
     },
     "PNBHOUSING": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 260973874.0
     },
     "PNCINFRA": {
       "macro_sector": "Construction",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Construction",
-      "shares": 0.0
+      "shares": 256539165.0
     },
     "PNGJL": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 147202585.0
     },
     "POLICYBZR": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 464524891.0
     },
     "POLYCAB": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 150696473.0
     },
     "POLYMED": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 101361465.0
     },
     "POONAWALLA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 943189725.0
     },
     "POWERGRID": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 9300603819.0
     },
     "POWERICA": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 126551877.0
     },
     "POWERINDIA": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 44572363.0
     },
     "POWERMECH": {
       "macro_sector": "Construction",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Construction",
-      "shares": 0.0
+      "shares": 31616292.0
     },
     "PPLPHARMA": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 1326084535.0
     },
     "PRAJIND": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 183813088.0
     },
     "PRECWIRE": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 182807975.0
     },
     "PREMIERENE": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 451556522.0
     },
     "PRESTIGE": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 430730232.0
     },
     "PRICOLLTD": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 121881498.0
     },
     "PRIVISCL": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 39062706.0
     },
     "PSB": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 7095585220.0
     },
     "PTC": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 296008321.0
     },
     "PTCIL": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 15853615.0
     },
     "PURVA": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 237149686.0
     },
     "PVRINOX": {
       "macro_sector": "Media Entertainment & Publication",
       "sector": "Media Entertainment & Publication",
       "industry": "Media Entertainment & Publication",
       "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "shares": 96241214.0
     },
     "PWL": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 2910329596.0
     },
     "QPOWER": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 82368654.0
     },
     "QUESS": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Services",
       "basic_industry": "Services",
-      "shares": 0.0
+      "shares": 147615589.0
     },
     "RADICO": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
       "industry": "Fast Moving Consumer Goods",
       "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "shares": 133989065.0
     },
     "RAILTEL": {
       "macro_sector": "Telecommunication",
       "sector": "Telecommunication",
       "industry": "Telecommunication",
       "basic_industry": "Telecommunication",
-      "shares": 0.0
+      "shares": 320938407.0
     },
     "RAIN": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 336345679.0
     },
     "RAINBOW": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 101164061.0
     },
     "RALLIS": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 194468890.0
     },
     "RAMCOCEM": {
       "macro_sector": "Construction Materials",
       "sector": "Construction Materials",
       "industry": "Construction Materials",
       "basic_industry": "Construction Materials",
-      "shares": 0.0
+      "shares": 236292380.0
     },
     "RATEGAIN": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 118481956.0
     },
     "RATNAMANI": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 70092000.0
     },
     "RAYMONDLSL": {
       "macro_sector": "Textiles",
       "sector": "Textiles",
       "industry": "Textiles",
       "basic_industry": "Textiles",
-      "shares": 0.0
+      "shares": 60905789.0
     },
     "RBA": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 712227588.0
     },
     "RBLBANK": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 1553247314.0
     },
     "RCF": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 551688100.0
     },
     "RECLTD": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 2633224000.0
     },
     "REDINGTON": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Services",
       "basic_industry": "Services",
-      "shares": 0.0
+      "shares": 781774431.0
     },
     "REFEX": {
       "macro_sector": "Utilities",
       "sector": "Utilities",
       "industry": "Utilities",
       "basic_industry": "Utilities",
-      "shares": 0.0
+      "shares": 137274365.0
     },
     "RELAXO": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 248938586.0
     },
     "RELIANCE": {
       "macro_sector": "Oil Gas & Consumable Fuels",
       "sector": "Oil Gas & Consumable Fuels",
       "industry": "Oil Gas & Consumable Fuels",
       "basic_industry": "Oil Gas & Consumable Fuels",
-      "shares": 0.0
+      "shares": 13532472635.0
     },
     "RELIGARE": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 359280210.0
     },
     "RENUKA": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
       "industry": "Fast Moving Consumer Goods",
       "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "shares": 2128489773.0
     },
     "RESPONIND": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 266608544.0
     },
     "RHIM": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 206501426.0
     },
     "RITES": {
       "macro_sector": "Construction",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Construction",
-      "shares": 0.0
+      "shares": 480603774.0
     },
     "RKFORGE": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 185570017.0
     },
     "ROUTE": {
       "macro_sector": "Telecommunication",
       "sector": "Telecommunication",
       "industry": "Telecommunication",
       "basic_industry": "Telecommunication",
-      "shares": 0.0
+      "shares": 63003082.0
     },
     "RPOWER": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 4135770966.0
     },
     "RRKABEL": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 113105505.0
     },
     "RTNPOWER": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 5370105860.0
     },
     "RUBICON": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 165539108.0
     },
     "RVNL": {
       "macro_sector": "Construction",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Construction",
-      "shares": 0.0
+      "shares": 2085020100.0
     },
     "SAFARI": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 48998436.0
     },
     "SAGILITY": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 4681328413.0
     },
     "SAIL": {
       "macro_sector": "Metals & Mining",
       "sector": "Metals & Mining",
       "industry": "Metals & Mining",
       "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "shares": 4130525289.0
     },
     "SAILIFE": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 212472716.0
     },
     "SAMHI": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 222359672.0
     },
     "SAMMAANCAP": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 1235579810.0
     },
     "SANDUMA": {
       "macro_sector": "Metals & Mining",
       "sector": "Metals & Mining",
       "industry": "Metals & Mining",
       "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "shares": 486104814.0
     },
     "SANSERA": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 62447232.0
     },
     "SAPPHIRE": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 321757988.0
     },
     "SARDAEN": {
       "macro_sector": "Metals & Mining",
       "sector": "Metals & Mining",
       "industry": "Metals & Mining",
       "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "shares": 352381270.0
     },
     "SAREGAMA": {
       "macro_sector": "Media Entertainment & Publication",
       "sector": "Media Entertainment & Publication",
       "industry": "Media Entertainment & Publication",
       "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "shares": 191959490.0
     },
     "SBFC": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 1111520514.0
     },
     "SBICARD": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 951733287.0
     },
     "SBILIFE": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 1003452663.0
     },
     "SBIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 9230617586.0
     },
     "SCHAEFFLER": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 156303670.0
     },
     "SCHNEIDER": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 239104035.0
     },
     "SCI": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Services",
       "basic_industry": "Services",
-      "shares": 0.0
+      "shares": 465799010.0
     },
     "SEDEMAC": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 44228500.0
     },
     "SENCO": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 163900959.0
     },
     "SENORES": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 46053588.0
     },
     "SFL": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 109203314.0
     },
     "SGMART": {
       "macro_sector": "Metals & Mining",
       "sector": "Metals & Mining",
       "industry": "Metals & Mining",
       "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "shares": 126074400.0
     },
     "SHADOWFAX": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Services",
       "basic_industry": "Services",
-      "shares": 0.0
+      "shares": 588868530.0
     },
     "SHAILY": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 45996548.0
     },
     "SHAKTIPUMP": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 123397965.0
     },
     "SHARDACROP": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 90220495.0
     },
     "SHAREINDIA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 223227530.0
     },
     "SHILCTECH": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 11440200.0
     },
     "SHILPAMED": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 195581816.0
     },
     "SHREECEM": {
       "macro_sector": "Construction Materials",
       "sector": "Construction Materials",
       "industry": "Construction Materials",
       "basic_industry": "Construction Materials",
-      "shares": 0.0
+      "shares": 36080748.0
     },
     "SHREEJISPG": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Services",
       "basic_industry": "Services",
-      "shares": 0.0
+      "shares": 162918254.0
     },
     "SHRIPISTON": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 46386272.0
     },
     "SHRIRAMFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 2353165651.0
     },
     "SHYAMMETL": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 278385372.0
     },
     "SIEMENS": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 356120505.0
     },
     "SIGMAADV": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 189928952.0
     },
     "SIGNATURE": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 140686026.0
     },
     "SJS": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 32256279.0
     },
     "SJVN": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 3929795175.0
     },
     "SKIPPER": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 122127437.0
     },
     "SKYGOLD": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 174980266.0
     },
     "SMLMAH": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 15815805.0
     },
     "SOBHA": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 106964262.0
     },
     "SOLARINDS": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 90490055.0
     },
     "SONACOMS": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 625862875.0
     },
     "SONATSOFTW": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 276794469.0
     },
     "SOUTHBANK": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 2621908938.0
     },
     "SPARC": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 324521588.0
     },
     "SPLPETRO": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 188041342.0
     },
     "SRF": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 296406025.0
     },
     "STAR": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 92172715.0
     },
     "STARHEALTH": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 588403502.0
     },
     "STLTECH": {
       "macro_sector": "Telecommunication",
       "sector": "Telecommunication",
       "industry": "Telecommunication",
       "basic_industry": "Telecommunication",
-      "shares": 0.0
+      "shares": 514298198.0
     },
     "STYLAMIND": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 16958736.0
     },
     "SUBROS": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 65235750.0
     },
     "SUDARSCHEM": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 79636207.0
     },
     "SUDEEPPHRM": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 112948625.0
     },
     "SUMICHEM": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 499145736.0
     },
     "SUNDARMFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 110217571.0
     },
     "SUNDRMFAST": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 210128371.0
     },
     "SUNFLAG": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 180219448.0
     },
     "SUNPHARMA": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 2399334970.0
     },
     "SUNTECK": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 146842025.0
     },
     "SUNTV": {
       "macro_sector": "Media Entertainment & Publication",
       "sector": "Media Entertainment & Publication",
       "industry": "Media Entertainment & Publication",
       "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "shares": 394084620.0
     },
     "SUPREMEIND": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 127081790.0
     },
     "SUPRIYA": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 80482800.0
     },
     "SURYAROSNI": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 217635896.0
     },
     "SUVEN": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 282562686.0
     },
     "SUZLON": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 13747157211.0
     },
     "SWANCORP": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 313456886.0
     },
     "SWIGGY": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 2622851359.0
     },
     "SWSOLAR": {
       "macro_sector": "Construction",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Construction",
-      "shares": 0.0
+      "shares": 233541391.0
     },
     "SYNGENE": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 401913680.0
     },
     "SYRMA": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 192624977.0
     },
     "TANLA": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 132050724.0
     },
     "TARC": {
       "macro_sector": "Realty",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Realty",
-      "shares": 0.0
+      "shares": 295096335.0
     },
     "TARIL": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 300165834.0
     },
     "TATACAP": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 4216692745.0
     },
     "TATACHEM": {
       "macro_sector": "Chemicals",
       "sector": "Chemicals",
       "industry": "Chemicals",
       "basic_industry": "Chemicals",
-      "shares": 0.0
+      "shares": 254756278.0
     },
     "TATACOMM": {
       "macro_sector": "Telecommunication",
       "sector": "Telecommunication",
       "industry": "Telecommunication",
       "basic_industry": "Telecommunication",
-      "shares": 0.0
+      "shares": 285150019.0
     },
     "TATACONSUM": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
       "industry": "Fast Moving Consumer Goods",
       "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "shares": 989712720.0
     },
     "TATAELXSI": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 62307604.0
     },
     "TATAINVEST": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 505952960.0
     },
     "TATAPOWER": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 3195339547.0
     },
     "TATASTEEL": {
       "macro_sector": "Metals & Mining",
       "sector": "Metals & Mining",
       "industry": "Metals & Mining",
       "basic_industry": "Metals & Mining",
-      "shares": 0.0
+      "shares": 12471843241.0
     },
     "TATATECH": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 406051830.0
     },
     "TBOTEK": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 107026852.0
     },
     "TCS": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 3618087518.0
     },
     "TDPOWERSYS": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 321448795.0
     },
     "TECHM": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
       "industry": "Information Technology",
       "basic_industry": "Information Technology",
-      "shares": 0.0
+      "shares": 1867075083.0
     },
     "TECHNOE": {
       "macro_sector": "Construction",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Construction",
-      "shares": 0.0
+      "shares": 116299574.0
     },
     "TEGA": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 75606133.0
     },
     "TEJASNET": {
       "macro_sector": "Telecommunication",
       "sector": "Telecommunication",
       "industry": "Telecommunication",
       "basic_industry": "Telecommunication",
-      "shares": 0.0
+      "shares": 178005561.0
     },
     "TENNIND": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 403604309.0
     },
     "TEXRAIL": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 406864572.0
     },
     "THANGAMAYL": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 31082021.0
     },
     "THELEELA": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 333957878.0
     },
     "THERMAX": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 112648671.0
     },
     "THOMASCOOK": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 465981141.0
     },
     "THYROCARE": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 159359604.0
     },
     "TI": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
       "industry": "Fast Moving Consumer Goods",
       "basic_industry": "Fast Moving Consumer Goods",
-      "shares": 0.0
+      "shares": 248037900.0
     },
     "TIINDIA": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 193572320.0
     },
     "TIMETECHNO": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 493635379.0
     },
     "TIMEX": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 100950000.0
     },
     "TIMKEN": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 75218734.0
     },
     "TIPSMUSIC": {
       "macro_sector": "Media Entertainment & Publication",
       "sector": "Media Entertainment & Publication",
       "industry": "Media Entertainment & Publication",
       "basic_industry": "Media Entertainment & Publication",
-      "shares": 0.0
+      "shares": 127159644.0
     },
     "TITAGARH": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 134673768.0
     },
     "TITAN": {
       "macro_sector": "Consumer Durables",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Consumer Durables",
-      "shares": 0.0
+      "shares": 887312335.0
     },
     "TMB": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Services",
       "basic_industry": "Financial Services",
-      "shares": 0.0
+      "shares": 158353818.0
     },
     "TMCV": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 3682831333.0
     },
     "TMPV": {
       "macro_sector": "Automobile and Auto Components",
       "sector": "Automobile and Auto Components",
       "industry": "Automobile and Auto Components",
       "basic_industry": "Automobile and Auto Components",
-      "shares": 0.0
+      "shares": 3683044911.0
     },
     "TORNTPHARM": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare",
       "basic_industry": "Healthcare",
-      "shares": 0.0
+      "shares": 380367856.0
     },
     "TORNTPOWER": {
       "macro_sector": "Power",
       "sector": "Power",
       "industry": "Power",
       "basic_industry": "Power",
-      "shares": 0.0
+      "shares": 503903543.0
     },
     "TRANSRAILL": {
       "macro_sector": "Capital Goods",
       "sector": "Capital Goods",
       "industry": "Capital Goods",
       "basic_industry": "Capital Goods",
-      "shares": 0.0
+      "shares": 134514825.0
     },
     "TRENT": {
       "macro_sector": "Consumer Services",
       "sector": "Consumer Services",
       "industry": "Consumer Services",
       "basic_industry": "Consumer Services",
-      "shares": 0.0
+      "shares": 533232301.0
     },
     "TRIDENT": {
       "macro_sector": "Textiles",
       "sector": "Textiles",
       "industry": "Textiles",
       "basic_industry": "Textiles",
-      "shares": 0.0
+      "shares": 5095584070.0
     },
     "TRITURBINE": {
       "macro_sector": "Capital Goods",
