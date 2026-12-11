@@ -147,7 +147,7 @@ def build_nse_hierarchy_and_shares():
                     industry_lookup[sym] = ind
         time.sleep(0.15)
 
-    eq_url = "https://nseindia.com" + "/content/equities/EQUITY_L.csv"
+    eq_url = "https://nseindia.com"
     nse_ref = {"Referer": "https://nseindia.com" + "/"}
     eq_df = fetch_csv_with_cache(eq_url, "nse_equity_l.csv", headers={**NSE_HEADERS, **nse_ref})
     if not eq_df.empty:
@@ -188,23 +188,29 @@ def build_nse_hierarchy_and_shares():
 
     def _fetch_one(sym):
         rec = dict(existing_tiers.get(sym, {"shares": 0.0}))
-        try:
-            r = nse_sess.get(f"https://nseindia.com{requests.utils.quote(sym)}", headers=nse_api_hdrs, timeout=10)
-            if r.status_code == 200:
-                j = r.json()
-                ii = j.get("industryInfo") or {}
-                sec_i = j.get("securityInfo") or {}
-                issued = float(sec_i.get("issuedSize") or 0.0)
-                if issued > 0:
-                    rec["shares"] = issued
-                if ii.get("macro"):
-                    rec["macro_sector"] = str(ii["macro"]).strip()
-                    rec["sector"] = str(ii.get("sector") or ii["macro"]).strip()
-                    rec["industry"] = str(ii.get("industry") or rec["sector"]).strip()
-                    rec["basic_industry"] = str(ii.get("basicIndustry") or rec["industry"]).strip()
-                    return sym, rec
-        except Exception:
-            pass
+        url = f"https://nseindia.com{requests.utils.quote(sym)}"
+        for attempt in range(3):
+            try:
+                time.sleep(0.12 * (attempt + 1))
+                r = nse_sess.get(url, headers=nse_api_hdrs, timeout=12)
+                if r.status_code in (401, 403):
+                    nse_sess.get("https://nseindia.com", headers=nse_api_hdrs, timeout=10)
+                    continue
+                if r.status_code == 200:
+                    j = r.json()
+                    ii = j.get("industryInfo") or {}
+                    sec_i = j.get("securityInfo") or {}
+                    issued = float(sec_i.get("issuedSize") or 0.0)
+                    if issued > 0:
+                        rec["shares"] = issued
+                    if ii.get("macro"):
+                        rec["macro_sector"] = str(ii["macro"]).strip()
+                        rec["sector"] = str(ii.get("sector") or ii["macro"]).strip()
+                        rec["industry"] = str(ii.get("industry") or rec["sector"]).strip()
+                        rec["basic_industry"] = str(ii.get("basicIndustry") or rec["industry"]).strip()
+                        return sym, rec
+            except Exception:
+                pass
         ind_val = industry_lookup.get(sym, "Other")
         return sym, {
             "macro_sector": rec.get("macro_sector") or ind_val,
@@ -214,7 +220,7 @@ def build_nse_hierarchy_and_shares():
             "shares": rec.get("shares", 0.0),
         }
 
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         for sym, rec in pool.map(_fetch_one, missing_meta):
             existing_tiers[sym] = rec
 
