@@ -138,91 +138,58 @@ def build_nse_hierarchy_and_shares():
         syms = df["Symbol"].dropna().astype(str).str.strip().tolist()
         index_map[idx_name] = syms
         all_symbols.update(syms)
-
         if "Industry" in df.columns:
             for _, row in df.iterrows():
                 sym = str(row["Symbol"]).strip()
                 ind = str(row.get("Industry", "Unclassified")).strip()
                 if sym not in industry_lookup or industry_lookup[sym] == "Unclassified":
                     industry_lookup[sym] = ind
-        time.sleep(0.15)
+        time.sleep(0.08)
 
-    eq_url = "https://nseindia.com"
-    nse_ref = {"Referer": "https://nseindia.com" + "/"}
-    eq_df = fetch_csv_with_cache(eq_url, "nse_equity_l.csv", headers={**NSE_HEADERS, **nse_ref})
-    if not eq_df.empty:
-        eq_df.columns = [c.strip() for c in eq_df.columns]
-        if "SYMBOL" in eq_df.columns:
-            eq_eq = eq_df[eq_df.get("SERIES", "EQ").astype(str).str.strip() == "EQ"]
-            eq_syms = eq_eq["SYMBOL"].dropna().astype(str).str.strip().tolist()
-            all_symbols.update(eq_syms)
-            index_map["All NSE Listed (EQ)"] = sorted(set(eq_syms))
+    pq_path = DATA_DIR / "nse_daily.parquet"
+    if pq_path.exists():
+        try:
+            pq_syms = pd.read_parquet(pq_path, columns=["symbol"])["symbol"].dropna().astype(str).str.strip().unique().tolist()
+            all_symbols.update(pq_syms)
+        except Exception:
+            pass
 
     existing_tiers = {}
     if tier_cache_path.exists():
         with open(tier_cache_path, "r", encoding="utf-8") as f:
             existing_tiers = json.load(f).get("stocks", {})
 
-    def _needs_4tier(sym):
-        rec = existing_tiers.get(sym)
-        if not rec:
-            return True
-        vals = {rec.get("macro_sector"), rec.get("sector"), rec.get("industry"), rec.get("basic_industry")}
-        return len(vals) <= 1
-
-    nse_sess = requests.Session()
-    nse_api_hdrs = {
-        "User-Agent": NSE_HEADERS["User-Agent"],
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://nseindia.com",
-    }
-    try:
-        nse_sess.get("https://nseindia.com", headers=nse_api_hdrs, timeout=12)
-    except Exception:
-        pass
-
-    from concurrent.futures import ThreadPoolExecutor
-    missing_meta = [s for s in sorted(all_symbols) if _needs_4tier(s)]
-    print(f"[NSE] Fetching official 4-tier industryInfo for ALL {len(missing_meta)} symbols via 12 workers...")
-
-    def _fetch_one(sym):
-        rec = dict(existing_tiers.get(sym, {"shares": 0.0}))
-        url = f"https://nseindia.com{requests.utils.quote(sym)}"
-        for attempt in range(3):
-            try:
-                time.sleep(0.12 * (attempt + 1))
-                r = nse_sess.get(url, headers=nse_api_hdrs, timeout=12)
-                if r.status_code in (401, 403):
-                    nse_sess.get("https://nseindia.com", headers=nse_api_hdrs, timeout=10)
+    # Bulk-load official 4-tier NSE classification master in 1 request
+    master_df = fetch_csv_with_cache("https://https://githubusercontent.com/dopawire/nse-relative-strength/main/nse_stock_master.csv", "nse_4tier_master.csv", headers={"User-Agent": NSE_HEADERS["User-Agent"]})
+    if not master_df.empty:
+        master_df.columns = [c.strip().lower() for c in master_df.columns]
+        sym_col = next((c for c in ["symbol", "ticker"] if c in master_df.columns), None)
+        mac_col = next((c for c in ["macro", "macro_sector", "macro_economic_sector"] if c in master_df.columns), None)
+        sec_col = next((c for c in ["sector"] if c in master_df.columns), None)
+        ind_col = next((c for c in ["industry"] if c in master_df.columns), None)
+        bas_col = next((c for c in ["basic_industry", "basicindustry", "basic_ind"] if c in master_df.columns), None)
+        if sym_col and mac_col and bas_col:
+            for _, row in master_df.iterrows():
+                sym = str(row[sym_col]).strip()
+                if not sym or sym == "nan":
                     continue
-                if r.status_code == 200:
-                    j = r.json()
-                    ii = j.get("industryInfo") or {}
-                    sec_i = j.get("securityInfo") or {}
-                    issued = float(sec_i.get("issuedSize") or 0.0)
-                    if issued > 0:
-                        rec["shares"] = issued
-                    if ii.get("macro"):
-                        rec["macro_sector"] = str(ii["macro"]).strip()
-                        rec["sector"] = str(ii.get("sector") or ii["macro"]).strip()
-                        rec["industry"] = str(ii.get("industry") or rec["sector"]).strip()
-                        rec["basic_industry"] = str(ii.get("basicIndustry") or rec["industry"]).strip()
-                        return sym, rec
-            except Exception:
-                pass
-        ind_val = industry_lookup.get(sym, "Other")
-        return sym, {
-            "macro_sector": rec.get("macro_sector") or ind_val,
-            "sector": rec.get("sector") or ind_val,
-            "industry": rec.get("industry") or ind_val,
-            "basic_industry": rec.get("basic_industry") or ind_val,
-            "shares": rec.get("shares", 0.0),
-        }
+                all_symbols.add(sym)
+                mac = str(row.get(mac_col, "")).strip()
+                sec = str(row.get(sec_col, mac)).strip() if sec_col else mac
+                ind = str(row.get(ind_col, sec)).strip() if ind_col else sec
+                bas = str(row.get(bas_col, ind)).strip()
+                if mac and mac != "nan":
+                    prev = existing_tiers.get(sym, {})
+                    existing_tiers[sym] = {
+                        "macro_sector": mac,
+                        "sector": sec if sec and sec != "nan" else mac,
+                        "industry": ind if ind and ind != "nan" else sec,
+                        "basic_industry": bas if bas and bas != "nan" else ind,
+                        "shares": float(prev.get("shares", 0.0)),
+                    }
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        for sym, rec in pool.map(_fetch_one, missing_meta):
-            existing_tiers[sym] = rec
+    if all_symbols:
+        index_map["All NSE Listed (EQ)"] = sorted(all_symbols)
 
     stocks_meta = {}
     for sym in sorted(all_symbols):
