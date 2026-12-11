@@ -73,8 +73,6 @@ def resample_stock_df(df, tf):
     )
     return res.sort_values(["symbol", "date"])
 
-
-
 def compute_zero_calibrated_rasi(net_breadth_series):
     ema10 = net_breadth_series.ewm(alpha=0.10, adjust=False).mean()
     ema5 = net_breadth_series.ewm(alpha=0.05, adjust=False).mean()
@@ -120,7 +118,6 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
         else:
             se_res[p] = 0.0
     return m_res, se_res, raw_rs
-
 
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
@@ -263,8 +260,6 @@ def style_heatmap(df, pct_cols, signed_cols):
     if valid_sgn:
         styler = styler.map(color_signed, subset=valid_sgn)
     return styler.format(precision=1, na_rep="-")
-
-
 def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
@@ -413,6 +408,105 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         st.caption(f"**Mansfield RS vs {parent_bench_name}:** " + " | ".join([f"M-{p}: `{m_parent.get(p, 0):+.2f}%`" for p in m_trio]))
         st.caption(f"**StockEdge RS vs {parent_bench_name}:** " + " | ".join([f"SE-{p}: `{se_parent.get(p, 0):+.2f}%`" for p in se_trio]))
 
+def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf):
+    if label_str.startswith("[Index] "):
+        name = label_str.replace("[Index] ", "", 1)
+        syms = indices_map.get(name, list())
+    elif label_str.startswith("[Macro] "):
+        name = label_str.replace("[Macro] ", "", 1)
+        syms = meta_df[meta_df["macro_sector"] == name]["symbol"].tolist()
+    elif label_str.startswith("[Sector] "):
+        name = label_str.replace("[Sector] ", "", 1)
+        syms = meta_df[meta_df["sector"] == name]["symbol"].tolist()
+    elif label_str.startswith("[Industry] "):
+        name = label_str.replace("[Industry] ", "", 1)
+        syms = meta_df[meta_df["industry"] == name]["symbol"].tolist()
+    else:
+        name = label_str.replace("[Basic Ind] ", "", 1)
+        syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
+    return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], "MCap")
+
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse):
+    if not rows_data:
+        return
+    m_short, m_mid, m_long = m_trio
+    se_short, se_mid, se_long = se_trio
+    res_df = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
+    sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
+    pct_cols = ["RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
+    signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c)]
+
+    t1, t2, t3, t4 = st.tabs([
+        "1️⃣ Master Scorecard",
+        "2️⃣ Dual RS Matrix (Mansfield & StockEdge)",
+        "3️⃣ Technical Breadth (SMAs & RSI)",
+        "4️⃣ Volume & Delivery Flow",
+    ])
+
+    with t1:
+        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Peer M-{m_mid}", f"Broad SE-{se_mid}", f"Peer SE-{se_mid}"] + sma_cols[-2:] + [f"Vol vs {vol_lookback}P%", "Deliv %"]
+        st.dataframe(style_heatmap(res_df[[c for c in cols_t1 if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+
+    with t2:
+        rs_cols = ["Name", "Stocks"]
+        for mp, sep in [(m_short, se_short), (m_mid, se_mid), (m_long, se_long)]:
+            rs_cols.extend([f"Broad M-{mp}", f"Peer M-{mp}", f"Broad SE-{sep}", f"Peer SE-{sep}"])
+        st.dataframe(style_heatmap(res_df[[c for c in rs_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+
+    with t3:
+        tech_cols = ["Name", "Stocks", "RASI", "RSI>50 %"] + sma_cols
+        st.dataframe(style_heatmap(res_df[[c for c in tech_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+
+    with t4:
+        vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
+        if is_nse:
+            vol_cols.extend(["Deliv Val", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
+        st.dataframe(style_heatmap(res_df[[c for c in vol_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
+
+
+def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse):
+    st.divider()
+    st.subheader("📈 Graphical Analysis (Price, Dual RS, RASI & Nested Volume/Delivery)")
+
+    g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
+    with g1:
+        table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
+        picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
+    with g2:
+        all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
+        picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
+    with g3:
+        show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
+
+    if picked_stock != "None (Use Group Above)":
+        final_chart_name = picked_stock
+        final_chart_syms = [picked_stock]
+    elif picked_chart_item.startswith("[Row] "):
+        row_name = picked_chart_item.replace("[Row] ", "", 1)
+        final_chart_name = row_name
+        if view_mode == "All Indices Overview":
+            final_chart_syms = indices_map.get(row_name, list())
+        else:
+            final_chart_syms = active_df[active_df[group_col] == row_name]["symbol"].tolist()
+    else:
+        final_chart_name = chart_target_name
+        final_chart_syms = chart_target_syms
+
+    render_four_pane_chart(
+        df_tf=df_tf,
+        symbols=final_chart_syms,
+        title_name=final_chart_name,
+        broad_bench_px=broad_bench_px,
+        broad_bench_name=broad_bench_short_name,
+        parent_bench_px=parent_px_for_chart,
+        parent_bench_name=parent_name_for_chart,
+        tf=tf,
+        vol_lookback=vol_lookback,
+        m_trio=m_trio,
+        se_trio=se_trio,
+        is_nse=is_nse,
+        show_bar_labels=show_bar_labels,
+    )
 
 def main():
     st.title("📊 Institutional Market Breadth & RASI Terminal")
@@ -481,26 +575,7 @@ def main():
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
-
-    def resolve_benchmark_px(label_str):
-        if label_str.startswith("[Index] "):
-            name = label_str.replace("[Index] ", "", 1)
-            syms = indices_map.get(name, [])
-        elif label_str.startswith("[Macro] "):
-            name = label_str.replace("[Macro] ", "", 1)
-            syms = meta_df[meta_df["macro_sector"] == name]["symbol"].tolist()
-        elif label_str.startswith("[Sector] "):
-            name = label_str.replace("[Sector] ", "", 1)
-            syms = meta_df[meta_df["sector"] == name]["symbol"].tolist()
-        elif label_str.startswith("[Industry] "):
-            name = label_str.replace("[Industry] ", "", 1)
-            syms = meta_df[meta_df["industry"] == name]["symbol"].tolist()
-        else:
-            name = label_str.replace("[Basic Ind] ", "", 1)
-            syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
-        return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], "MCap")
-
-    broad_bench_px = resolve_benchmark_px(custom_bench_label)
+    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf)
     broad_bench_short_name = custom_bench_label.split("] ", 1)[-1]
 
     st.subheader("🧭 Interactive Hierarchy Drill-Down")
@@ -512,10 +587,13 @@ def main():
         def_i = index_list.index("Nifty 500") if (is_nse and "Nifty 500" in index_list) else (index_list.index("S&P 500") if "S&P 500" in index_list else 0)
         sel_index = st.selectbox("1. Select Index Scope", index_list, index=def_i)
 
-    scoped_syms = set(meta_df["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, []))
+    scoped_syms = set(meta_df["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     scoped_meta = meta_df[meta_df["symbol"].isin(scoped_syms)].copy()
 
     rows_data = list()
+    active_df = scoped_meta
+    group_col = "macro_sector"
+
     if view_mode == "All Indices Overview":
         st.caption("Showing all tracked indices benchmarked against your selected primary benchmark.")
         for idx_name, idx_syms in sorted(indices_map.items()):
@@ -591,74 +669,12 @@ def main():
         parent_px_for_chart = parent_px
         parent_name_for_chart = parent_name
 
-    if rows_data:
-        res_df = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
-        sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
-        pct_cols = ["RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
-        signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c)]
+    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse)
+    render_chart_selector_section(
+        df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
+        broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse
+    )
 
-        t1, t2, t3, t4 = st.tabs([
-            "1️⃣ Master Scorecard",
-            "2️⃣ Dual RS Matrix (Mansfield & StockEdge)",
-            "3️⃣ Technical Breadth (SMAs & RSI)",
-            "4️⃣ Volume & Delivery Flow",
-        ])
-
-        with t1:
-            cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Peer M-{m_mid}", f"Broad SE-{se_mid}", f"Peer SE-{se_mid}"] + sma_cols[-2:] + [f"Vol vs {vol_lookback}P%", "Deliv %"]
-            st.dataframe(style_heatmap(res_df[[c for c in cols_t1 if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
-
-        with t2:
-            rs_cols = ["Name", "Stocks"]
-            for mp, sep in [(m_short, se_short), (m_mid, se_mid), (m_long, se_long)]:
-                rs_cols.extend([f"Broad M-{mp}", f"Peer M-{mp}", f"Broad SE-{sep}", f"Peer SE-{sep}"])
-    st.dataframe(style_heatmap(res_df[[c for c in rs_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
-with t3:
-tech_cols = ["Name", "Stocks", "RASI", "RSI>50 %"] + sma_cols
-st.dataframe(style_heatmap(res_df[[c for c in tech_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
-with t4:
-vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
-if is_nse:
-vol_cols.extend(["Deliv Val", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
-st.dataframe(style_heatmap(res_df[[c for c in vol_cols if c in res_df.columns]], pct_cols, signed_cols), use_container_width=True, height=420)
-st.divider()
-st.subheader("📈 Graphical Analysis (Price, Dual RS, RASI & Nested Volume/Delivery)")
-g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
-with g1:
-table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
-picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
-with g2:
-all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
-picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
-with g3:
-show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
-if picked_stock != "None (Use Group Above)":
-final_chart_name = picked_stock
-final_chart_syms = [picked_stock]
-elif picked_chart_item.startswith("[Row] "):
-row_name = picked_chart_item.replace("[Row] ", "", 1)
-final_chart_name = row_name
-if view_mode == "All Indices Overview":
-final_chart_syms = indices_map.get(row_name, [])
-else:
-final_chart_syms = active_df[active_df[group_col] == row_name]["symbol"].tolist()
-else:
-final_chart_name = chart_target_name
-final_chart_syms = chart_target_syms
-render_four_pane_chart(
-df_tf=df_tf,
-symbols=final_chart_syms,
-title_name=final_chart_name,
-broad_bench_px=broad_bench_px,
-broad_bench_name=broad_bench_short_name,
-parent_bench_px=parent_px_for_chart,
-parent_bench_name=parent_name_for_chart,
-tf=tf,
-vol_lookback=vol_lookback,
-m_trio=m_trio,
-se_trio=se_trio,
-is_nse=is_nse,
-show_bar_labels=show_bar_labels,
-)
-if name == "main":
-main()
+if __name__ == "__main__":
+    main()
+    
