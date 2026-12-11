@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-10",
+  "updated_date": "2026-12-11",
   "indices": {
     "All US Listed (NYSE + NASDAQ + AMEX)": [
       "A",
@@ -289,9 +289,6 @@
       "ALGT",
       "ALH",
       "ALHC",
-      "ALIS",
-      "ALISR",
-      "ALISU",
       "ALIT",
       "ALK",
       "ALKS",
@@ -1085,7 +1082,6 @@
       "BULLW",
       "BUR",
       "BURL",
-      "BURU",
       "BUSE",
       "BUSEP",
       "BUUU",
@@ -1915,7 +1911,6 @@
       "DSU",
       "DSWL",
       "DSX",
-      "DSX-W",
       "DSY",
       "DSYWW",
       "DT",
@@ -2862,6 +2857,7 @@
       "GUT",
       "GUTS",
       "GVA",
+      "GVAI",
       "GVH",
       "GWAV",
       "GWRE",
@@ -3268,7 +3264,6 @@
       "INTU",
       "INTZ",
       "INUV",
-      "INV",
       "INVA",
       "INVE",
       "INVH",
@@ -5319,7 +5314,6 @@
       "REED",
       "REF",
       "REFI",
-      "REFR",
       "REG",
       "REGCO",
       "REGCP",
@@ -7706,7 +7700,6 @@
       "DSM",
       "DSU",
       "DSX",
-      "DSX-W",
       "DT",
       "DTB",
       "DTE",
@@ -9675,9 +9668,6 @@
       "ALGS",
       "ALGT",
       "ALHC",
-      "ALIS",
-      "ALISR",
-      "ALISU",
       "ALKS",
       "ALKT",
       "ALLO",
@@ -11213,6 +11203,7 @@
       "GUER",
       "GURE",
       "GUTS",
+      "GVAI",
       "GVH",
       "GWAV",
       "GWRS",
@@ -11474,7 +11465,6 @@
       "INTS",
       "INTU",
       "INTZ",
-      "INV",
       "INVA",
       "INVE",
       "INVZ",
@@ -12741,7 +12731,6 @@
       "REBN",
       "RECT",
       "REFI",
-      "REFR",
       "REG",
       "REGCO",
       "REGCP",
@@ -13808,7 +13797,6 @@
       "BRN",
       "BTG",
       "BUDA",
-      "BURU",
       "CANF",
       "CATX",
       "CCEL",
@@ -14352,9 +14340,6 @@
       "ALGT",
       "ALH",
       "ALHC",
-      "ALIS",
-      "ALISR",
-      "ALISU",
       "ALIT",
       "ALK",
       "ALKS",
@@ -15148,7 +15133,6 @@
       "BULLW",
       "BUR",
       "BURL",
-      "BURU",
       "BUSE",
       "BUSEP",
       "BUUU",
@@ -15978,7 +15962,6 @@
       "DSU",
       "DSWL",
       "DSX",
-      "DSX-W",
       "DSY",
       "DSYWW",
       "DT",
@@ -16925,6 +16908,7 @@
       "GUT",
       "GUTS",
       "GVA",
+      "GVAI",
       "GVH",
       "GWAV",
       "GWRE",
@@ -17331,7 +17315,6 @@
       "INTU",
       "INTZ",
       "INUV",
-      "INV",
       "INVA",
       "INVE",
       "INVH",
@@ -19382,7 +19365,6 @@
       "REED",
       "REF",
       "REFI",
-      "REFR",
       "REG",
       "REGCO",
       "REGCP",
@@ -22428,27 +22410,6 @@
       "shares": 0.0
     },
     "ALHC": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "ALIS": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "ALISR": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "ALISU": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -33200,6 +33161,13 @@
       "basic_industry": "Unclassified",
       "shares": 0.0
     },
+    "GVAI": {
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
+      "shares": 0.0
+    },
     "GVH": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
@@ -35021,13 +34989,6 @@
       "shares": 0.0
     },
     "INTZ": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "INV": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -43890,13 +43851,6 @@
       "shares": 0.0
     },
     "REFI": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "REFR": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -54011,13 +53965,6 @@
       "basic_industry": "Unclassified",
       "shares": 0.0
     },
-    "BURU": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
     "BV": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
@@ -56280,13 +56227,6 @@
       "shares": 0.0
     },
     "DSX": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "DSX-W": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
