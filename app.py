@@ -566,7 +566,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         key="dl_all_combined",
     )
 
-def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse):
+def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw=None, use_official_idx=True, synth_wt_mode="Equal"):
     st.divider()
     st.subheader("📈 Graphical Analysis (Price, Dual RS, RASI & Nested Volume/Delivery)")
 
