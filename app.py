@@ -89,18 +89,29 @@ def compute_rsi(series, period=14):
     rs = gain / loss.replace(0, np.nan)
     return 100.0 - (100.0 / (1.0 + rs))
 
-def build_synthetic_index_series(df_sub, weight_mode="MCap"):
+def build_synthetic_index_series(df_sub, weight_mode="Equal"):
     if df_sub.empty:
         return pd.Series(dtype="float64")
     piv_close = df_sub.pivot(index="date", columns="symbol", values="close").sort_index()
-    rets = piv_close.pct_change().fillna(0.0).clip(-0.5, 1.0)
+    raw_rets = piv_close.pct_change()
+    # Smooth corporate-action splits/bonuses (e.g., 1:1 bonus -50%, 5:1 split -80%) where price drops >=44% overnight
+    split_mask = raw_rets <= -0.44
+    if split_mask.any().any():
+        ratios = piv_close.shift(1) / piv_close.replace(0, np.nan)
+        nearest_half = (ratios * 2.0).round() / 2.0
+        is_corp_action = split_mask & (nearest_half >= 1.5) & ((ratios - nearest_half).abs() / nearest_half <= 0.12)
+        adj_rets = raw_rets.where(~is_corp_action, (ratios / nearest_half) - 1.0)
+    else:
+        adj_rets = raw_rets
+    rets = adj_rets.fillna(0.0).clip(-0.35, 0.50)
     if weight_mode == "MCap" and "mcap_cr" in df_sub.columns:
         piv_mcap = df_sub.pivot(index="date", columns="symbol", values="mcap_cr").sort_index().ffill().fillna(0.0)
         weights = piv_mcap.div(piv_mcap.sum(axis=1).replace(0, np.nan), axis=0)
         weights = weights.fillna(1.0 / max(piv_close.shape[1], 1))
         port_ret = (rets * weights.shift(1).fillna(weights)).sum(axis=1)
     else:
-        port_ret = rets.mean(axis=1)
+        valid_cnt = piv_close.notna().sum(axis=1).replace(0, np.nan)
+        port_ret = (rets.where(piv_close.notna(), 0.0).sum(axis=1) / valid_cnt).fillna(0.0)
     return (1.0 + port_ret).cumprod() * 100.0
 
 def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
@@ -123,7 +134,7 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
             se_res[p] = 0.0
     return m_res, se_res, raw_rs
 
-def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse):
+def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal"):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
         return None
@@ -196,7 +207,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     mcap_prev = float(piv_m.loc[prev_dt].sum())
     mcap_chg_pct = ((mcap_curr / mcap_prev) - 1.0) * 100.0 if mcap_prev > 0 else 0.0
 
-    grp_px = build_synthetic_index_series(sub, "MCap" if mcap_curr > 0 else "Equal")
+    grp_px = build_synthetic_index_series(sub, synth_wt_mode)
     m_broad, se_broad, _ = calc_rs_metrics(grp_px, broad_bench_px, m_trio, se_trio)
     m_parent, se_parent, _ = calc_rs_metrics(grp_px, parent_bench_px, m_trio, se_trio)
 
@@ -283,7 +294,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         rasi_eq = pd.Series(0.0, index=px_series.index)
         rasi_del = pd.Series(0.0, index=px_series.index)
     else:
-        px_series = official_px_override if (official_px_override is not None and len(official_px_override) >= 5) else build_synthetic_index_series(sub, "MCap")
+        px_series = official_px_override if (official_px_override is not None and len(official_px_override) >= 5) else build_synthetic_index_series(sub, synth_wt_mode)
         piv_c = sub.pivot(index="date", columns="symbol", values="close").sort_index()
         piv_v = sub.pivot(index="date", columns="symbol", values="traded_val_cr").sort_index().fillna(0.0)
         piv_d = sub.pivot(index="date", columns="symbol", values="deliv_val_cr").sort_index().fillna(0.0)
@@ -480,7 +491,7 @@ def get_official_index_series(idx_raw, index_name, tf):
     rule = "W-FRI" if tf == "Weekly" else "ME"
     return ser.resample(rule).last().dropna()
 
-def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, tf="Daily", use_official_idx=True):
+def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, tf="Daily", use_official_idx=True, synth_wt_mode="Equal"):
     if label_str.startswith("[Index] "):
         name = label_str.replace("[Index] ", "", 1)
         if use_official_idx and idx_raw is not None and not idx_raw.empty:
@@ -500,7 +511,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
     else:
         name = label_str.replace("[Basic Ind] ", "", 1)
         syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
-    return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], "MCap")
+    return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
 def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     if not rows_data:
@@ -588,7 +599,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
                     p_lbl = str(row_sub[p_col].dropna().iloc[0])
                     p_syms = active_df[active_df[p_col] == p_lbl]["symbol"].tolist()
                     if p_syms:
-                        parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(p_syms)], "MCap")
+                        parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(p_syms)], synth_wt_mode)
                         parent_name_for_chart = p_lbl
     else:
         final_chart_name = chart_target_name
@@ -610,6 +621,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         show_bar_labels=show_bar_labels,
         selected_rasi_modes=selected_rasi_modes,
         official_px_override=(get_official_index_series(idx_raw, final_chart_name, tf) if (use_official_idx and final_chart_name in indices_map) else None),
+        synth_wt_mode=synth_wt_mode,
     )
 
 def main():
@@ -661,8 +673,10 @@ def main():
         with r1:
             custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
         with r2:
-            idx_basis = st.selectbox("Index Price Basis", ["Official Exchange Index (Default)", "Synthetic Total-MCap Index"], index=0)
+            idx_basis = st.selectbox("Index Price Basis", ["Official Exchange Index (Default)", "Synthetic Index"], index=0)
             use_official_idx = idx_basis.startswith("Official")
+            synth_wt_choice = st.selectbox("Synthetic Index Weighting", ["Equal-Weighted (Default)", "MCap-Weighted"], index=0)
+            synth_wt_mode = "MCap" if synth_wt_choice.startswith("MCap") else "Equal"
             auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
 
         st.markdown("**Mansfield RS Baselines (EMA):**")
@@ -681,7 +695,7 @@ def main():
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
-    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx)
+    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, synth_wt_mode)
     broad_bench_short_name = custom_bench_label.split("] ", 1)[-1]
 
     st.subheader("🧭 Interactive Hierarchy Drill-Down")
@@ -704,7 +718,7 @@ def main():
         st.caption("Showing all tracked indices benchmarked against your selected primary benchmark.")
         for idx_name, idx_syms in sorted(indices_map.items()):
             snap = evaluate_group_snapshot(
-                df_tf, idx_syms, broad_bench_px, broad_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse
+                df_tf, idx_syms, broad_bench_px, broad_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode
             )
             if snap:
                 rows_data.append({"Name": idx_name, **snap})
@@ -737,13 +751,13 @@ def main():
         group_col = "basic_industry"
         active_df = scoped_meta
         peer_groups = {k: g["symbol"].tolist() for k, g in scoped_meta.groupby(peer_col)} if auto_parent else {}
-        peer_px_cache = {k: build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], "MCap") for k, syms in peer_groups.items()}
+        peer_px_cache = {k: build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode) for k, syms in peer_groups.items()}
         for grp_name, grp_df in scoped_meta.groupby("basic_industry"):
             g_syms = grp_df["symbol"].tolist()
             p_grp = grp_df[peer_col].dropna().iloc[0] if not grp_df[peer_col].dropna().empty else grp_name
             p_px = peer_px_cache.get(p_grp, broad_bench_px) if auto_parent else broad_bench_px
             snap = evaluate_group_snapshot(
-                df_tf, g_syms, broad_bench_px, p_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse
+                df_tf, g_syms, broad_bench_px, p_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode
             )
             if snap:
                 rows_data.append({"Name": grp_name, **snap})
@@ -794,13 +808,13 @@ def main():
                     group_col = t
                     break
 
-        parent_px = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(parent_syms)], "MCap") if auto_parent else broad_bench_px
+        parent_px = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(parent_syms)], synth_wt_mode) if auto_parent else broad_bench_px
         parent_name = parent_label if auto_parent else broad_bench_short_name
 
         for grp_name, grp_df in active_df.groupby(group_col):
             g_syms = grp_df["symbol"].tolist()
             snap = evaluate_group_snapshot(
-                df_tf, g_syms, broad_bench_px, parent_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse
+                df_tf, g_syms, broad_bench_px, parent_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode
             )
             if snap:
                 rows_data.append({"Name": grp_name, **snap})
@@ -813,7 +827,7 @@ def main():
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
-        broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx
+        broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx, synth_wt_mode
     )
 
 if __name__ == "__main__":
