@@ -706,13 +706,133 @@ def build_us_hierarchy_and_update(status_obj):
         "checked_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     }
 
+
+NSE_INDEX_YF_MAP = {
+    "Nifty 50": "^NSEI",
+    "Nifty Next 50": "^NSMIDCP",
+    "Nifty 100": "^CNX100",
+    "Nifty 200": "^CNX200",
+    "Nifty 500": "^CRSLDX",
+    "Nifty Midcap 150": "NIFTYMIDCAP150.NS",
+    "Nifty Midcap 50": "^NSEMDCP50",
+    "Nifty Smallcap 250": "NIFTYSMLCAP250.NS",
+    "Nifty Smallcap 100": "^CNXSC",
+    "Nifty Auto": "^CNXAUTO",
+    "Nifty Bank": "^NSEBANK",
+    "Nifty Consumer Durables": "NIFTYCONSRDURBL.NS",
+    "Nifty Financial Services": "^CNXFIN",
+    "Nifty FMCG": "^CNXFMCG",
+    "Nifty Healthcare": "NIFTYHEALTHCARE.NS",
+    "Nifty IT": "^CNXIT",
+    "Nifty Media": "^CNXMEDIA",
+    "Nifty Metal": "^CNXMETAL",
+    "Nifty Oil & Gas": "NIFTYOILANDGAS.NS",
+    "Nifty Pharma": "^CNXPHARMA",
+    "Nifty Private Bank": "NIFTYPVTBANK.NS",
+    "Nifty PSU Bank": "^CNXPSUBANK",
+    "Nifty Realty": "^CNXREALTY",
+    "Nifty Commodities": "^CNXCMDT",
+    "Nifty CPSE": "CPSE.NS",
+    "Nifty Energy": "^CNXENERGY",
+    "Nifty Infrastructure": "^CNXINFRA",
+    "Nifty MNC": "^CNXMNC",
+    "Nifty PSE": "^CNXPSE",
+    "Nifty Services Sector": "^CNXSERVICE",
+}
+
+US_INDEX_YF_MAP = {
+    "S&P 500": "^GSPC",
+    "NASDAQ 100": "^NDX",
+    "Dow Jones 30": "^DJI",
+}
+
+def update_official_indices(market):
+    is_nse = market == "NSE"
+    out_path = DATA_DIR / ("nse_indices.parquet" if is_nse else "us_indices.parquet")
+    existing = pd.read_parquet(out_path) if out_path.exists() else pd.DataFrame()
+    if not existing.empty:
+        existing["date"] = pd.to_datetime(existing["date"])
+
+    frames = []
+    if is_nse:
+        if existing.empty:
+            print("[NSE] Backfilling official index history...")
+            for idx_name, ytk in NSE_INDEX_YF_MAP.items():
+                try:
+                    raw = yf.download(ytk, period=f"{BACKFILL_YEARS}y", interval="1d", auto_adjust=True, progress=False)
+                    if not raw.empty and "Close" in raw.columns:
+                        close_s = raw["Close"].squeeze().dropna()
+                        if not close_s.empty:
+                            frames.append(pd.DataFrame({
+                                "date": pd.to_datetime(close_s.index).tz_localize(None),
+                                "index_name": idx_name,
+                                "close": close_s.values.astype("float32"),
+                            }))
+                except Exception:
+                    pass
+                time.sleep(0.15)
+
+        arch_domain = "nsearchives" + chr(46) + "nseindia" + chr(46) + "com"
+        sess = requests.Session()
+        start_dt = (existing["date"].max().to_pydatetime() + timedelta(days=1)) if not existing.empty else (datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=10))
+        end_dt = datetime.now(timezone.utc).replace(tzinfo=None)
+        cur = start_dt
+        name_lookup = {k.lower(): k for k in NSE_INDEX_FILES.keys()}
+        while cur.date() <= end_dt.date():
+            if cur.weekday() < 5:
+                ddmmyyyy = cur.strftime("%d%m%Y")
+                url = "https://" + arch_domain + f"/content/indices/ind_close_all_{ddmmyyyy}.csv"
+                try:
+                    r = sess.get(url, headers=NSE_HEADERS, timeout=12)
+                    if r.status_code == 200 and "Index Name" in r.text:
+                        idf = pd.read_csv(io.StringIO(r.text))
+                        idf.columns = [c.strip() for c in idf.columns]
+                        for _, row in idf.iterrows():
+                            raw_nm = str(row.get("Index Name", "")).strip()
+                            mapped = name_lookup.get(raw_nm.lower())
+                            if mapped:
+                                val = pd.to_numeric(row.get("Closing Index Value"), errors="coerce")
+                                if pd.notna(val) and val > 0:
+                                    frames.append(pd.DataFrame({
+                                        "date": [pd.to_datetime(cur.strftime("%Y-%m-%d"))],
+                                        "index_name": [mapped],
+                                        "close": [np.float32(val)],
+                                    }))
+                except Exception:
+                    pass
+            cur += timedelta(days=1)
+    else:
+        period = "7d" if not existing.empty else f"{BACKFILL_YEARS}y"
+        for idx_name, ytk in US_INDEX_YF_MAP.items():
+            try:
+                raw = yf.download(ytk, period=period, interval="1d", auto_adjust=True, progress=False)
+                if not raw.empty and "Close" in raw.columns:
+                    close_s = raw["Close"].squeeze().dropna()
+                    if not close_s.empty:
+                        frames.append(pd.DataFrame({
+                            "date": pd.to_datetime(close_s.index).tz_localize(None),
+                            "index_name": idx_name,
+                            "close": close_s.values.astype("float32"),
+                        }))
+            except Exception:
+                pass
+
+    if frames:
+        added = pd.concat(frames, ignore_index=True)
+        comb = pd.concat([existing, added], ignore_index=True) if not existing.empty else added
+        comb = comb.drop_duplicates(subset=["date", "index_name"], keep="last").sort_values(["index_name", "date"])
+        comb.to_parquet(out_path, index=False, compression="snappy")
+        print(f"[{market}] Official index prices updated ({comb['index_name'].nunique()} indices, latest: {comb['date'].max().strftime('%Y-%m-%d')}).")
+
 if __name__ == "__main__":
     status = load_status()
     if TARGET_MARKET in ("ALL", "NSE"):
         nse_hier = build_nse_hierarchy_and_shares()
         update_nse_daily_data(nse_hier, status)
+        update_official_indices("NSE")
     if TARGET_MARKET in ("ALL", "US"):
         build_us_hierarchy_and_update(status)
+        update_official_indices("US")
     save_status(status)
     print("=== Data Pipeline Completed ===")
     

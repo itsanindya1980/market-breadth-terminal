@@ -37,13 +37,17 @@ def load_market_data(market):
         h_file = DATA_DIR / "us_hierarchy.json"
 
     if not p_file.exists() or not h_file.exists():
-        return pd.DataFrame(), {}
+        return pd.DataFrame(), {}, pd.DataFrame()
 
     df = pd.read_parquet(p_file)
     df["date"] = pd.to_datetime(df["date"])
     with open(h_file, "r", encoding="utf-8") as f:
         hier = json.load(f)
-    return df, hier
+    idx_file = DATA_DIR / ("nse_indices.parquet" if market == "India NSE" else "us_indices.parquet")
+    idx_df = pd.read_parquet(idx_file) if idx_file.exists() else pd.DataFrame()
+    if not idx_df.empty:
+        idx_df["date"] = pd.to_datetime(idx_df["date"])
+    return df, hier, idx_df
 
 def resample_stock_df(df, tf):
     if tf == "Daily":
@@ -279,7 +283,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         rasi_eq = pd.Series(0.0, index=px_series.index)
         rasi_del = pd.Series(0.0, index=px_series.index)
     else:
-        px_series = build_synthetic_index_series(sub, "MCap")
+        px_series = official_px_override if (official_px_override is not None and len(official_px_override) >= 5) else build_synthetic_index_series(sub, "MCap")
         piv_c = sub.pivot(index="date", columns="symbol", values="close").sort_index()
         piv_v = sub.pivot(index="date", columns="symbol", values="traded_val_cr").sort_index().fillna(0.0)
         piv_d = sub.pivot(index="date", columns="symbol", values="deliv_val_cr").sort_index().fillna(0.0)
@@ -313,7 +317,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         subtitles = [f"{title_name} Price & SMAs", f"RS Ratio vs {broad_bench_name} & {parent_bench_name}", f"Traded & Delivery Value ({vol_lookback}P Avg)"]
     else:
         subtitles = [
-            f"{title_name} Synthetic Index & SMAs",
+            f"{title_name} {'Official Index' if (official_px_override is not None and len(official_px_override) >= 5) else 'Synthetic Index'} & SMAs",
             f"Dual RS Ratio ({broad_bench_name} vs {parent_bench_name})",
             f"Zero-Calibrated RASI ({', '.join(selected_rasi_modes) if selected_rasi_modes else 'Equal'})",
             f"Traded & Delivery Value ({vol_lookback}P Avg)",
@@ -464,9 +468,25 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             key=f"dl_chart_csv_{safe_slug}_{tf}",
         )
 
-def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf):
+def get_official_index_series(idx_raw, index_name, tf):
+    if idx_raw is None or idx_raw.empty or not index_name:
+        return pd.Series(dtype="float64")
+    sub = idx_raw[idx_raw["index_name"] == index_name].sort_values("date")
+    if sub.empty:
+        return pd.Series(dtype="float64")
+    ser = sub.set_index("date")["close"].astype("float64")
+    if tf == "Daily":
+        return ser
+    rule = "W-FRI" if tf == "Weekly" else "ME"
+    return ser.resample(rule).last().dropna()
+
+def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, tf="Daily", use_official_idx=True):
     if label_str.startswith("[Index] "):
         name = label_str.replace("[Index] ", "", 1)
+        if use_official_idx and idx_raw is not None and not idx_raw.empty:
+            off_s = get_official_index_series(idx_raw, name, tf)
+            if len(off_s) >= 5:
+                return off_s
         syms = indices_map.get(name, list())
     elif label_str.startswith("[Macro] "):
         name = label_str.replace("[Macro] ", "", 1)
@@ -560,7 +580,16 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         if view_mode == "All Indices Overview":
             final_chart_syms = indices_map.get(row_name, list())
         else:
-            final_chart_syms = active_df[active_df[group_col] == row_name]["symbol"].tolist()
+            row_sub = active_df[active_df[group_col] == row_name]
+            final_chart_syms = row_sub["symbol"].tolist()
+            if view_mode == "All Basic Industries" and not row_sub.empty:
+                p_col = locals().get("peer_col", "industry")
+                if p_col in row_sub.columns and not row_sub[p_col].dropna().empty:
+                    p_lbl = str(row_sub[p_col].dropna().iloc[0])
+                    p_syms = active_df[active_df[p_col] == p_lbl]["symbol"].tolist()
+                    if p_syms:
+                        parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(p_syms)], "MCap")
+                        parent_name_for_chart = p_lbl
     else:
         final_chart_name = chart_target_name
         final_chart_syms = chart_target_syms
@@ -580,6 +609,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         is_nse=is_nse,
         show_bar_labels=show_bar_labels,
         selected_rasi_modes=selected_rasi_modes,
+        official_px_override=(get_official_index_series(idx_raw, final_chart_name, tf) if (use_official_idx and final_chart_name in indices_map) else None),
     )
 
 def main():
@@ -606,7 +636,7 @@ def main():
         else:
             st.warning(f"⚠️ {mkt_status.get('message', 'Today/latest data not updated yet.')}")
 
-    df_raw, hier = load_market_data(market)
+    df_raw, hier, idx_raw = load_market_data(market)
     if df_raw.empty or not hier:
         st.error(f"No dataset found for {market} yet. Run the GitHub Actions workflow first.")
         return
@@ -631,6 +661,8 @@ def main():
         with r1:
             custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
         with r2:
+            idx_basis = st.selectbox("Index Price Basis", ["Official Exchange Index (Default)", "Synthetic Total-MCap Index"], index=0)
+            use_official_idx = idx_basis.startswith("Official")
             auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
 
         st.markdown("**Mansfield RS Baselines (EMA):**")
@@ -649,13 +681,13 @@ def main():
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
-    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf)
+    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx)
     broad_bench_short_name = custom_bench_label.split("] ", 1)[-1]
 
     st.subheader("🧭 Interactive Hierarchy Drill-Down")
     d1, d2, d3 = st.columns(3)
     with d1:
-        view_mode = st.radio("View Level", ["All Indices Overview", "Drill-Down Hierarchy"], horizontal=True)
+        view_mode = st.radio("View Level", ["All Indices Overview", "All Basic Industries", "Drill-Down Hierarchy"], horizontal=True)
     with d2:
         index_list = ["All Universe"] + sorted(indices_map.keys())
         def_i = index_list.index("Nifty 500") if (is_nse and "Nifty 500" in index_list) else (index_list.index("S&P 500") if "S&P 500" in index_list else 0)
@@ -676,6 +708,45 @@ def main():
             )
             if snap:
                 rows_data.append({"Name": idx_name, **snap})
+        chart_target_name = sel_index if sel_index != "All Universe" else broad_bench_short_name
+        chart_target_syms = list(scoped_syms)
+        parent_px_for_chart = broad_bench_px
+        parent_name_for_chart = broad_bench_short_name
+    elif view_mode == "All Basic Industries":
+        with d3:
+            peer_tier_choice = st.selectbox(
+                "Peer RS Benchmark Tier",
+                [
+                    "Auto (Immediate Parent Industry)",
+                    "Tier 1: Macro Sector",
+                    "Tier 2: Sector",
+                    "Tier 3: Industry",
+                    "Tier 4: Basic Industry (Self)",
+                ],
+                index=0,
+            )
+        tier_col_map = {
+            "Auto (Immediate Parent Industry)": "industry",
+            "Tier 1: Macro Sector": "macro_sector",
+            "Tier 2: Sector": "sector",
+            "Tier 3: Industry": "industry",
+            "Tier 4: Basic Industry (Self)": "basic_industry",
+        }
+        peer_col = tier_col_map[peer_tier_choice]
+        st.caption(f"Flat scan of all Basic Industries inside {sel_index} — Broad RS vs {broad_bench_short_name} | Peer RS vs each group's {peer_tier_choice}.")
+        group_col = "basic_industry"
+        active_df = scoped_meta
+        peer_groups = {k: g["symbol"].tolist() for k, g in scoped_meta.groupby(peer_col)} if auto_parent else {}
+        peer_px_cache = {k: build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], "MCap") for k, syms in peer_groups.items()}
+        for grp_name, grp_df in scoped_meta.groupby("basic_industry"):
+            g_syms = grp_df["symbol"].tolist()
+            p_grp = grp_df[peer_col].dropna().iloc[0] if not grp_df[peer_col].dropna().empty else grp_name
+            p_px = peer_px_cache.get(p_grp, broad_bench_px) if auto_parent else broad_bench_px
+            snap = evaluate_group_snapshot(
+                df_tf, g_syms, broad_bench_px, p_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse
+            )
+            if snap:
+                rows_data.append({"Name": grp_name, **snap})
         chart_target_name = sel_index if sel_index != "All Universe" else broad_bench_short_name
         chart_target_syms = list(scoped_syms)
         parent_px_for_chart = broad_bench_px
@@ -742,7 +813,7 @@ def main():
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
-        broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse
+        broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx
     )
 
 if __name__ == "__main__":
