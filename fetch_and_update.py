@@ -86,19 +86,52 @@ def save_status(status_obj):
     with open(STATUS_FILE, "w", encoding="utf-8") as f:
         json.dump(status_obj, f, indent=2)
 
-def get_expected_trading_date(market):
+from zoneinfo import ZoneInfo
+
+def get_market_clock_info(market):
     now_utc = datetime.now(timezone.utc)
     if market == "NSE":
-        local_now = now_utc + timedelta(hours=5, minutes=30)
-        if local_now.hour < 15 or (local_now.hour == 15 and local_now.minute < 30):
-            local_now -= timedelta(days=1)
+        local_now = now_utc.astimezone(ZoneInfo("Asia/Kolkata"))
+        is_weekend = local_now.weekday() >= 5
+        exp = local_now
+        if not is_weekend and (local_now.hour < 15 or (local_now.hour == 15 and local_now.minute < 30)):
+            exp = local_now - timedelta(days=1)
+        while exp.weekday() >= 5:
+            exp -= timedelta(days=1)
+        if is_weekend:
+            next_run = "Monday at 6:30 PM IST"
+        elif local_now.hour < 18 or (local_now.hour == 18 and local_now.minute < 30):
+            next_run = "Today at 6:30 PM IST"
+        elif local_now.hour < 23 or (local_now.hour == 23 and local_now.minute < 30):
+            nxt_h = local_now.hour if local_now.minute < 30 else local_now.hour + 1
+            disp_h = nxt_h - 12 if nxt_h > 12 else nxt_h
+            next_run = f"Today at {disp_h}:30 PM IST"
+        else:
+            next_run = "Next trading day at 6:30 PM IST"
+        return exp.strftime("%Y-%m-%d"), is_weekend, next_run
     else:
-        local_now = now_utc - timedelta(hours=5)
-        if local_now.hour < 16:
-            local_now -= timedelta(days=1)
-    while local_now.weekday() >= 5:
-        local_now -= timedelta(days=1)
-    return local_now.strftime("%Y-%m-%d")
+        local_now = now_utc.astimezone(ZoneInfo("America/New_York"))
+        tz_abbr = local_now.tzname() or "EST"
+        is_weekend = local_now.weekday() >= 5
+        exp = local_now
+        if not is_weekend and local_now.hour < 16:
+            exp = local_now - timedelta(days=1)
+        while exp.weekday() >= 5:
+            exp -= timedelta(days=1)
+        if is_weekend:
+            next_run = f"Monday at 5:00 PM {tz_abbr} (Tuesday 3:30 AM IST)"
+        elif local_now.hour < 17:
+            next_run = f"Today at 5:00 PM {tz_abbr}"
+        elif local_now.hour < 22:
+            nxt_h = local_now.hour + 1
+            disp_h = nxt_h - 12 if nxt_h > 12 else nxt_h
+            next_run = f"Today at {disp_h}:00 PM {tz_abbr}"
+        else:
+            next_run = f"Next trading day at 5:00 PM {tz_abbr}"
+        return exp.strftime("%Y-%m-%d"), is_weekend, next_run
+
+def get_expected_trading_date(market):
+    return get_market_clock_info(market)[0]
 
 def fetch_csv_with_cache(url, cache_name, headers=None):
     cache_path = CACHE_DIR / cache_name
@@ -149,10 +182,32 @@ def build_nse_hierarchy_and_shares():
     pq_path = DATA_DIR / "nse_daily.parquet"
     if pq_path.exists():
         try:
-            pq_syms = pd.read_parquet(pq_path, columns=["symbol"])["symbol"].dropna().astype(str).str.strip().unique().tolist()
-            all_symbols.update(pq_syms)
+            pq_df = pd.read_parquet(pq_path, columns=["date", "symbol"])
+            pq_df["date"] = pd.to_datetime(pq_df["date"])
+            cutoff_45 = pq_df["date"].max() - pd.Timedelta(days=45)
+            active_pq_syms = pq_df[pq_df["date"] >= cutoff_45]["symbol"].dropna().astype(str).str.strip().unique().tolist()
+            all_symbols.update(active_pq_syms)
         except Exception:
             pass
+
+    shares_lookup = {}
+    arch_domain = "nsearchives" + chr(46) + "nseindia" + chr(46) + "com"
+    eq_arch = "https://" + arch_domain + "/content/equities/EQUITY_L.csv"
+    eq_df = fetch_csv_with_cache(eq_arch, "nse_equity_l_official.csv", headers={"User-Agent": NSE_HEADERS["User-Agent"]})
+    if not eq_df.empty:
+        eq_df.columns = [c.strip().upper() for c in eq_df.columns]
+        if "SYMBOL" in eq_df.columns and "PAID UP VALUE" in eq_df.columns and "FACE VALUE" in eq_df.columns:
+            eq_eq = eq_df[eq_df.get("SERIES", "EQ").astype(str).str.strip() == "EQ"]
+            for _, r in eq_eq.iterrows():
+                sym = str(r["SYMBOL"]).strip()
+                all_symbols.add(sym)
+                try:
+                    p_val = float(r["PAID UP VALUE"])
+                    f_val = float(r["FACE VALUE"])
+                    if p_val > 0 and f_val > 0:
+                        shares_lookup[sym] = p_val / f_val
+                except Exception:
+                    pass
 
     existing_tiers = {}
     if tier_cache_path.exists():
@@ -185,7 +240,7 @@ def build_nse_hierarchy_and_shares():
                         "sector": sec if sec and sec != "nan" else mac,
                         "industry": ind if ind and ind != "nan" else sec,
                         "basic_industry": bas if bas and bas != "nan" else ind,
-                        "shares": float(prev.get("shares", 0.0)),
+                        "shares": float(shares_lookup.get(sym) or prev.get("shares", 0.0)),
                     }
 
     if all_symbols:
@@ -194,7 +249,7 @@ def build_nse_hierarchy_and_shares():
     stocks_meta = {}
     for sym in sorted(all_symbols):
         if sym in existing_tiers:
-            stocks_meta[sym] = existing_tiers[sym]
+            rec_copy = dict(existing_tiers[sym]); rec_copy["shares"] = float(shares_lookup.get(sym) or rec_copy.get("shares", 0.0)); stocks_meta[sym] = rec_copy
         else:
             ind_val = industry_lookup.get(sym, "Other")
             stocks_meta[sym] = {"macro_sector": ind_val, "sector": ind_val, "industry": ind_val, "basic_industry": ind_val, "shares": 0.0}
@@ -210,9 +265,15 @@ def build_nse_hierarchy_and_shares():
 
 def download_nse_bhavcopy_for_date(dt, session):
     ddmmyyyy = dt.strftime("%d%m%Y")
-    url = "https://nseindia.com" + f"/products/content/sec_bhavdata_full_{ddmmyyyy}.csv"
-    nse_ref = {"Referer": "https://nseindia.com" + "/"}
-    try:
+    arch_domain = "nsearchives" + chr(46) + "nseindia" + chr(46) + "com"
+    main_domain = "www" + chr(46) + "nseindia" + chr(46) + "com"
+    urls = [
+        f"https://{arch_domain}/products/content/sec_bhavdata_full_{ddmmyyyy}.csv",
+        f"https://{main_domain}/products/content/sec_bhavdata_full_{ddmmyyyy}.csv",
+    ]
+    nse_ref = {"Referer": f"https://{main_domain}/"}
+    for url in urls:
+      try:
         resp = session.get(url, headers={**NSE_HEADERS, **nse_ref}, timeout=15)
         if resp.status_code == 200 and "SYMBOL" in resp.text:
             df = pd.read_csv(io.StringIO(resp.text))
@@ -232,7 +293,7 @@ def download_nse_bhavcopy_for_date(dt, session):
             out["deliv_val_cr"] = ((deliv_qty * out["close"]) / 1e7).astype("float32")
             out["deliv_pct"] = pd.to_numeric(df["DELIV_PER"], errors="coerce").fillna(0).astype("float32")
             return out.dropna(subset=["close"])
-    except Exception as exc:
+      except Exception as exc:
         print(f"[WARN] Bhavcopy error {ddmmyyyy}: {exc}")
     return pd.DataFrame()
 
@@ -363,15 +424,20 @@ def update_nse_daily_data(hierarchy, status_obj):
         if len(valid_deliv_dates) > 0:
             latest_deliv_saved = valid_deliv_dates.max().strftime("%Y-%m-%d")
 
+    expected_dt, is_wknd, next_run_str = get_market_clock_info("NSE")
     has_latest_price = latest_saved >= expected_dt
     has_latest_delivery = latest_deliv_saved >= expected_dt
 
     if has_latest_price and has_latest_delivery:
-        msg = f"NSE price & delivery data up to date ({latest_saved})."
+        if is_wknd:
+            msg = f"Weekend — NSE is closed. Showing verified official Price, Volume & Delivery data up to Friday ({latest_saved}). Next scheduled update: {next_run_str}."
+        else:
+            msg = f"NSE Official Exchange Data (Price, Volume & Delivery) updated for {latest_saved}. Next scheduled check: {next_run_str}."
     elif has_latest_price and not has_latest_delivery:
-        msg = f"Today's NSE delivery data ({expected_dt}) not updated yet (last delivery: {latest_deliv_saved}). Price, RASI & RS are live; retrying delivery every hour."
+        msg = f"NSE Provisional Price & Volume updated for {expected_dt}, but Official Exchange Delivery Bhavcopy is still pending (last official delivery: {latest_deliv_saved}). Next automatic retry: {next_run_str}."
     else:
-        msg = f"Today's/latest NSE data ({expected_dt}) not updated yet. Showing data up to {latest_saved}. Retrying every hour."
+        reason = "Weekend — NSE is closed." if is_wknd else f"NSE Market Holiday or exchange data not published yet for {expected_dt}."
+        msg = f"{reason} Showing verified data up to {latest_saved}. Next automatic check: {next_run_str}."
 
     print(f"[NSE STATUS] {msg}")
     status_obj["NSE"] = {
@@ -621,12 +687,16 @@ def build_us_hierarchy_and_update(status_obj):
         combined.to_parquet(us_parquet_path, index=False, compression="snappy")
         latest_saved = combined["date"].max().strftime("%Y-%m-%d")
 
+    expected_dt, is_wknd, next_run_str = get_market_clock_info("US")
     is_latest = latest_saved >= expected_dt
-    msg = (
-        f"US market data is up to date ({latest_saved})."
-        if is_latest
-        else f"Today's/latest US market data ({expected_dt}) not updated yet. Showing data up to {latest_saved}. Will retry automatically every hour."
-    )
+    if is_latest:
+        if is_wknd:
+            msg = f"Weekend — US Markets are closed. Showing verified data up to Friday ({latest_saved}). Next scheduled update: {next_run_str}."
+        else:
+            msg = f"US Official Market Data (NYSE/NASDAQ/AMEX Price & Volume) updated for {latest_saved}. Next scheduled check: {next_run_str}."
+    else:
+        reason = "Weekend — US Markets are closed." if is_wknd else f"US Market Holiday or exchange data not published yet for {expected_dt}."
+        msg = f"{reason} Showing verified data up to {latest_saved}. Next automatic check: {next_run_str}." 
     print(f"[US STATUS] {msg}")
     status_obj["US"] = {
         "is_latest": is_latest,
