@@ -5,14 +5,14 @@
     "latest_data_date": "2026-12-11",
     "latest_delivery_date": "2026-12-11",
     "expected_date": "2026-12-11",
-    "message": "NSE price & delivery data up to date (2026-12-11).",
-    "checked_at_utc": "2026-12-12 03:15 UTC"
+    "message": "Weekend \u2014 NSE is closed. Showing verified official Price, Volume & Delivery data up to Friday (2026-12-11). Next scheduled update: Monday at 6:30 PM IST.",
+    "checked_at_utc": "2026-12-13 04:36 UTC"
   },
   "US": {
     "is_latest": true,
     "latest_data_date": "2026-12-11",
     "expected_date": "2026-12-11",
-    "message": "US market data is up to date (2026-12-11).",
-    "checked_at_utc": "2026-12-12 03:15 UTC"
+    "message": "Weekend \u2014 US Markets are closed. Showing verified data up to Friday (2026-12-11). Next scheduled update: Monday at 5:00 PM EST (Tuesday 3:30 AM IST).",
+    "checked_at_utc": "2026-12-13 05:02 UTC"
   }
 }
