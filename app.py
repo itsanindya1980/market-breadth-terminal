@@ -365,7 +365,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             fig.add_trace(go.Scatter(x=mv.index, y=mv.values, name=f"RS EMA-{mp}", line=dict(color=mc, width=1.25, dash="dot")), row=2, col=1)
         for sp, sc in zip(se_trio, ["#0284c7", "#ea580c", "#be185d"]):
             sv = (((full_rs_broad / full_rs_broad.shift(sp)) - 1.0) * 100.0).reindex(px_series.index)
-            fig.add_trace(go.Scatter(x=sv.index, y=sv.values, name=f"SE-{sp}%", line=dict(color=sc, width=1.5)), row=4, col=1)
+            fig.add_trace(go.Scatter(x=sv.index, y=sv.values, name=f"SE-{sp}%", line=dict(color=sc, width=1.5)), row=3, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
 
     rs_p_norm = pd.Series(dtype="float64")
@@ -379,10 +379,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for k in (selected_rasi_modes or ["Equal"]):
             if k in locals().get("rasi_map", {}):
                 fig.add_trace(go.Scatter(x=rasi_map[k].index, y=rasi_map[k].values, name=f"{k} RASI", line=dict(color=pal[k], width=1.9)), row=4, col=1)
-        fig.add_hline(y=50, line_dash="dot", line_color="#22c55e", row=3, col=1)
+        fig.add_hline(y=50, line_dash="dot", line_color="#16a34a", row=4, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=4, col=1)
-        fig.add_hline(y=-50, line_dash="dot", line_color="#ef4444", row=3, col=1)
-        vol_row = 4
+        fig.add_hline(y=-50, line_dash="dot", line_color="#dc2626", row=4, col=1)
+        vol_row = 5
 
     del_pct_arr = np.where(vol_val.values > 0, (del_val.values / vol_val.values) * 100.0, 0.0)
     bar_text = [f"{p:.0f}%" if (show_bar_labels and is_nse and p > 0) else "" for p in del_pct_arr]
