@@ -134,7 +134,7 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
             se_res[p] = 0.0
     return m_res, se_res, raw_rs
 
-def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal"):
+def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", selected_emas=None):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
         return None
@@ -313,7 +313,11 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             rasi_map[k] = compute_zero_calibrated_rasi(nb.fillna(0.0)).reindex(px_series.iloc[-180:].index).fillna(0.0)
         rasi_eq, rasi_del = rasi_map["Equal"], rasi_map["Delivery"]
 
+    all_ema_periods = [5, 13, 26, 50, 100, 200]
+    full_emas = {ep: px_series.ewm(span=ep, adjust=False).mean() for ep in all_ema_periods}
+
     px_series = px_series.iloc[-180:]
+    ema_series_dict = {ep: full_emas[ep].reindex(px_series.index) for ep in all_ema_periods}
     vol_val = vol_val.reindex(px_series.index).fillna(0.0)
     del_val = del_val.reindex(px_series.index).fillna(0.0)
     rasi_eq = rasi_eq.reindex(px_series.index).fillna(0.0)
@@ -325,10 +329,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     rows_cnt = 3 if is_single_stock else 4
     heights = [0.36, 0.32, 0.32] if is_single_stock else [0.30, 0.24, 0.22, 0.24]
     if is_single_stock:
-        subtitles = [f"{title_name} Price & SMAs", f"RS Ratio vs {broad_bench_name} & {parent_bench_name}", f"Traded & Delivery Value ({vol_lookback}P Avg)"]
+        subtitles = [f"{title_name} Price & EMAs", f"RS Ratio vs {broad_bench_name} & {parent_bench_name}", f"Traded & Delivery Value ({vol_lookback}P Avg)"]
     else:
         subtitles = [
-            f"{title_name} {'Official Index' if (official_px_override is not None and len(official_px_override) >= 5) else 'Synthetic Index'} & SMAs",
+            f"{title_name} {'Official Index' if (official_px_override is not None and len(official_px_override) >= 5) else 'Synthetic Index'} & EMAs",
             f"Dual RS Ratio ({broad_bench_name} vs {parent_bench_name})",
             f"Zero-Calibrated RASI ({', '.join(selected_rasi_modes) if selected_rasi_modes else 'Equal'})",
             f"Traded & Delivery Value ({vol_lookback}P Avg)",
@@ -343,13 +347,12 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         subplot_titles=subtitles,
     )
 
-    sma_p1, sma_p2 = (20, 50) if tf != "Monthly" else (12, 24)
-    sma1_s = px_series.rolling(sma_p1).mean()
-    sma2_s = px_series.rolling(sma_p2).mean()
-
-    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name="Price/Index", line=dict(color="#38bdf8", width=2)), row=1, col=1)
-    fig.add_trace(go.Scatter(x=px_series.index, y=sma1_s, name=f"SMA {sma_p1}", line=dict(color="#facc15", width=1.2)), row=1, col=1)
-    fig.add_trace(go.Scatter(x=px_series.index, y=sma2_s, name=f"SMA {sma_p2}", line=dict(color="#f97316", width=1.2)), row=1, col=1)
+    ema_palette = {5: "#dc2626", 13: "#ca8a04", 26: "#16a34a", 50: "#2563eb", 100: "#9333ea", 200: "#be185d"}
+    emas_to_plot = selected_emas if selected_emas is not None else all_ema_periods
+    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name="Price/Index", line=dict(color="#000000", width=2.8)), row=1, col=1)
+    for ep in emas_to_plot:
+        if ep in ema_series_dict:
+            fig.add_trace(go.Scatter(x=px_series.index, y=ema_series_dict[ep], name=f"EMA {ep}", line=dict(color=ema_palette.get(ep, "#2563eb"), width=1.1)), row=1, col=1)
 
     rs_norm = pd.Series(dtype="float64")
     if not raw_rs_broad.empty:
@@ -383,10 +386,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             x=vol_val.index,
             y=vol_val.values,
             name=f"Traded Val ({unit_lbl})",
-            marker_color="rgba(125, 211, 252, 0.45)",
+            marker_color="rgba(56, 189, 248, 0.35)",
             text=bar_text,
             textposition="outside",
-            textfont=dict(size=9, color="#e2e8f0"),
+            textfont=dict(size=9, color="#0f172a"),
         ),
         row=vol_row,
         col=1,
@@ -419,18 +422,17 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     fig.update_layout(
         height=820 if not is_single_stock else 680,
         barmode="overlay",
-        template="plotly_dark",
-        margin=dict(l=8, r=8, t=35, b=95),
-        legend=dict(
-            orientation="h",
-            yanchor="top",
-            y=-0.05,
-            xanchor="center",
-            x=0.5,
-            font=dict(size=10),
-        ),
+        template="plotly_white",
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#ffffff",
+        font=dict(color="#0f172a"),
+        margin=dict(l=8, r=8, t=38, b=95),
+        legend=dict(orientation="h", yanchor="top", y=-0.05, xanchor="center", x=0.5, font=dict(size=10, color="#0f172a")),
         hovermode="x unified",
     )
+    fig.update_xaxes(showgrid=True, gridcolor="#e2e8f0", linecolor="#cbd5e1", tickfont=dict(color="#0f172a"))
+    fig.update_yaxes(showgrid=True, gridcolor="#e2e8f0", linecolor="#cbd5e1", tickfont=dict(color="#0f172a"))
+    fig.update_annotations(font=dict(color="#0f172a", size=12))
     st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
 
     # Live Numerical Badge Card for Mansfield & StockEdge Trios
@@ -447,8 +449,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     export_ts = pd.DataFrame({
         "Date": px_series.index.strftime("%Y-%m-%d"),
         "Price_or_Index": px_series.values,
-        f"SMA_{sma_p1}": sma1_s.values,
-        f"SMA_{sma_p2}": sma2_s.values,
+        **{f"EMA_{ep}": ema_series_dict[ep].values for ep in all_ema_periods},
         f"RS_vs_{broad_bench_name}": rs_norm.reindex(px_series.index).values if not rs_norm.empty else np.nan,
         f"RS_vs_{parent_bench_name}": rs_p_norm.reindex(px_series.index).values if not rs_p_norm.empty else np.nan,
         "Equal_RASI": rasi_eq.values,
@@ -578,6 +579,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
         picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
     with g3:
+        selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
         rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
         selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
         show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
@@ -622,6 +624,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         selected_rasi_modes=selected_rasi_modes,
         official_px_override=(get_official_index_series(idx_raw, final_chart_name, tf) if (use_official_idx and final_chart_name in indices_map) else None),
         synth_wt_mode=synth_wt_mode,
+        selected_emas=selected_emas,
     )
 
 def main():
