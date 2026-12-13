@@ -316,6 +316,8 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     all_ema_periods = [5, 13, 26, 50, 100, 200]
     full_emas = {ep: px_series.ewm(span=ep, adjust=False).mean() for ep in all_ema_periods}
 
+    m_broad, se_broad, full_rs_broad = calc_rs_metrics(px_series, broad_bench_px, m_trio, se_trio)
+    m_parent, se_parent, full_rs_parent = calc_rs_metrics(px_series, parent_bench_px, m_trio, se_trio)
     px_series = px_series.iloc[-180:]
     ema_series_dict = {ep: full_emas[ep].reindex(px_series.index) for ep in all_ema_periods}
     vol_val = vol_val.reindex(px_series.index).fillna(0.0)
@@ -323,17 +325,17 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     rasi_eq = rasi_eq.reindex(px_series.index).fillna(0.0)
     rasi_del = rasi_del.reindex(px_series.index).fillna(0.0)
 
-    m_broad, se_broad, raw_rs_broad = calc_rs_metrics(px_series, broad_bench_px, m_trio, se_trio)
-    m_parent, se_parent, raw_rs_parent = calc_rs_metrics(px_series, parent_bench_px, m_trio, se_trio)
+    raw_rs_broad = full_rs_broad.reindex(px_series.index).dropna()
+    raw_rs_parent = full_rs_parent.reindex(px_series.index).dropna()
 
-    rows_cnt = 3 if is_single_stock else 4
-    heights = [0.36, 0.32, 0.32] if is_single_stock else [0.30, 0.24, 0.22, 0.24]
+    rows_cnt = 4 if is_single_stock else 5
+    heights = [0.29, 0.23, 0.23, 0.25] if is_single_stock else [0.25, 0.19, 0.18, 0.18, 0.20]
     if is_single_stock:
-        subtitles = [f"{title_name} Price & EMAs", f"RS Ratio vs {broad_bench_name} & {parent_bench_name}", f"Traded & Delivery Value ({vol_lookback}P Avg)"]
+        subtitles = [f"{title_name} Price & EMAs", f"RS Ratio & Mansfield EMAs ({m_trio[0]}/{m_trio[1]}/{m_trio[2]})", f"StockEdge RS % ({se_trio[0]}/{se_trio[1]}/{se_trio[2]}P)", f"Traded & Delivery Value ({vol_lookback}P Avg)"]
     else:
         subtitles = [
             f"{title_name} {'Official Index' if (official_px_override is not None and len(official_px_override) >= 5) else 'Synthetic Index'} & EMAs",
-            f"Dual RS Ratio ({broad_bench_name} vs {parent_bench_name})",
+            f"Dual RS Ratio & Mansfield EMAs ({m_trio[0]}/{m_trio[1]}/{m_trio[2]})", f"StockEdge RS % ({se_trio[0]}/{se_trio[1]}/{se_trio[2]}P)",
             f"Zero-Calibrated RASI ({', '.join(selected_rasi_modes) if selected_rasi_modes else 'Equal'})",
             f"Traded & Delivery Value ({vol_lookback}P Avg)",
         ]
@@ -358,21 +360,26 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     if not raw_rs_broad.empty:
         rs_norm = (raw_rs_broad / raw_rs_broad.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_norm.index, y=rs_norm.values, name=f"RS vs {broad_bench_name}", line=dict(color="#22c55e", width=2)), row=2, col=1)
-        mid_m = m_trio[1]
-        fig.add_trace(go.Scatter(x=rs_norm.index, y=rs_norm.ewm(span=mid_m, adjust=False).mean(), name=f"RS EMA-{mid_m}", line=dict(color="#a855f7", width=1.3, dash="dot")), row=2, col=1)
+        for mp, mc in zip(m_trio, ["#f59e0b", "#9333ea", "#2563eb"]):
+            mv = ((full_rs_broad.ewm(span=mp, adjust=False).mean() / raw_rs_broad.iloc[0]) * 100.0).reindex(rs_norm.index)
+            fig.add_trace(go.Scatter(x=mv.index, y=mv.values, name=f"RS EMA-{mp}", line=dict(color=mc, width=1.25, dash="dot")), row=2, col=1)
+        for sp, sc in zip(se_trio, ["#0284c7", "#ea580c", "#be185d"]):
+            sv = (((full_rs_broad / full_rs_broad.shift(sp)) - 1.0) * 100.0).reindex(px_series.index)
+            fig.add_trace(go.Scatter(x=sv.index, y=sv.values, name=f"SE-{sp}%", line=dict(color=sc, width=1.5)), row=4, col=1)
+        fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
 
     rs_p_norm = pd.Series(dtype="float64")
     if not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#f43f5e", width=1.5, dash="dash")), row=2, col=1)
 
-    vol_row = 3
+    vol_row = 5
     if not is_single_stock:
         pal = {"Equal": "#60a5fa", "MCap": "#f59e0b", "Volume": "#c084fc", "Delivery": "#34d399"}
         for k in (selected_rasi_modes or ["Equal"]):
             if k in locals().get("rasi_map", {}):
-                fig.add_trace(go.Scatter(x=rasi_map[k].index, y=rasi_map[k].values, name=f"{k} RASI", line=dict(color=pal[k], width=1.9)), row=3, col=1)
-        fig.add_hline(y=50, line_dash="dot", line_color="#22c55e", row=3, col=1)
+                fig.add_trace(go.Scatter(x=rasi_map[k].index, y=rasi_map[k].values, name=f"{k} RASI", line=dict(color=pal[k], width=1.9)), row=4, col=1)
+        fig.add_hline(y=50, line_dash="dot", line_color="#22c55e", row=4, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
         fig.add_hline(y=-50, line_dash="dot", line_color="#ef4444", row=3, col=1)
         vol_row = 4
@@ -420,7 +427,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
 
     # Bottom-positioned legend so it never overlaps top subplot titles on portrait mobile
     fig.update_layout(
-        height=820 if not is_single_stock else 680,
+        height=960 if not is_single_stock else 800,
         barmode="overlay",
         template="plotly_white",
         paper_bgcolor="#ffffff",
