@@ -379,8 +379,8 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for k in (selected_rasi_modes or ["Equal"]):
             if k in locals().get("rasi_map", {}):
                 fig.add_trace(go.Scatter(x=rasi_map[k].index, y=rasi_map[k].values, name=f"{k} RASI", line=dict(color=pal[k], width=1.9)), row=4, col=1)
-        fig.add_hline(y=50, line_dash="dot", line_color="#22c55e", row=4, col=1)
-        fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
+        fig.add_hline(y=50, line_dash="dot", line_color="#22c55e", row=3, col=1)
+        fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=4, col=1)
         fig.add_hline(y=-50, line_dash="dot", line_color="#ef4444", row=3, col=1)
         vol_row = 4
 
