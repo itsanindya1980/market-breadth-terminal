@@ -291,6 +291,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         px_series = sub.set_index("date")["close"]
         vol_val = sub.set_index("date")["traded_val_cr"]
         del_val = sub.set_index("date")["deliv_val_cr"]
+        rasi_map = {}
         rasi_eq = pd.Series(0.0, index=px_series.index)
         rasi_del = pd.Series(0.0, index=px_series.index)
     else:
@@ -404,10 +405,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         f"RS_vs_{parent_bench_name}": rs_p_norm.reindex(px_series.index).values if not rs_p_norm.empty else np.nan,
         "Equal_RASI": rasi_map.get("Equal", pd.Series(0.0, index=px_series.index)).values,
         "Flow_RASI": rasi_map.get("Delivery", pd.Series(0.0, index=px_series.index)).values,
-        f"Traded_Val_{unit_lbl}": vol_val.values,
+        f"Traded_Val_{"Cr" if is_nse else "USD_M"}": vol_val.values,
         "Delivery_Val_Cr": del_val.values,
         "Delivery_Pct": del_pct_arr,
-        f"Avg_Vol_{vol_lookback}P": vol_ma.values,
+        f"Avg_Vol_{vol_lookback}P": vol_val.rolling(vol_lookback).mean().values,
     })
 
     dl1, dl2 = st.columns(2)
