@@ -341,10 +341,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             fig.add_trace(go.Scatter(x=px_series.index, y=ema_series_dict[ep], name=f"EMA {ep}", line=dict(color=ema_palette.get(ep, "#2563eb"), width=1.1)), row=1, col=1)
     del_pct_arr = np.where(vol_val.values > 0, (del_val.values / vol_val.values) * 100.0, 0.0)
     bar_txt = [f"{v:.0f}%" if (show_bar_labels and is_nse and v > 0) else "" for v in del_pct_arr]
-    fig.add_trace(go.Bar(x=px_series.index, y=vol_val.values, name="Traded Val", marker_color="rgba(56, 189, 248, 0.35)", text=bar_txt, textposition="outside", textfont=dict(size=9, color="#0f172a")), row=2, col=1)
+    fig.add_trace(go.Bar(x=px_series.index, y=vol_val.values, name="Traded Val", marker=dict(color="rgba(71, 85, 105, 0.35)", line=dict(color="#475569", width=0.6)), text=bar_txt, textposition="outside", textfont=dict(size=9, color="#0f172a")), row=2, col=1)
     if is_nse:
-        fig.add_trace(go.Bar(x=px_series.index, y=del_val.values, name="Deliv Val", marker_color="rgba(250, 204, 21, 0.85)"), row=2, col=1)
-    fig.add_trace(go.Scatter(x=px_series.index, y=vol_val.rolling(vol_lookback).mean(), name=f"Vol {vol_lookback}P Avg", line=dict(color="#ea580c", width=1.3, dash="dash")), row=2, col=1)
+        fig.add_trace(go.Bar(x=px_series.index, y=del_val.values, name="Deliv Val", marker=dict(color="rgba(5, 150, 105, 0.90)")), row=2, col=1)
+    fig.add_trace(go.Scatter(x=px_series.index, y=vol_val.rolling(vol_lookback).mean(), name=f"Vol {vol_lookback}P Avg", line=dict(color="#0f172a", width=1.5, dash="dash")), row=2, col=1)
     rs_norm, rs_p_norm, se_series_dict = pd.Series(dtype="float64"), pd.Series(dtype="float64"), {}
     if not raw_rs_broad.empty:
         base_rs = float(raw_rs_broad.iloc[0])
