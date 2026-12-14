@@ -39,7 +39,10 @@ def load_market_data(market):
     if not p_file.exists() or not h_file.exists():
         return pd.DataFrame(), {}, pd.DataFrame()
 
-    df = pd.read_parquet(p_file)
+    cols = ["date", "symbol", "close", "volume", "traded_val_cr", "deliv_qty", "deliv_val_cr", "mcap_cr"] if market == "India NSE" else ["date", "symbol", "close", "volume", "traded_val_cr", "mcap_cr"]
+    df = pd.read_parquet(p_file, columns=cols)
+    if "deliv_val_cr" not in df.columns:
+        df["deliv_qty"], df["deliv_val_cr"] = np.float32(0.0), np.float32(0.0)
     df["date"] = pd.to_datetime(df["date"])
     with open(h_file, "r", encoding="utf-8") as f:
         hier = json.load(f)
@@ -139,10 +142,10 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     if len(dates) < 3:
         return None
 
-    piv_c = sub.pivot(index="date", columns="symbol", values="close").sort_index()
-    piv_v = sub.pivot(index="date", columns="symbol", values="traded_val_cr").sort_index().fillna(0.0)
-    piv_d = sub.pivot(index="date", columns="symbol", values="deliv_val_cr").sort_index().fillna(0.0)
-    piv_m = sub.pivot(index="date", columns="symbol", values="mcap_cr").sort_index().ffill().fillna(0.0)
+    piv_c = sub.pivot(index="date", columns="symbol", values="close").sort_index().astype("float32")
+    piv_v = sub.pivot(index="date", columns="symbol", values="traded_val_cr").sort_index().fillna(0.0).astype("float32")
+    piv_d = sub.pivot(index="date", columns="symbol", values="deliv_val_cr").sort_index().fillna(0.0).astype("float32") if is_nse else pd.DataFrame(0.0, index=piv_c.index, columns=piv_c.columns, dtype="float32")
+    piv_m = sub.pivot(index="date", columns="symbol", values="mcap_cr").sort_index().ffill().fillna(0.0).astype("float32")
 
     diff = piv_c.diff()
     adv_mask = (diff > 0).astype(float)
@@ -179,7 +182,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         above = (piv_c.loc[latest_dt] > sma_val.loc[latest_dt]).sum()
         sma_pcts[sp] = (above / n_stocks) * 100.0
 
-    rsi_df = piv_c.apply(lambda col: compute_rsi(col, 14))
+    rsi_df = compute_rsi(piv_c, 14)
     rsi_above_50 = ((rsi_df.loc[latest_dt] > 50.0).sum() / n_stocks) * 100.0
 
     vol_avg = piv_v.rolling(vol_lookback, min_periods=1).mean()
