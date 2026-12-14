@@ -298,7 +298,7 @@ def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode
             return stitched, note
     return off_s, None
 
-def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None):
+def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap"):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
         st.warning("No historical data available for this selection.")
@@ -332,6 +332,16 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             nb = (((adv * wm).sum(axis=1) - (dec * wm).sum(axis=1)) / wm.sum(axis=1).replace(0, np.nan)) * 100.0
             rasi_map[k] = compute_zero_calibrated_rasi(nb.fillna(0.0)).reindex(px_series.iloc[-180:].index).fillna(0.0)
         rasi_eq, rasi_del = rasi_map["Equal"], rasi_map["Delivery"]
+        bw = piv_m.where(piv_c.notna(), 0.0) if breadth_mode == "MCap" else val_m
+        btot = bw.sum(axis=1).replace(0, np.nan)
+        b_idx = px_series.iloc[-180:].index
+        rs_stk = piv_c.div(broad_bench_px.reindex(piv_c.index), axis=0)
+        se55_stk = ((rs_stk / rs_stk.shift(55)) - 1.0) * 100.0
+        rsi_stk = compute_rsi(piv_c, 14)
+        breadth_curves = {"RS55>0%": (((se55_stk > 0).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0), "RSI>50%": (((rsi_stk > 50).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0)}
+        for sp in [20, 50, 100, 200]:
+            sm = piv_c.rolling(sp, min_periods=max(2, sp // 2)).mean()
+            breadth_curves[f"SMA{sp}%"] = (((piv_c > sm).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0)
 
     all_ema_periods = [5, 13, 26, 50, 100, 200]
     full_emas = {ep: px_series.ewm(span=ep, adjust=False).mean() for ep in all_ema_periods}
@@ -348,11 +358,11 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     raw_rs_broad = full_rs_broad.reindex(px_series.index).dropna()
     raw_rs_parent = full_rs_parent.reindex(px_series.index).dropna()
 
-    rows_cnt = 4 if is_single_stock else 5
-    heights = [0.29, 0.25, 0.23, 0.23] if is_single_stock else [0.25, 0.20, 0.19, 0.18, 0.18]
+    rows_cnt = 4 if is_single_stock else 6
+    heights = [0.29, 0.25, 0.23, 0.23] if is_single_stock else [0.22, 0.17, 0.16, 0.15, 0.15, 0.15]
     active_rasi_labels = ", ".join(selected_rasi_modes) if selected_rasi_modes else "Equal"
     p1_lbl = f"{title_name} Price & EMAs" if is_single_stock else f"{title_name} {'Official Index' if (official_px_override is not None and len(official_px_override) >= 5) else 'Synthetic Index'} & EMAs"
-    subtitles = [p1_lbl, f"Traded & Delivery Value ({vol_lookback}P Avg)", f"Dual RS Ratio & Mansfield EMAs ({m_trio[0]}/{m_trio[1]}/{m_trio[2]})", f"StockEdge RS % ({se_trio[0]}/{se_trio[1]}/{se_trio[2]}P)"] + ([] if is_single_stock else [f"Zero-Calibrated RASI ({active_rasi_labels})"])
+    subtitles = [p1_lbl, f"Traded & Delivery Value ({vol_lookback}P Avg)", f"Dual RS Ratio & Mansfield EMAs ({m_trio[0]}/{m_trio[1]}/{m_trio[2]})", f"StockEdge RS % ({se_trio[0]}/{se_trio[1]}/{se_trio[2]}P)"] + ([] if is_single_stock else [f"Zero-Calibrated RASI ({active_rasi_labels})", f"Breadth % Above Thresholds (% {breadth_mode})"])
     fig = make_subplots(rows=rows_cnt, cols=1, shared_xaxes=True, vertical_spacing=0.055, row_heights=heights, subplot_titles=subtitles)
     ema_palette = {5: "#dc2626", 13: "#ca8a04", 26: "#16a34a", 50: "#2563eb", 100: "#9333ea", 200: "#be185d"}
     fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name="Price/Index", line=dict(color="#000000", width=2.8)), row=1, col=1)
@@ -389,8 +399,14 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for yv, clr in [(50, "#16a34a"), (-50, "#dc2626")]:
             fig.add_hline(y=yv, line_dash="dot", line_color=clr, row=5, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=5, col=1)
+        b_pal = {"RS55>0%": "#7c3aed", "RSI>50%": "#0284c7", "SMA20%": "#16a34a", "SMA50%": "#2563eb", "SMA100%": "#d97706", "SMA200%": "#dc2626"}
+        for bk, bc in b_pal.items():
+            if bk in locals().get("breadth_curves", {}):
+                fig.add_trace(go.Scatter(x=breadth_curves[bk].index, y=breadth_curves[bk].values, name=bk, line=dict(color=bc, width=1.6)), row=6, col=1)
+        fig.add_hline(y=50, line_dash="dot", line_color="#64748b", row=6, col=1)
+        fig.update_yaxes(range=[0, 100], row=6, col=1)
     fig.update_layout(
-        height=960 if not is_single_stock else 800,
+        height=1120 if not is_single_stock else 800,
         barmode="overlay",
         template="plotly_white",
         paper_bgcolor="#ffffff",
@@ -424,6 +440,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         f"RS_vs_{parent_bench_name}": rs_p_norm.reindex(px_series.index).values if not rs_p_norm.empty else np.nan,
         "Equal_RASI": rasi_map.get("Equal", pd.Series(0.0, index=px_series.index)).values,
         "Flow_RASI": rasi_map.get("Delivery", pd.Series(0.0, index=px_series.index)).values,
+        **{f"Breadth_{bk}_{breadth_mode}": breadth_curves[bk].values for bk in locals().get("breadth_curves", {})},
         f"Traded_Val_{"Cr" if is_nse else "USD_M"}": vol_val.values,
         "Delivery_Val_Cr": del_val.values,
         "Delivery_Pct": del_pct_arr,
@@ -553,6 +570,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
         selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
         show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
+        breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% MCap", "% Stocks"], index=0, horizontal=True)
+        breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
 
     if picked_stock != "None (Use Group Above)":
         final_chart_name = picked_stock
@@ -596,6 +615,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         official_px_override=(stitched_res[0] if (use_official_idx and final_chart_name in indices_map) else None),
         synth_wt_mode=synth_wt_mode,
         selected_emas=selected_emas,
+        breadth_mode=breadth_mode,
     )
     if stitched_res[1]:
         st.caption(stitched_res[1])
