@@ -279,6 +279,22 @@ def style_heatmap(df, pct_cols, signed_cols):
         styler = styler.map(color_signed, subset=valid_sgn)
     return styler.format(precision=1, na_rep="-")
 
+def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode):
+    off_s = get_official_index_series(idx_raw, label_str, tf)
+    min_5y = {"Daily": 1150, "Weekly": 240, "Monthly": 58}.get(tf, 58)
+    if len(off_s) >= min_5y:
+        return off_s, None
+    if len(off_s) >= 1 and syms:
+        syn_s = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
+        first_dt = off_s.index[0]
+        pre = syn_s[syn_s.index < first_dt]
+        if not pre.empty and first_dt in syn_s.index and float(syn_s.loc[first_dt]) > 0:
+            scale = float(off_s.iloc[0]) / float(syn_s.loc[first_dt])
+            stitched = pd.concat([pre * scale, off_s]).sort_index()
+            note = f"ℹ️ Pre-Launch Backfill Note: Official NSE data for **{label_str}** starts on **{first_dt.strftime('%Y-%m-%d')}** ({len(off_s)} bars); earlier history ({pre.index[0].strftime('%Y-%m-%d')} to {pre.index[-1].strftime('%Y-%m-%d')}) is back-extrapolated from constituent stocks and scaled to the official launch level."
+            return stitched, note
+    return off_s, None
+
 def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
