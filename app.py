@@ -399,10 +399,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for yv, clr in [(50, "#16a34a"), (-50, "#dc2626")]:
             fig.add_hline(y=yv, line_dash="dot", line_color=clr, row=5, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=5, col=1)
-        b_pal = {"RS55>0%": "#7c3aed", "RSI>50%": "#06b6d4", "SMA20%": "#10b981", "SMA50%": "#eab308", "SMA100%": "#ec4899", "SMA200%": "#991b1b"}
+        b_pal = {"RS55>0%": ("#7c3aed", "solid"), "RSI>50%": ("#0f172a", "dot"), "SMA20%": ("#16a34a", "solid"), "SMA50%": ("#2563eb", "solid"), "SMA100%": ("#f97316", "dash"), "SMA200%": ("#dc2626", "solid")}
         for bk, bc in b_pal.items():
             if bk in locals().get("breadth_curves", {}):
-                fig.add_trace(go.Scatter(x=breadth_curves[bk].index, y=breadth_curves[bk].values, name=bk, line=dict(color=bc, width=1.05)), row=6, col=1)
+                fig.add_trace(go.Scatter(x=breadth_curves[bk].index, y=breadth_curves[bk].values, name=bk, line=dict(color=bc[0], width=1.1, dash=bc[1])), row=6, col=1)
         fig.add_hline(y=50, line_dash="dot", line_color="#64748b", row=6, col=1)
         fig.update_yaxes(range=[0, 100], row=6, col=1)
     fig.update_layout(
