@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-13",
+  "updated_date": "2026-12-14",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -1664,6 +1664,258 @@
       "ZYDUSWELL",
       "ECLERX"
     ],
+    "Nifty LargeMidcap 250": [
+      "360ONE",
+      "ABB",
+      "AIAENG",
+      "APLAPOLLO",
+      "AUBANK",
+      "ABBOTINDIA",
+      "ADANIENSOL",
+      "ADANIENT",
+      "ADANIGREEN",
+      "ADANIPORTS",
+      "ADANIPOWER",
+      "ATGL",
+      "ABCAPITAL",
+      "AJANTPHARM",
+      "ALKEM",
+      "AMBUJACEM",
+      "ANTHEM",
+      "APARINDS",
+      "APOLLOHOSP",
+      "ASHOKLEY",
+      "ASIANPAINT",
+      "ASTERDM",
+      "ASTRAL",
+      "AUROPHARMA",
+      "AIIL",
+      "DMART",
+      "AXISBANK",
+      "BSE",
+      "BAJAJ-AUTO",
+      "BAJFINANCE",
+      "BAJAJFINSV",
+      "BAJAJHLDNG",
+      "BAJAJHFL",
+      "BALKRISIND",
+      "BANKBARODA",
+      "BANKINDIA",
+      "MAHABANK",
+      "BERGEPAINT",
+      "BDL",
+      "BEL",
+      "BHARATFORG",
+      "BHEL",
+      "BPCL",
+      "BHARTIARTL",
+      "BHARTIHEXA",
+      "GROWW",
+      "BIOCON",
+      "BLUESTARCO",
+      "BOSCHLTD",
+      "BRITANNIA",
+      "CGPOWER",
+      "CRISIL",
+      "CANBK",
+      "CHOLAFIN",
+      "CIPLA",
+      "COALINDIA",
+      "COCHINSHIP",
+      "COFORGE",
+      "COLPAL",
+      "CONCOR",
+      "COROMANDEL",
+      "CUMMINSIND",
+      "DLF",
+      "DABUR",
+      "DALBHARAT",
+      "DIVISLAB",
+      "DIXON",
+      "DRREDDY",
+      "EMBASSY",
+      "EICHERMOT",
+      "ENDURANCE",
+      "ESCORTS",
+      "ETERNAL",
+      "EXIDEIND",
+      "NYKAA",
+      "FEDERALBNK",
+      "FACT",
+      "FORTIS",
+      "GAIL",
+      "GVT&D",
+      "GMRAIRPORT",
+      "GICRE",
+      "GLAXO",
+      "GLENMARK",
+      "MEDANTA",
+      "GODFRYPHLP",
+      "GODREJCP",
+      "GODREJIND",
+      "GODREJPROP",
+      "GRASIM",
+      "FLUOROCHEM",
+      "HCLTECH",
+      "HDBFS",
+      "HDFCAMC",
+      "HDFCBANK",
+      "HDFCLIFE",
+      "HAVELLS",
+      "HEROMOTOCO",
+      "HEXT",
+      "HINDALCO",
+      "HAL",
+      "HINDCOPPER",
+      "HINDPETRO",
+      "HINDUNILVR",
+      "HINDZINC",
+      "POWERINDIA",
+      "HUDCO",
+      "HYUNDAI",
+      "ICICIBANK",
+      "ICICILIFE",
+      "ICICIGI",
+      "ICICIAMC",
+      "IDFCFIRSTB",
+      "ITCHOTELS",
+      "ITC",
+      "INDIANB",
+      "INDHOTEL",
+      "IOC",
+      "IOB",
+      "IRCTC",
+      "IRFC",
+      "IREDA",
+      "INDUSTOWER",
+      "INDUSINDBK",
+      "NAUKRI",
+      "INFY",
+      "INDIGO",
+      "IPCALAB",
+      "JKCEMENT",
+      "JSWENERGY",
+      "JSWINFRA",
+      "JSWSTEEL",
+      "JSL",
+      "JINDALSTEL",
+      "JIOFIN",
+      "JUBLFOOD",
+      "KPRMILL",
+      "KEI",
+      "KALYANKJIL",
+      "KOTAKBANK",
+      "LTF",
+      "LTTS",
+      "LGEINDIA",
+      "LICHSGFIN",
+      "LTM",
+      "LT",
+      "LAURUSLABS",
+      "LENSKART",
+      "LICI",
+      "LINDEINDIA",
+      "LLOYDSME",
+      "LODHA",
+      "LUPIN",
+      "MRF",
+      "M&MFIN",
+      "M&M",
+      "MANKIND",
+      "MARICO",
+      "MARUTI",
+      "MFSL",
+      "MAXHEALTH",
+      "MAZDOCK",
+      "MEESHO",
+      "MOTILALOFS",
+      "MPHASIS",
+      "MCX",
+      "MUTHOOTFIN",
+      "NHPC",
+      "NLCINDIA",
+      "NMDC",
+      "NTPCGREEN",
+      "NTPC",
+      "NH",
+      "NATIONALUM",
+      "NESTLEIND",
+      "NAM-INDIA",
+      "OBEROIRLTY",
+      "ONGC",
+      "OIL",
+      "PAYTM",
+      "OFSS",
+      "POLICYBZR",
+      "PIIND",
+      "PAGEIND",
+      "PATANJALI",
+      "PERSISTENT",
+      "PETRONET",
+      "PHOENIXLTD",
+      "PIDILITIND",
+      "PIRAMALFIN",
+      "POLYCAB",
+      "PFC",
+      "POWERGRID",
+      "PREMIERENE",
+      "PRESTIGE",
+      "PNB",
+      "RECLTD",
+      "RADICO",
+      "RVNL",
+      "RELIANCE",
+      "SBICARD",
+      "SBILIFE",
+      "SRF",
+      "MOTHERSON",
+      "SCHAEFFLER",
+      "SHREECEM",
+      "SHRIRAMFIN",
+      "ENRIN",
+      "SIEMENS",
+      "SOLARINDS",
+      "SBIN",
+      "SAIL",
+      "SUNPHARMA",
+      "SUNDARMFIN",
+      "SUPREMEIND",
+      "SUZLON",
+      "SWIGGY",
+      "TVSMOTOR",
+      "TATACAP",
+      "TATACOMM",
+      "TCS",
+      "TATACONSUM",
+      "TATAINVEST",
+      "TMCV",
+      "TMPV",
+      "TATAPOWER",
+      "TATASTEEL",
+      "TECHM",
+      "THERMAX",
+      "TITAN",
+      "TORNTPHARM",
+      "TORNTPOWER",
+      "TRENT",
+      "TIINDIA",
+      "UNOMINDA",
+      "UPL",
+      "ULTRACEMCO",
+      "UNIONBANK",
+      "UBL",
+      "UNITDSPR",
+      "VBL",
+      "VAML",
+      "VEDL",
+      "VMM",
+      "IDEA",
+      "VOLTAS",
+      "WAAREEENER",
+      "WIPRO",
+      "YESBANK",
+      "ZYDUSLIFE"
+    ],
     "Nifty Midcap 150": [
       "360ONE",
       "AIAENG",
@@ -1816,6 +2068,108 @@
       "WAAREEENER",
       "YESBANK"
     ],
+    "Nifty Midcap 100": [
+      "360ONE",
+      "APLAPOLLO",
+      "AUBANK",
+      "ATGL",
+      "ABCAPITAL",
+      "APARINDS",
+      "ASHOKLEY",
+      "ASTRAL",
+      "AUROPHARMA",
+      "BANKINDIA",
+      "MAHABANK",
+      "BDL",
+      "BHARATFORG",
+      "BHEL",
+      "GROWW",
+      "BIOCON",
+      "BLUESTARCO",
+      "COCHINSHIP",
+      "COFORGE",
+      "COLPAL",
+      "CONCOR",
+      "DABUR",
+      "DIXON",
+      "EXIDEIND",
+      "NYKAA",
+      "FEDERALBNK",
+      "FORTIS",
+      "GVT&D",
+      "GMRAIRPORT",
+      "GLENMARK",
+      "GODFRYPHLP",
+      "GODREJPROP",
+      "HAVELLS",
+      "HEROMOTOCO",
+      "HINDCOPPER",
+      "HINDPETRO",
+      "ICICIGI",
+      "ICICIAMC",
+      "IDFCFIRSTB",
+      "INDIANB",
+      "INDHOTEL",
+      "IRCTC",
+      "IREDA",
+      "INDUSTOWER",
+      "INDUSINDBK",
+      "NAUKRI",
+      "JSWENERGY",
+      "JUBLFOOD",
+      "KEI",
+      "KALYANKJIL",
+      "LTF",
+      "LGEINDIA",
+      "LICHSGFIN",
+      "LAURUSLABS",
+      "LENSKART",
+      "LICI",
+      "LODHA",
+      "LUPIN",
+      "MRF",
+      "M&MFIN",
+      "MANKIND",
+      "MARICO",
+      "MFSL",
+      "MEESHO",
+      "MOTILALOFS",
+      "MPHASIS",
+      "MCX",
+      "NHPC",
+      "NLCINDIA",
+      "NMDC",
+      "NATIONALUM",
+      "OBEROIRLTY",
+      "OIL",
+      "PAYTM",
+      "OFSS",
+      "POLICYBZR",
+      "PIIND",
+      "PAGEIND",
+      "PATANJALI",
+      "PERSISTENT",
+      "PHOENIXLTD",
+      "PREMIERENE",
+      "PRESTIGE",
+      "RECLTD",
+      "RADICO",
+      "RVNL",
+      "SBICARD",
+      "SRF",
+      "SAIL",
+      "SUPREMEIND",
+      "SUZLON",
+      "SWIGGY",
+      "TATACOMM",
+      "TIINDIA",
+      "UPL",
+      "UNITDSPR",
+      "VMM",
+      "VOLTAS",
+      "WAAREEENER",
+      "YESBANK"
+    ],
     "Nifty Midcap 50": [
       "APLAPOLLO",
       "AUBANK",
@@ -1867,6 +2221,435 @@
       "VMM",
       "WAAREEENER",
       "YESBANK"
+    ],
+    "Nifty Midcap Select": [
+      "AUBANK",
+      "ASHOKLEY",
+      "AUROPHARMA",
+      "BHARATFORG",
+      "BHEL",
+      "DIXON",
+      "FEDERALBNK",
+      "GVT&D",
+      "HEROMOTOCO",
+      "INDIANB",
+      "INDHOTEL",
+      "INDUSTOWER",
+      "INDUSINDBK",
+      "NAUKRI",
+      "LICI",
+      "LUPIN",
+      "MARICO",
+      "MCX",
+      "PAYTM",
+      "POLICYBZR",
+      "PERSISTENT",
+      "SRF",
+      "SUZLON",
+      "SWIGGY",
+      "YESBANK"
+    ],
+    "Nifty MidSmallcap 400": [
+      "360ONE",
+      "ACC",
+      "ACMESOLAR",
+      "AIAENG",
+      "APLAPOLLO",
+      "AUBANK",
+      "AWL",
+      "AADHARHFC",
+      "AARTIIND",
+      "AAVAS",
+      "ABBOTINDIA",
+      "ACE",
+      "ACUTAAS",
+      "ATGL",
+      "ABCAPITAL",
+      "ABREL",
+      "ABSLAMC",
+      "CPPLUS",
+      "AEGISLOG",
+      "AEGISVOPAK",
+      "AETHER",
+      "AFCONS",
+      "AFFLE",
+      "AJANTPHARM",
+      "ALKEM",
+      "ABDL",
+      "ARE&M",
+      "AMBER",
+      "ANANDRATHI",
+      "ANANTRAJ",
+      "ANGELONE",
+      "ANTHEM",
+      "ANURAS",
+      "APARINDS",
+      "APOLLOTYRE",
+      "APTUS",
+      "ASAHIINDIA",
+      "ASHOKLEY",
+      "ASTERDM",
+      "ASTRAL",
+      "ATHERENERG",
+      "ATUL",
+      "AUROPHARMA",
+      "AIIL",
+      "AVANTIFEED",
+      "AZAD",
+      "BEML",
+      "BLS",
+      "BAGMANE",
+      "BAJAJHFL",
+      "BALKRISIND",
+      "BALRAMCHIN",
+      "BANDHANBNK",
+      "BANKINDIA",
+      "MAHABANK",
+      "BATAINDIA",
+      "BELRISE",
+      "BERGEPAINT",
+      "BHARATCOAL",
+      "BDL",
+      "BHARATFORG",
+      "BHEL",
+      "BHARTIHEXA",
+      "GROWW",
+      "BIOCON",
+      "BSOFT",
+      "BBOX",
+      "BLUESTARCO",
+      "FIRSTCRY",
+      "BRIGADE",
+      "BIRET",
+      "CCL",
+      "CESC",
+      "CIEINDIA",
+      "CRISIL",
+      "CANFINHOME",
+      "CANHLIFE",
+      "CAPLIPOINT",
+      "CGCL",
+      "CARBORUNIV",
+      "CARTRADE",
+      "CASTROLIND",
+      "CEATLTD",
+      "CEMPRO",
+      "CENTRALBK",
+      "CDSL",
+      "CMPDI",
+      "CHAMBLFERT",
+      "CHENNPETRO",
+      "CHOICEIN",
+      "CHOLAHLDNG",
+      "CUB",
+      "CLEANMAX",
+      "CLEAN",
+      "COCHINSHIP",
+      "COFORGE",
+      "COHANCE",
+      "COLPAL",
+      "CAMS",
+      "CONCORDBIO",
+      "CONCOR",
+      "COROMANDEL",
+      "CRAFTSMAN",
+      "CREDITACC",
+      "CROMPTON",
+      "CUPID",
+      "CYIENT",
+      "DOMS",
+      "DABUR",
+      "DALBHARAT",
+      "DATAPATTNS",
+      "DEEPAKFERT",
+      "DEEPAKNTR",
+      "DELHIVERY",
+      "DEVYANI",
+      "DIXON",
+      "LALPATHLAB",
+      "EIDPARRY",
+      "EIHOTEL",
+      "EMBASSY",
+      "ELECON",
+      "ELGIEQUIP",
+      "EMAMILTD",
+      "EMCURE",
+      "EMMVEE",
+      "ENDURANCE",
+      "ENGINERSIN",
+      "ESCORTS",
+      "EXIDEIND",
+      "NYKAA",
+      "FEDERALBNK",
+      "FACT",
+      "FINCABLES",
+      "FSL",
+      "FIVESTAR",
+      "FORCEMOT",
+      "FORTIS",
+      "FRACTAL",
+      "GVT&D",
+      "GMRAIRPORT",
+      "GABRIEL",
+      "GALLANTT",
+      "GRSE",
+      "GICRE",
+      "GILLETTE",
+      "GLAND",
+      "GLAXO",
+      "GLENMARK",
+      "MEDANTA",
+      "GPIL",
+      "GODFRYPHLP",
+      "GODREJIND",
+      "GODREJPROP",
+      "GRANULES",
+      "GRAPHITE",
+      "GRAVITA",
+      "GESHIP",
+      "FLUOROCHEM",
+      "GMDCLTD",
+      "HBLENGINE",
+      "HDBFS",
+      "HEGAM",
+      "HFCL",
+      "HAVELLS",
+      "HEROMOTOCO",
+      "HEXT",
+      "HSCL",
+      "HINDCOPPER",
+      "HINDPETRO",
+      "HOMEFIRST",
+      "HONASA",
+      "HONAUT",
+      "HUDCO",
+      "ICICILIFE",
+      "ICICIGI",
+      "ICICIAMC",
+      "IDBI",
+      "IDFCFIRSTB",
+      "IFCI",
+      "IIFL",
+      "INOXINDIA",
+      "IRB",
+      "IRCON",
+      "ITCHOTELS",
+      "ITI",
+      "INDIACEM",
+      "INDIAMART",
+      "INDIANB",
+      "IEX",
+      "INDHOTEL",
+      "IOB",
+      "IRCTC",
+      "IREDA",
+      "IGL",
+      "INDUSTOWER",
+      "INDUSINDBK",
+      "NAUKRI",
+      "INOXWIND",
+      "INTELLECT",
+      "IGIL",
+      "IKS",
+      "IPCALAB",
+      "JKCEMENT",
+      "JBMA",
+      "JKTYRE",
+      "JMFINANCIL",
+      "JSWCEMENT",
+      "JSWENERGY",
+      "JSWINFRA",
+      "JAINREC",
+      "JPPOWER",
+      "J&KBANK",
+      "JINDALSAW",
+      "JSL",
+      "JUBLFOOD",
+      "JUBLINGREA",
+      "JWL",
+      "JYOTICNC",
+      "KPRMILL",
+      "KEI",
+      "KPITTECH",
+      "KSB",
+      "KAJARIACER",
+      "KPIL",
+      "KALYANKJIL",
+      "KARURVYSYA",
+      "KAYNES",
+      "KEC",
+      "KFINTECH",
+      "KIRLOSBROS",
+      "KIRLOSENG",
+      "KIMS",
+      "LTF",
+      "LTTS",
+      "LGEINDIA",
+      "LICHSGFIN",
+      "LTFOODS",
+      "LAURUSLABS",
+      "LEMONTREE",
+      "LENSKART",
+      "LICI",
+      "LINDEINDIA",
+      "LLOYDSME",
+      "LODHA",
+      "LUPIN",
+      "MMTC",
+      "MRF",
+      "MTARTECH",
+      "MGL",
+      "M&MFIN",
+      "MANAPPURAM",
+      "MRPL",
+      "MANKIND",
+      "MARICO",
+      "MFSL",
+      "MEESHO",
+      "MINDACORP",
+      "MSUMI",
+      "MOTILALOFS",
+      "MPHASIS",
+      "MCX",
+      "NATCOPHARM",
+      "NBCC",
+      "NCC",
+      "NHPC",
+      "NLCINDIA",
+      "NMDC",
+      "NSLNISP",
+      "NTPCGREEN",
+      "NH",
+      "NATIONALUM",
+      "NAVA",
+      "NAVINFLUOR",
+      "NETWEB",
+      "NEULANDLAB",
+      "NAM-INDIA",
+      "NUVAMA",
+      "NUVOCO",
+      "OBEROIRLTY",
+      "OIL",
+      "OLAELEC",
+      "OLECTRA",
+      "PAYTM",
+      "ONESOURCE",
+      "OFSS",
+      "POLICYBZR",
+      "PCBL",
+      "PGEL",
+      "PIIND",
+      "PNBHOUSING",
+      "PTCIL",
+      "PVRINOX",
+      "PAGEIND",
+      "PARADEEP",
+      "PATANJALI",
+      "PERSISTENT",
+      "PETRONET",
+      "PHOENIXLTD",
+      "PWL",
+      "PINELABS",
+      "PIRAMALFIN",
+      "PPLPHARMA",
+      "POLYMED",
+      "POONAWALLA",
+      "PREMIERENE",
+      "PRESTIGE",
+      "PFOCUS",
+      "PRIVISCL",
+      "RRKABEL",
+      "RBLBANK",
+      "RECLTD",
+      "RHIM",
+      "RITES",
+      "RADICO",
+      "RVNL",
+      "RAILTEL",
+      "RAINBOW",
+      "RKFORGE",
+      "REDINGTON",
+      "RPOWER",
+      "RUBICON",
+      "SBICARD",
+      "SJVN",
+      "SHRIPISTON",
+      "SRF",
+      "SAGILITY",
+      "SAILIFE",
+      "SAMMAANCAP",
+      "SANSERA",
+      "SARDAEN",
+      "SCHAEFFLER",
+      "SCHNEIDER",
+      "SCI",
+      "SHREECEM",
+      "SHYAMMETL",
+      "SIGNATURE",
+      "SOBHA",
+      "SONACOMS",
+      "STARHEALTH",
+      "SAIL",
+      "STLTECH",
+      "SUMICHEM",
+      "SUNTV",
+      "SUNDARMFIN",
+      "SUPREMEIND",
+      "SUZLON",
+      "SWANCORP",
+      "SWIGGY",
+      "SYNGENE",
+      "SYRMA",
+      "TBOTEK",
+      "TDPOWERSYS",
+      "TATACHEM",
+      "TATACOMM",
+      "TATAELXSI",
+      "TATAINVEST",
+      "TATATECH",
+      "TTML",
+      "TECHNOE",
+      "TEGA",
+      "TEJASNET",
+      "TENNIND",
+      "THANGAMAYL",
+      "NIACL",
+      "RAMCOCEM",
+      "THERMAX",
+      "TIMKEN",
+      "TITAGARH",
+      "TORNTPOWER",
+      "TARIL",
+      "TRIDENT",
+      "TRITURBINE",
+      "TIINDIA",
+      "UCOBANK",
+      "UNOMINDA",
+      "UPL",
+      "UTIAMC",
+      "UBL",
+      "UNITDSPR",
+      "URBANCO",
+      "USHAMART",
+      "VTL",
+      "VISL",
+      "VOGL",
+      "VEDPOWER",
+      "VIJAYA",
+      "VMM",
+      "VOLTAS",
+      "WAAREEENER",
+      "WELCORP",
+      "WELSPUNLIV",
+      "WHIRLPOOL",
+      "WOCKPHARMA",
+      "YESBANK",
+      "ZFCVINDIA",
+      "ZEEL",
+      "ZENTEC",
+      "ZENSARTECH",
+      "ZYDUSWELL",
+      "ECLERX"
     ],
     "Nifty Smallcap 250": [
       "ACC",
@@ -2222,6 +3005,58 @@
       "WELCORP",
       "WOCKPHARMA"
     ],
+    "Nifty Smallcap 50": [
+      "ACUTAAS",
+      "AEGISLOG",
+      "AFFLE",
+      "ARE&M",
+      "AMBER",
+      "ANANDRATHI",
+      "ANGELONE",
+      "APOLLOTYRE",
+      "ATHERENERG",
+      "BANDHANBNK",
+      "CDSL",
+      "CUB",
+      "CAMS",
+      "CROMPTON",
+      "DELHIVERY",
+      "LALPATHLAB",
+      "GLAND",
+      "GESHIP",
+      "HFCL",
+      "HSCL",
+      "IIFL",
+      "IGL",
+      "INOXWIND",
+      "KPITTECH",
+      "KARURVYSYA",
+      "KAYNES",
+      "KFINTECH",
+      "KIRLOSENG",
+      "MTARTECH",
+      "MANAPPURAM",
+      "NATCOPHARM",
+      "NBCC",
+      "NAVINFLUOR",
+      "NEULANDLAB",
+      "ONESOURCE",
+      "PGEL",
+      "PNBHOUSING",
+      "PPLPHARMA",
+      "POONAWALLA",
+      "RBLBANK",
+      "REDINGTON",
+      "SAILIFE",
+      "SONACOMS",
+      "SYNGENE",
+      "TDPOWERSYS",
+      "TATACHEM",
+      "TATAELXSI",
+      "TATATECH",
+      "WELCORP",
+      "WOCKPHARMA"
+    ],
     "Nifty Microcap 250": [
       "AXISCADES",
       "AARTIPHARM",
@@ -2508,28 +3343,6 @@
       "UNIONBANK",
       "YESBANK"
     ],
-    "Nifty Chemicals": [
-      "AARTIIND",
-      "ATUL",
-      "CHAMBLFERT",
-      "COROMANDEL",
-      "DEEPAKFERT",
-      "DEEPAKNTR",
-      "FLUOROCHEM",
-      "HSCL",
-      "JUBLINGREA",
-      "LINDEINDIA",
-      "NAVINFLUOR",
-      "PCBL",
-      "PIIND",
-      "PIDILITIND",
-      "SRF",
-      "SOLARINDS",
-      "SUMICHEM",
-      "SWANCORP",
-      "TATACHEM",
-      "UPL"
-    ],
     "Nifty Consumer Durables": [
       "AMBER",
       "BATAINDIA",
@@ -2568,6 +3381,60 @@
       "SHRIRAMFIN",
       "SBIN"
     ],
+    "Nifty Financial Services 25/50": [
+      "AXISBANK",
+      "BSE",
+      "BAJFINANCE",
+      "BAJAJFINSV",
+      "CHOLAFIN",
+      "HDFCBANK",
+      "HDFCLIFE",
+      "ICICIBANK",
+      "ICICIGI",
+      "JIOFIN",
+      "KOTAKBANK",
+      "LICHSGFIN",
+      "MFSL",
+      "MUTHOOTFIN",
+      "PFC",
+      "RECLTD",
+      "SBICARD",
+      "SBILIFE",
+      "SHRIRAMFIN",
+      "SBIN"
+    ],
+    "Nifty Financial Services Ex-Bank": [
+      "360ONE",
+      "ABCAPITAL",
+      "ANGELONE",
+      "BSE",
+      "BAJFINANCE",
+      "BAJAJFINSV",
+      "BAJAJHLDNG",
+      "CDSL",
+      "CHOLAFIN",
+      "CAMS",
+      "HDFCAMC",
+      "HDFCLIFE",
+      "ICICILIFE",
+      "ICICIGI",
+      "IRFC",
+      "JIOFIN",
+      "LTF",
+      "LICHSGFIN",
+      "LICI",
+      "MFSL",
+      "MCX",
+      "MUTHOOTFIN",
+      "PAYTM",
+      "POLICYBZR",
+      "PNBHOUSING",
+      "PFC",
+      "RECLTD",
+      "SBICARD",
+      "SBILIFE",
+      "SHRIRAMFIN"
+    ],
     "Nifty FMCG": [
       "BRITANNIA",
       "COLPAL",
@@ -2585,7 +3452,7 @@
       "UNITDSPR",
       "VBL"
     ],
-    "Nifty Healthcare": [
+    "Nifty Healthcare Index": [
       "ABBOTINDIA",
       "ALKEM",
       "APOLLOHOSP",
@@ -2686,18 +3553,6 @@
       "TORNTPHARM",
       "WOCKPHARMA",
       "ZYDUSLIFE"
-    ],
-    "Nifty Private Bank": [
-      "AXISBANK",
-      "BANDHANBNK",
-      "FEDERALBNK",
-      "HDFCBANK",
-      "ICICIBANK",
-      "IDFCFIRSTB",
-      "INDUSINDBK",
-      "KOTAKBANK",
-      "RBLBANK",
-      "YESBANK"
     ],
     "Nifty PSU Bank": [
       "BANKBARODA",
@@ -2812,160 +3667,37 @@
       "THERMAX",
       "TORNTPOWER"
     ],
-    "Nifty India Defence": [
-      "AXISCADES",
-      "AEQUS",
-      "APOLLO",
-      "ASTRAMICRO",
-      "BEML",
-      "BDL",
-      "BEL",
-      "BHARATFORG",
-      "CENTUM",
-      "COCHINSHIP",
-      "DATAPATTNS",
-      "DYNAMATECH",
-      "GRSE",
-      "HAL",
-      "MTARTECH",
-      "MAZDOCK",
-      "MIDHANI",
-      "PARAS",
-      "SIGMAADV",
-      "SOLARINDS",
-      "UNIMECH",
-      "ZENTEC"
-    ],
-    "Nifty India Digital": [
-      "AFFLE",
-      "BLS",
-      "BHARTIARTL",
-      "BHARTIHEXA",
-      "BSOFT",
-      "BBOX",
-      "FIRSTCRY",
-      "CARTRADE",
-      "COFORGE",
-      "CYIENT",
-      "ETERNAL",
-      "NYKAA",
-      "FRACTAL",
-      "HCLTECH",
-      "HEXT",
-      "ITI",
-      "INDIAMART",
-      "IRCTC",
-      "NAUKRI",
-      "INFY",
-      "INTELLECT",
-      "IKS",
-      "KPITTECH",
-      "LTTS",
-      "LTM",
-      "MEESHO",
-      "MPHASIS",
-      "NETWEB",
-      "PAYTM",
-      "OFSS",
-      "POLICYBZR",
-      "PERSISTENT",
-      "PWL",
-      "PINELABS",
-      "RAILTEL",
-      "SAGILITY",
-      "STLTECH",
-      "SWIGGY",
-      "TBOTEK",
-      "TATACOMM",
-      "TCS",
-      "TATAELXSI",
-      "TATATECH",
-      "TTML",
-      "TECHM",
-      "TEJASNET",
-      "URBANCO",
-      "IDEA",
-      "WIPRO",
-      "ZENSARTECH"
-    ],
-    "Nifty India Manufacturing": [
-      "ABB",
-      "AIAENG",
-      "APLAPOLLO",
-      "ALKEM",
-      "AMBER",
-      "ANTHEM",
-      "ASHOKLEY",
-      "ASTRAL",
-      "AUROPHARMA",
+    "Nifty India Consumption": [
+      "APOLLOHOSP",
+      "ASIANPAINT",
+      "DMART",
       "BAJAJ-AUTO",
-      "BALKRISIND",
-      "BEL",
-      "BHARATFORG",
-      "BPCL",
-      "BLUESTARCO",
-      "BOSCHLTD",
-      "CGPOWER",
-      "CIPLA",
-      "COCHINSHIP",
-      "COROMANDEL",
-      "CROMPTON",
-      "CUMMINSIND",
-      "DIVISLAB",
+      "BHARTIARTL",
+      "BRITANNIA",
+      "DLF",
       "DIXON",
-      "DRREDDY",
       "EICHERMOT",
-      "ESCORTS",
-      "GVT&D",
-      "HAVELLS",
-      "HSCL",
-      "HINDALCO",
-      "HAL",
-      "HINDCOPPER",
-      "HINDZINC",
-      "POWERINDIA",
-      "HYUNDAI",
-      "IOC",
-      "JSWSTEEL",
-      "JINDALSTEL",
-      "KPRMILL",
-      "KEI",
-      "KAYNES",
-      "LAURUSLABS",
-      "LINDEINDIA",
-      "LUPIN",
-      "MRF",
+      "ETERNAL",
+      "FORTIS",
+      "GODREJCP",
+      "HEROMOTOCO",
+      "HINDUNILVR",
+      "ITC",
+      "INDHOTEL",
+      "NAUKRI",
+      "INDIGO",
       "M&M",
       "MARUTI",
-      "MAZDOCK",
-      "NAVINFLUOR",
-      "PIIND",
-      "PAGEIND",
-      "PIDILITIND",
-      "POLYCAB",
-      "RELIANCE",
-      "SRF",
-      "MOTHERSON",
-      "ENRIN",
-      "SIEMENS",
-      "SOLARINDS",
-      "SONACOMS",
-      "SUNPHARMA",
-      "SUPREMEIND",
-      "SUZLON",
+      "MAXHEALTH",
+      "NESTLEIND",
       "TVSMOTOR",
-      "TMCV",
-      "TMPV",
-      "TATASTEEL",
+      "TATACONSUM",
+      "TATAPOWER",
+      "TITAN",
       "TORNTPHARM",
-      "TIINDIA",
-      "UNOMINDA",
-      "UPL",
-      "VAML",
-      "VEDL",
-      "VOLTAS",
-      "WELCORP",
-      "ZYDUSLIFE"
+      "TRENT",
+      "UNITDSPR",
+      "VBL"
     ],
     "Nifty Infrastructure": [
       "ADANIGREEN",
@@ -3053,83 +3785,6 @@
       "RECLTD",
       "SAIL"
     ],
-    "Nifty Rural": [
-      "ADANIGREEN",
-      "ADANIPOWER",
-      "AMBUJACEM",
-      "ASHOKLEY",
-      "ASIANPAINT",
-      "ASTRAL",
-      "ATHERENERG",
-      "BAJAJ-AUTO",
-      "BAJFINANCE",
-      "BANDHANBNK",
-      "BANKBARODA",
-      "BANKINDIA",
-      "BERGEPAINT",
-      "BHARTIARTL",
-      "BLUESTARCO",
-      "BRITANNIA",
-      "CHOLAFIN",
-      "COLPAL",
-      "COROMANDEL",
-      "CROMPTON",
-      "CUMMINSIND",
-      "DABUR",
-      "DALBHARAT",
-      "DIXON",
-      "EICHERMOT",
-      "GODREJCP",
-      "GRASIM",
-      "HDFCLIFE",
-      "HAVELLS",
-      "HEROMOTOCO",
-      "HINDUNILVR",
-      "HYUNDAI",
-      "ICICILIFE",
-      "ITC",
-      "INDIANB",
-      "IRCTC",
-      "JKCEMENT",
-      "JSWENERGY",
-      "LTF",
-      "LICHSGFIN",
-      "LICI",
-      "M&MFIN",
-      "M&M",
-      "MARICO",
-      "MARUTI",
-      "MFSL",
-      "MUTHOOTFIN",
-      "NHPC",
-      "NTPC",
-      "NESTLEIND",
-      "PIIND",
-      "PNBHOUSING",
-      "PATANJALI",
-      "PIRAMALFIN",
-      "POONAWALLA",
-      "PNB",
-      "SBICARD",
-      "SBILIFE",
-      "SHREECEM",
-      "SHRIRAMFIN",
-      "SBIN",
-      "SUNDARMFIN",
-      "SUPREMEIND",
-      "TVSMOTOR",
-      "TATACAP",
-      "TATACOMM",
-      "TATACONSUM",
-      "TMCV",
-      "TMPV",
-      "TATAPOWER",
-      "TORNTPOWER",
-      "UPL",
-      "ULTRACEMCO",
-      "IDEA",
-      "VOLTAS"
-    ],
     "Nifty Services Sector": [
       "ADANIPORTS",
       "ADANIPOWER",
@@ -3193,14 +3848,22 @@
       "ABBOTINDIA",
       "ABCAPITAL",
       "ABCIND",
+      "ABCOTS",
       "ABDL",
       "ABFRL",
+      "ABGSEC",
       "ABINFRA",
       "ABLBL",
       "ABMINTLLTD",
       "ABMKNO",
       "ABREL",
+      "ABSL10BANK",
       "ABSLAMC",
+      "ABSLBANETF",
+      "ABSLLIQUID",
+      "ABSLMSCIN",
+      "ABSLNN50ET",
+      "ABSLPSE",
       "ACC",
       "ACCELYA",
       "ACCURACY",
@@ -3292,8 +3955,11 @@
       "ALMONDZ",
       "ALOKINDS",
       "ALPA",
+      "ALPHA",
+      "ALPHAETF",
       "ALPHAGEO",
       "ALPINETEX",
+      "ALPL30IETF",
       "ALUFLUOR",
       "AMAGI",
       "AMAL",
@@ -3327,7 +3993,13 @@
       "ANUHPHR",
       "ANUP",
       "ANURAS",
+      "AONEGOLD",
+      "AONELIQUID",
+      "AONENIFTY",
+      "AONESILVER",
       "AONESTEELS",
+      "AONETMMQ50",
+      "AONETOTAL",
       "APARINDS",
       "APCL",
       "APCOTEXIND",
@@ -3417,6 +4089,8 @@
       "AUSOMENT",
       "AUSTENG",
       "AUTOAXLES",
+      "AUTOBEES",
+      "AUTOIETF",
       "AUTOIND",
       "AVADHSUGAR",
       "AVALON",
@@ -3472,9 +4146,20 @@
       "BANCOINDIA",
       "BANDHANBNK",
       "BANG",
+      "BANK10ADD",
+      "BANK10BETF",
       "BANKA",
+      "BANKADD",
       "BANKBARODA",
+      "BANKBEES",
+      "BANKBETA",
+      "BANKBETF",
+      "BANKCASE",
+      "BANKETF",
+      "BANKIETF",
       "BANKINDIA",
+      "BANKNIFTY1",
+      "BANKPSU",
       "BANSALWIRE",
       "BANSWRAS",
       "BASF",
@@ -3482,7 +4167,10 @@
       "BATAINDIA",
       "BATLIBOI",
       "BAYERCROP",
+      "BBETF0432",
       "BBL",
+      "BBNPNBETF",
+      "BBNPPGOLD",
       "BBOX",
       "BBTC",
       "BBTCL",
@@ -3508,6 +4196,7 @@
       "BESTAGRO",
       "BETA",
       "BFINVEST",
+      "BFSI",
       "BFUTILITIE",
       "BGLOBAL",
       "BGRENERGY",
@@ -3538,6 +4227,7 @@
       "BIRLAMONEY",
       "BIRLANU",
       "BIRLAPREC",
+      "BIRLATOTAL",
       "BLACKBUCK",
       "BLACKROSE",
       "BLAL",
@@ -3560,6 +4250,7 @@
       "BMWVENTLTD",
       "BNAGROCHEM",
       "BNALTD",
+      "BNKETFAXIS",
       "BODALCHEM",
       "BOHRAIND",
       "BOMDYEING",
@@ -3586,8 +4277,12 @@
       "BRNL",
       "BROOKS",
       "BSE",
+      "BSE500IETF",
       "BSHSL",
       "BSL",
+      "BSLGOLDETF",
+      "BSLNIFTY",
+      "BSLSENETFG",
       "BSOFT",
       "BTML",
       "BTTL",
@@ -3614,6 +4309,7 @@
       "CARRARO",
       "CARTRADE",
       "CARYSIL",
+      "CASHIETF",
       "CASTROLIND",
       "CCAVENUE",
       "CCCL",
@@ -3625,6 +4321,7 @@
       "CEINSYS",
       "CELEBRITY",
       "CELLO",
+      "CEMNTGROWW",
       "CEMPRO",
       "CENTENKA",
       "CENTEXT",
@@ -3647,9 +4344,11 @@
       "CHEMCON",
       "CHEMCRUX",
       "CHEMFAB",
+      "CHEMICAL",
       "CHEMPLASTS",
       "CHENNPETRO",
       "CHEVIOT",
+      "CHOICEGOLD",
       "CHOICEIN",
       "CHOLAFIN",
       "CHOLAHLDNG",
@@ -3678,13 +4377,19 @@
       "COHANCE",
       "COLPAL",
       "COMFINTE",
+      "COMMOIETF",
       "COMPEAU",
       "COMPUSOFT",
       "COMSYN",
       "CONCOR",
       "CONCORDBIO",
       "CONFIPET",
+      "CONS",
       "CONSOFINVT",
+      "CONSUMAXIS",
+      "CONSUMBEES",
+      "CONSUMER",
+      "CONSUMIETF",
       "CONTROLPR",
       "CORALFINAC",
       "CORDELIA",
@@ -3697,6 +4402,7 @@
       "CPEDU",
       "CPL",
       "CPPLUS",
+      "CPSEETF",
       "CRAFTSMAN",
       "CRAMC",
       "CRAVATEX",
@@ -3759,6 +4465,7 @@
       "DEEPAKFERT",
       "DEEPAKNTR",
       "DEEPINDS",
+      "DEFENCE",
       "DELHIVERY",
       "DELPHIFX",
       "DELTACORP",
@@ -3792,7 +4499,9 @@
       "DISAQ",
       "DISHTV",
       "DIVGIITTS",
+      "DIVIDEND",
       "DIVISLAB",
+      "DIVOPPBEES",
       "DIXON",
       "DJML",
       "DLF",
@@ -3810,6 +4519,7 @@
       "DPABHUSHAN",
       "DPSCLTD",
       "DPWIRES",
+      "DRAGARWQ",
       "DRCSYSTEMS",
       "DREAMFOLKS",
       "DREDGECORP",
@@ -3829,15 +4539,23 @@
       "EASEMYTRIP",
       "EASTSILK",
       "EASTWEST",
+      "EBANK10",
+      "EBANKNIFTY",
+      "EBBETF0430",
+      "EBBETF0431",
+      "EBBETF0433",
       "EBGNG",
       "EBIX",
+      "ECAPINSURE",
       "ECLERX",
       "ECORECO",
       "ECOSMOBLTY",
       "EDELALTS",
       "EDELWEISS",
       "EDUCOMP",
+      "EENERGY",
       "EFCIL",
+      "EGOLD",
       "EICHERMOT",
       "EIDPARRY",
       "EIEL",
@@ -3857,14 +4575,19 @@
       "ELGIEQUIP",
       "ELGIRUBCO",
       "ELIN",
+      "ELIQUID",
       "ELITECON",
       "ELLEN",
+      "ELM250",
+      "ELMDIV",
+      "ELPROINTL",
       "EMAMILTD",
       "EMAMIPAP",
       "EMAMIREAL",
       "EMBASSY",
       "EMBDL",
       "EMCURE",
+      "EMETAL",
       "EMIL",
       "EMKAY",
       "EMMBI",
@@ -3873,10 +4596,15 @@
       "EMPOWER",
       "EMSLIMITED",
       "EMUDHRA",
+      "EMULTIMQ",
       "ENCUBE",
       "ENDURANCE",
+      "ENERGY",
+      "ENERGYAXIS",
       "ENERGYDEV",
+      "ENEXT50",
       "ENGINERSIN",
+      "ENIFTY",
       "ENIL",
       "ENKEIWHEL",
       "ENNATURE",
@@ -3886,6 +4614,9 @@
       "EPACKPEB",
       "EPIGRAL",
       "EPL",
+      "EQUAL200",
+      "EQUAL50",
+      "EQUAL50ADD",
       "EQUIPPP",
       "EQUITASBNK",
       "ERIS",
@@ -3893,7 +4624,10 @@
       "ESAFSFB",
       "ESCORTS",
       "ESDS",
+      "ESENSEX",
       "ESFL",
+      "ESG",
+      "ESILVER",
       "ESSARSHPNG",
       "ESSENTIA",
       "ESTER",
@@ -3905,6 +4639,8 @@
       "EUROTEXIND",
       "EVEREADY",
       "EVERESTIND",
+      "EVIETF",
+      "EVINDIA",
       "EVONILE",
       "EXCELINDUS",
       "EXCELSOFT",
@@ -3915,6 +4651,7 @@
       "FABTECH",
       "FACT",
       "FAIRCHEMOR",
+      "FARBEES",
       "FAZE3Q",
       "FCL",
       "FCSSOFT",
@@ -3931,6 +4668,7 @@
       "FILATFASH",
       "FINCABLES",
       "FINEORG",
+      "FINIETF",
       "FINKURVE",
       "FINOPB",
       "FINPIPE",
@@ -3938,9 +4676,12 @@
       "FISCHER",
       "FIVESTAR",
       "FLAIR",
+      "FLEXIADD",
       "FLEXITUFF",
       "FLFL",
       "FLUOROCHEM",
+      "FMCGADD",
+      "FMCGIETF",
       "FMGOETZE",
       "FMNL",
       "FOCUS",
@@ -3998,6 +4739,9 @@
       "GICRE",
       "GILLANDERS",
       "GILLETTE",
+      "GILT10BETA",
+      "GILT5BETA",
+      "GILT5YBEES",
       "GINNIFILA",
       "GIPCL",
       "GKB",
@@ -4038,8 +4782,18 @@
       "GOKEX",
       "GOKUL",
       "GOKULAGRO",
+      "GOLD1",
+      "GOLD360",
+      "GOLDADD",
+      "GOLDAXIS",
+      "GOLDBEES",
+      "GOLDBETA",
+      "GOLDBND",
+      "GOLDCASE",
       "GOLDENTOBC",
+      "GOLDETF",
       "GOLDIAM",
+      "GOLDIETF",
       "GOLDTECH",
       "GOODLUCK",
       "GOODYEAR",
@@ -4067,9 +4821,36 @@
       "GRMOVER",
       "GROBTEA",
       "GROWW",
+      "GROWWCAPM",
+      "GROWWCHEM",
+      "GROWWDEFNC",
+      "GROWWEV",
+      "GROWWGOLD",
+      "GROWWHOSPI",
+      "GROWWLIQID",
+      "GROWWLOVOL",
+      "GROWWMC150",
+      "GROWWMETAL",
+      "GROWWMOM50",
+      "GROWWN200",
+      "GROWWNET",
+      "GROWWNIFTY",
+      "GROWWNXT50",
+      "GROWWPOWER",
+      "GROWWPSE",
+      "GROWWPSUBK",
+      "GROWWRAIL",
+      "GROWWRLTY",
+      "GROWWSC250",
+      "GROWWSLVR",
       "GRPLTD",
       "GRSE",
       "GRWRHITECH",
+      "GSEC10ABSL",
+      "GSEC10ADD",
+      "GSEC10IETF",
+      "GSEC10YEAR",
+      "GSEC5IETF",
       "GSFC",
       "GSLSU",
       "GSPCROP",
@@ -4085,6 +4866,7 @@
       "GUJENERGY",
       "GUJRAFFIA",
       "GUJTHEM",
+      "GUJVICTORY",
       "GULFOILLUB",
       "GULFPETRO",
       "GULPOLY",
@@ -4121,11 +4903,36 @@
       "HDBFS",
       "HDFCAMC",
       "HDFCBANK",
+      "HDFCBSE500",
+      "HDFCGOLD",
+      "HDFCGROWTH",
       "HDFCLIFE",
+      "HDFCLIQUID",
+      "HDFCLOWVOL",
+      "HDFCMID150",
+      "HDFCMOMENT",
+      "HDFCNEXT50",
+      "HDFCNIF100",
+      "HDFCNIFBAN",
+      "HDFCNIFIT",
+      "HDFCNIFTY",
+      "HDFCNIMEG",
+      "HDFCPSUBK",
+      "HDFCPVTBAN",
+      "HDFCQUAL",
+      "HDFCSENSEX",
+      "HDFCSILVER",
+      "HDFCSML250",
+      "HDFCVALUE",
       "HDFIRE",
       "HDIL",
       "HEADSUP",
+      "HEALTHADD",
+      "HEALTHAXIS",
+      "HEALTHCARE",
+      "HEALTHIETF",
       "HEALTHX",
+      "HEALTHY",
       "HECPROJECT",
       "HEGAM",
       "HEGRAPHITE",
@@ -4140,6 +4947,7 @@
       "HEXATRADEX",
       "HEXT",
       "HFCL",
+      "HFTSEINDIA",
       "HGINFRA",
       "HGM",
       "HGS",
@@ -4169,6 +4977,7 @@
       "HMT",
       "HMVL",
       "HNDFDS",
+      "HNGSNGBEES",
       "HOMEFIRST",
       "HONASA",
       "HONAUT",
@@ -4178,18 +4987,21 @@
       "HPIL",
       "HPL",
       "HRYNSHP",
+      "HSBCGOLD",
       "HSCL",
       "HTEL",
       "HTMEDIA",
       "HUBTOWN",
       "HUDCO",
       "HUHTAMAKI",
+      "HYBRIDETF",
       "HYBRIDFIN",
       "HYUNDAI",
       "IBULLSLTD",
       "ICDSLTD",
       "ICEMAKE",
       "ICICIAMC",
+      "ICICIB22",
       "ICICIBANK",
       "ICICIGI",
       "ICICILIFE",
@@ -4199,6 +5011,7 @@
       "IDEA",
       "IDEAFORGE",
       "IDFCFIRSTB",
+      "IDFNIFTYET",
       "IEX",
       "IFBAGRO",
       "IFBIND",
@@ -4260,6 +5073,9 @@
       "INFINIUM",
       "INFOBEAN",
       "INFOMEDIA",
+      "INFRA",
+      "INFRABEES",
+      "INFRAIETF",
       "INFY",
       "INGERRAND",
       "INNOVACAP",
@@ -4270,10 +5086,13 @@
       "INOXWIND",
       "INSECTICID",
       "INSPIRISYS",
+      "INSURADD",
+      "INSUREIETF",
       "INTEGRIS",
       "INTELLECT",
       "INTENTECH",
       "INTERARCH",
+      "INTERNET",
       "INTLCONV",
       "INVENTURE",
       "INVPRECQ",
@@ -4296,14 +5115,27 @@
       "ISGEC",
       "ISHANCH",
       "ISTLTD",
+      "IT",
+      "ITADD",
+      "ITAXIS",
+      "ITBEES",
+      "ITBETA",
       "ITC",
       "ITCHOTELS",
       "ITDC",
+      "ITETF",
       "ITI",
+      "ITIETF",
       "ITL",
       "IVALUE",
       "IVC",
       "IVP",
+      "IVZBANKNF",
+      "IVZBSEBK10",
+      "IVZINGOLD",
+      "IVZINNIFTY",
+      "IVZSENSEX",
+      "IVZSILVER",
       "IWP",
       "IXIGO",
       "IZMO",
@@ -4369,6 +5201,7 @@
       "JUBLFOOD",
       "JUBLINGREA",
       "JUBLPHARMA",
+      "JUNIORBEES",
       "JUNIPER",
       "JUSTDIAL",
       "JWL",
@@ -4494,6 +5327,7 @@
       "LAHOTIOV",
       "LAKPRE",
       "LAKSHMIMIL",
+      "LAL",
       "LALITHAA",
       "LALPATHLAB",
       "LAMBODHARA",
@@ -4502,6 +5336,7 @@
       "LANDMARK",
       "LANDSMILL",
       "LAOPALA",
+      "LARGEMID50",
       "LASA",
       "LASERPOWER",
       "LATENTVIEW",
@@ -4527,10 +5362,29 @@
       "LIBERTSHOE",
       "LICHSGFIN",
       "LICI",
+      "LICMFGOLD",
+      "LICNETFGSC",
+      "LICNETFN50",
+      "LICNETFSEN",
+      "LICNFNHGP",
+      "LICNMID100",
       "LIKHITHA",
       "LINC",
       "LINCOLN",
       "LINDEINDIA",
+      "LIQGRWBEES",
+      "LIQUID",
+      "LIQUID1",
+      "LIQUIDADD",
+      "LIQUIDBEES",
+      "LIQUIDBETA",
+      "LIQUIDBETF",
+      "LIQUIDCASE",
+      "LIQUIDETF",
+      "LIQUIDIETF",
+      "LIQUIDPLUS",
+      "LIQUIDSBI",
+      "LIQUIDSHRI",
       "LKPSEC",
       "LLOYDSENGG",
       "LLOYDSENT",
@@ -4543,11 +5397,16 @@
       "LOTUSDEV",
       "LOTUSEYE",
       "LOVABLE",
+      "LOWVOL",
+      "LOWVOL1",
+      "LOWVOLIETF",
       "LOYALTEX",
       "LPDC",
       "LT",
       "LTF",
       "LTFOODS",
+      "LTGILTBEES",
+      "LTGILTCASE",
       "LTM",
       "LTTS",
       "LUMAXIND",
@@ -4565,6 +5424,7 @@
       "MADHAVIPL",
       "MADHUCON",
       "MADRASFERT",
+      "MAFANG",
       "MAFATIND",
       "MAGADSUGAR",
       "MAGNUM",
@@ -4574,11 +5434,14 @@
       "MAHASTEEL",
       "MAHEPC",
       "MAHESHWARI",
+      "MAHKTECH",
       "MAHLIFE",
       "MAHLOG",
+      "MAHSCOOTER",
       "MAHSEAMLES",
       "MAITHANALL",
       "MAJESAUT",
+      "MAKEINDIA",
       "MAKERSL",
       "MALLCOM",
       "MALUPAPER",
@@ -4601,6 +5464,7 @@
       "MANOMAY",
       "MANORAMA",
       "MANORG",
+      "MANUFGBEES",
       "MANUGRAPH",
       "MANYAVAR",
       "MAPMYINDIA",
@@ -4614,6 +5478,7 @@
       "MARUTI",
       "MASFIN",
       "MASKINVEST",
+      "MASPTOP50",
       "MASTEK",
       "MASTERTR",
       "MATANGI",
@@ -4649,6 +5514,8 @@
       "MEP",
       "MERCANTILE",
       "MERCURYEV",
+      "METAL",
+      "METALIETF",
       "METROBRAND",
       "METROGLOBL",
       "METROPOLIS",
@@ -4659,7 +5526,19 @@
       "MHLXMIRU",
       "MHRIL",
       "MICEL",
+      "MID150",
+      "MID150BEES",
+      "MID150CASE",
+      "MIDBANKADD",
+      "MIDCAP",
+      "MIDCAPADD",
+      "MIDCAPBETA",
+      "MIDCAPETF",
+      "MIDCAPIETF",
       "MIDHANI",
+      "MIDQ50ADD",
+      "MIDSELIETF",
+      "MIDSMALL",
       "MIDWESTLTD",
       "MIIL",
       "MILKYMIST",
@@ -4678,34 +5557,78 @@
       "MMP",
       "MMTC",
       "MMWL",
+      "MNC",
+      "MO10YGSEC",
+      "MOALPHA50",
+      "MOBANK10",
       "MOBIKWIK",
+      "MOCAPITAL",
+      "MODEFENCE",
       "MODINATUR",
       "MODIRUBBER",
       "MODIS",
       "MODISONLTD",
       "MODTHREAD",
+      "MOENERGY",
+      "MOGOLD",
+      "MOGROWTH",
+      "MOGSEC",
+      "MOHEALTH",
       "MOHITE",
       "MOHITIND",
       "MOIL",
+      "MOINFRA",
+      "MOIPO",
       "MOKSH",
       "MOL",
       "MOLBIO",
       "MOLDTECH",
       "MOLDTKPAC",
+      "MOLOWVOL",
+      "MOM100",
+      "MOM30IETF",
+      "MOM50",
+      "MOMENTUM",
+      "MOMENTUM30",
+      "MOMENTUM50",
+      "MOMETAL",
+      "MOMGF",
+      "MOMIDMTM",
+      "MOMMIDCAP",
+      "MOMNC",
+      "MOMOMENTUM",
       "MOMSBELIEF",
+      "MON100",
+      "MON50EQUAL",
       "MONARCH",
+      "MONEXT50",
       "MONEYBOXX",
       "MONEYVIEW",
+      "MONIFTY100",
+      "MONIFTY500",
       "MONOMARK",
+      "MONQ50",
       "MONTECARLO",
       "MONTEIL",
+      "MOOILGAS",
+      "MOPSE",
+      "MOPSUBANK",
+      "MOPVTBANK",
+      "MOQUALITY",
       "MORARJEE",
+      "MOREALTY",
+      "MOREIT",
       "MOREPENLAB",
       "MOSCHIP",
+      "MOSERVICE",
+      "MOSILVER",
+      "MOSMALL250",
       "MOTHERSON",
       "MOTILALOFS",
       "MOTISONS",
       "MOTOGENFIN",
+      "MOTOUR",
+      "MOVALUE",
       "MPDL",
       "MPHASIS",
       "MPIMANIPAL",
@@ -4713,6 +5636,9 @@
       "MRF",
       "MROTEK",
       "MRPL",
+      "MSCI360",
+      "MSCIADD",
+      "MSCIINDIA",
       "MSL",
       "MSPL",
       "MSTCLTD",
@@ -4726,6 +5652,7 @@
       "MUKESHB",
       "MUKKA",
       "MUKTAARTS",
+      "MULTICAP",
       "MUNJALAU",
       "MUNJALSHOW",
       "MURUDCERA",
@@ -4776,11 +5703,18 @@
       "NEPHROPLUS",
       "NESCO",
       "NESTLEIND",
+      "NETF",
       "NETWEB",
       "NETWORK18",
       "NEUEON",
       "NEULANDLAB",
       "NEWGEN",
+      "NEXT30ADD",
+      "NEXT50",
+      "NEXT50ADD",
+      "NEXT50BETA",
+      "NEXT50ETF",
+      "NEXT50IETF",
       "NEXTMEDIA",
       "NFL",
       "NGIL",
@@ -4791,6 +5725,21 @@
       "NIBE",
       "NIBL",
       "NICCOPAR",
+      "NIF100BEES",
+      "NIF100IETF",
+      "NIF500BETA",
+      "NIFTY1",
+      "NIFTY100EW",
+      "NIFTYADD",
+      "NIFTYAXIS",
+      "NIFTYBEES",
+      "NIFTYBETA",
+      "NIFTYBETF",
+      "NIFTYCASE",
+      "NIFTYETF",
+      "NIFTYIETF",
+      "NIFTYJBLK",
+      "NIFTYQLITY",
       "NIITLTD",
       "NIITMTS",
       "NILAINFRA",
@@ -4817,6 +5766,8 @@
       "NORBTEAEXP",
       "NORTHARC",
       "NOVAAGRI",
+      "NOVARTIND",
+      "NPBET",
       "NPST",
       "NRAIL",
       "NRBBEARING",
@@ -4830,6 +5781,10 @@
       "NURECA",
       "NUVAMA",
       "NUVOCO",
+      "NV20",
+      "NV20BEES",
+      "NV20IETF",
+      "NXT100CASE",
       "NYKAA",
       "OAL",
       "OBCL",
@@ -4840,6 +5795,7 @@
       "OFSS",
       "OIL",
       "OILCOUNTUB",
+      "OILIETF",
       "OLAELEC",
       "OLECTRA",
       "OLIL",
@@ -4938,6 +5894,8 @@
       "PGHH",
       "PGHL",
       "PGIL",
+      "PHARMABEES",
+      "PHARMAIETF",
       "PHOENIXLTD",
       "PHOENXINTL",
       "PICCADIL",
@@ -4977,6 +5935,7 @@
       "POONAWALLA",
       "POWERGRID",
       "POWERICA",
+      "POWERIETF",
       "POWERINDIA",
       "POWERMECH",
       "PPAP",
@@ -5018,6 +5977,10 @@
       "PRUDMOULI",
       "PSB",
       "PSPPROJECT",
+      "PSUBANK",
+      "PSUBANKADD",
+      "PSUBNKBEES",
+      "PSUBNKIETF",
       "PTC",
       "PTCIL",
       "PTL",
@@ -5026,11 +5989,19 @@
       "PVP",
       "PVRINOX",
       "PVSL",
+      "PVTBANIETF",
+      "PVTBANK",
+      "PVTBANKADD",
+      "PVTBKGROWW",
       "PWL",
       "PYRAMID",
+      "QGOLDHALF",
       "QMSMEDI",
+      "QNIFTY",
       "QPOWER",
       "QUADFUTURE",
+      "QUAL30IETF",
+      "QUALITY30",
       "QUESS",
       "QUICKHEAL",
       "QUINT",
@@ -5120,6 +6091,7 @@
       "ROHLTD",
       "ROLEXRINGS",
       "ROLLT",
+      "ROML",
       "ROSSARI",
       "ROSSELLIND",
       "ROSSTECH",
@@ -5213,10 +6185,35 @@
       "SBCL",
       "SBFC",
       "SBGLP",
+      "SBI10YGILT",
+      "SBIBANKNIF",
+      "SBIBPB",
       "SBICARD",
+      "SBICONS",
+      "SBIDEFETF",
+      "SBIEQLWT50",
+      "SBIETFCON",
+      "SBIETFIT",
+      "SBIETFPB",
+      "SBIETFQLTY",
       "SBIFUNDS",
+      "SBIGOLD",
+      "SBIIT",
       "SBILIFE",
+      "SBILIQETF",
+      "SBIMID150",
+      "SBIMIDMOM",
       "SBIN",
+      "SBINEQWETF",
+      "SBINEXT50",
+      "SBINIFTY50",
+      "SBINMID150",
+      "SBIPSUBNK",
+      "SBIPVTBNK",
+      "SBIQUALITY",
+      "SBISILVER",
+      "SBISMLETF",
+      "SBIVALETF",
       "SCANSTL",
       "SCHAEFFLER",
       "SCHAND",
@@ -5227,20 +6224,32 @@
       "SCPL",
       "SDBL",
       "SEAMECLTD",
+      "SECLEDBETA",
       "SECMARK",
       "SECURKLOUD",
       "SEDEMAC",
       "SEIL",
       "SEJALLTD",
       "SEKURITIND",
+      "SELECTIPO",
       "SELMC",
       "SEMAC",
       "SENCO",
       "SENORES",
+      "SENSEXADD",
+      "SENSEXAXIS",
+      "SENSEXBETA",
+      "SENSEXETF",
+      "SENSEXIETF",
       "SEPC",
       "SERVOTECH",
       "SESHAPAPER",
       "SETCO",
+      "SETF10GILT",
+      "SETFGOLD",
+      "SETFNIF50",
+      "SETFNIFBK",
+      "SETFNN50",
       "SETL",
       "SETUINFRA",
       "SEYAIND",
@@ -5269,6 +6278,7 @@
       "SHARDAMOTR",
       "SHARDUL",
       "SHAREINDIA",
+      "SHARIABEES",
       "SHBAJRG",
       "SHEKHAWATI",
       "SHEMAROO",
@@ -5303,6 +6313,7 @@
       "SHRIRAMPPS",
       "SHRJAGP",
       "SHUKRAMED",
+      "SHUKRAPHAR",
       "SHYAMCENT",
       "SHYAMMETL",
       "SHYAMTEL",
@@ -5321,6 +6332,18 @@
       "SIL",
       "SILGO",
       "SILINV",
+      "SILVER",
+      "SILVER001",
+      "SILVER1",
+      "SILVER360",
+      "SILVERADD",
+      "SILVERAG",
+      "SILVERAXIS",
+      "SILVERBEES",
+      "SILVERBETA",
+      "SILVERBND",
+      "SILVERCASE",
+      "SILVERIETF",
       "SILVERTUC",
       "SIMBHALS",
       "SIMPLEXINF",
@@ -5343,14 +6366,22 @@
       "SKMEGGPROD",
       "SKYGOLD",
       "SKYWAYS",
+      "SMALL250",
+      "SMALLADD",
+      "SMALLCAP",
+      "SMALLGROWW",
+      "SMALLIETF",
       "SMARTLINK",
       "SMARTWORKS",
       "SMCGLOBAL",
+      "SML100CASE",
       "SMLMAH",
       "SMLT",
       "SMSPHARMA",
       "SMT",
       "SNOWMAN",
+      "SNXT30BEES",
+      "SNXT50BETA",
       "SOBHA",
       "SOFTTECH",
       "SOLARA",
@@ -5494,6 +6525,7 @@
       "TALBROAUTO",
       "TAMBOLIIN",
       "TANAA",
+      "TANFACIND",
       "TANLA",
       "TARACHAND",
       "TARAPUR",
@@ -5507,10 +6539,12 @@
       "TATACOMM",
       "TATACONSUM",
       "TATAELXSI",
+      "TATAGOLD",
       "TATAINVEST",
       "TATAPOWER",
       "TATASTEEL",
       "TATATECH",
+      "TATSILV",
       "TATVA",
       "TBOTEK",
       "TBZ",
@@ -5523,6 +6557,7 @@
       "TDPOWERSYS",
       "TEAMGTY",
       "TEAMLEASE",
+      "TECH",
       "TECHM",
       "TECHNOCRAF",
       "TECHNOE",
@@ -5576,12 +6611,17 @@
       "TMCINDIA",
       "TMCV",
       "TMPV",
+      "TNIDETF",
       "TNPETRO",
       "TNPL",
       "TNTELE",
       "TOKYOPLAST",
       "TOLINS",
       "TONBO",
+      "TOP100CASE",
+      "TOP10ADD",
+      "TOP15IETF",
+      "TOP20",
       "TORNTPHARM",
       "TORNTPOWER",
       "TOTAL",
@@ -5623,6 +6663,7 @@
       "TVSSRICHAK",
       "TVTODAY",
       "TVVISION",
+      "TWCGOLDETF",
       "UBL",
       "UCAL",
       "UCOBANK",
@@ -5639,6 +6680,7 @@
       "ULTRAMAR",
       "UMAEXPORTS",
       "UMESLTD",
+      "UMIYA-MRO",
       "UNICHEMLAB",
       "UNIDT",
       "UNIECOM",
@@ -5646,6 +6688,7 @@
       "UNIINFO",
       "UNIMECH",
       "UNIONBANK",
+      "UNIONGOLD",
       "UNIPARTS",
       "UNITDSPR",
       "UNITECH",
@@ -5673,8 +6716,11 @@
       "VAIBHAVGBL",
       "VAISHALI",
       "VAKRANGEE",
+      "VAL30IETF",
       "VALIANTLAB",
       "VALIANTORG",
+      "VALUE",
+      "VALUEAXIS",
       "VAML",
       "VARDHACRLC",
       "VARDMNPOLY",
@@ -5724,6 +6770,7 @@
       "VIPCLOTHNG",
       "VIPIND",
       "VIPULLTD",
+      "VIRAT",
       "VIRINCHI",
       "VIRTUALG",
       "VISACHROME",
@@ -6038,6 +7085,13 @@
       "basic_industry": "Other Textile Products",
       "shares": 1.0
     },
+    "ABCOTS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ABDL": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
@@ -6051,6 +7105,13 @@
       "industry": "Retailing",
       "basic_industry": "Speciality Retail",
       "shares": 1.0
+    },
+    "ABGSEC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ABINFRA": {
       "macro_sector": "Industrials",
@@ -6087,12 +7148,54 @@
       "basic_industry": "Residential Commercial Projects",
       "shares": 1.0
     },
+    "ABSL10BANK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ABSLAMC": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Capital Markets",
       "basic_industry": "Asset Management Company",
       "shares": 1.0
+    },
+    "ABSLBANETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ABSLLIQUID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ABSLMSCIN": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ABSLNN50ET": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ABSLPSE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ACC": {
       "macro_sector": "Commodities",
@@ -6169,7 +7272,7 @@
       "sector": "Information Technology",
       "industry": "IT - Services",
       "basic_industry": "IT Enabled Services",
-      "shares": 0.0
+      "shares": 1.0
     },
     "ACUTAAS": {
       "macro_sector": "Healthcare",
@@ -6589,7 +7692,7 @@
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Leather and Leather Products",
-      "shares": 0.0
+      "shares": 1.0
     },
     "AKSHAR": {
       "macro_sector": "Consumer Discretionary",
@@ -6731,6 +7834,20 @@
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
     },
+    "ALPHA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ALPHAETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ALPHAGEO": {
       "macro_sector": "Energy",
       "sector": "Oil Gas & Consumable Fuels",
@@ -6744,6 +7861,13 @@
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
       "shares": 1.0
+    },
+    "ALPL30IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ALUFLUOR": {
       "macro_sector": "Commodities",
@@ -6976,12 +8100,54 @@
       "basic_industry": "Specialty Chemicals",
       "shares": 1.0
     },
+    "AONEGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "AONELIQUID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "AONENIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "AONESILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "AONESTEELS": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
       "industry": "Industrial Products",
       "basic_industry": "Iron & Steel Products",
       "shares": 1.0
+    },
+    "AONETMMQ50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "AONETOTAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "APARINDS": {
       "macro_sector": "Industrials",
@@ -7156,7 +8322,7 @@
       "sector": "Chemicals",
       "industry": "Fertilizers & Agrochemicals",
       "basic_industry": "Fertilizers",
-      "shares": 0.0
+      "shares": 1.0
     },
     "ARIHANT": {
       "macro_sector": "Consumer Discretionary",
@@ -7606,6 +8772,20 @@
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
+    "AUTOBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "AUTOIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "AUTOIND": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Automobile and Auto Components",
@@ -7991,11 +9171,32 @@
       "basic_industry": "Garments & Apparels",
       "shares": 1.0
     },
+    "BANK10ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANK10BETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "BANKA": {
       "macro_sector": "Industrials",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Civil Construction",
+      "shares": 0.0
+    },
+    "BANKADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "BANKBARODA": {
@@ -8005,12 +9206,68 @@
       "basic_industry": "Public Sector Bank",
       "shares": 1.0
     },
+    "BANKBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANKBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANKBETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANKCASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANKETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANKIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "BANKINDIA": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Banks",
       "basic_industry": "Public Sector Bank",
       "shares": 1.0
+    },
+    "BANKNIFTY1": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BANKPSU": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "BANSALWIRE": {
       "macro_sector": "Industrials",
@@ -8061,12 +9318,33 @@
       "basic_industry": "Pesticides & Agrochemicals",
       "shares": 1.0
     },
+    "BBETF0432": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "BBL": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
       "industry": "Electrical Equipment",
       "basic_industry": "Heavy Electrical Equipment",
       "shares": 1.0
+    },
+    "BBNPNBETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BBNPPGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "BBOX": {
       "macro_sector": "Information Technology",
@@ -8242,6 +9520,13 @@
       "industry": "Finance",
       "basic_industry": "Holding Company",
       "shares": 1.0
+    },
+    "BFSI": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "BFUTILITIE": {
       "macro_sector": "Services",
@@ -8451,6 +9736,13 @@
       "sector": "Capital Goods",
       "industry": "Industrial Manufacturing",
       "basic_industry": "Industrial Products",
+      "shares": 1.0
+    },
+    "BIRLATOTAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "BLACKBUCK": {
@@ -8535,7 +9827,7 @@
       "sector": "Financial Services",
       "industry": "Finance",
       "basic_industry": "Investment Company",
-      "shares": 0.0
+      "shares": 1.0
     },
     "BLUECLOUDS": {
       "macro_sector": "Information Technology",
@@ -8605,6 +9897,13 @@
       "sector": "Fast Moving Consumer Goods",
       "industry": "Agricultural Food & Other Products",
       "basic_industry": "Tea & Coffee",
+      "shares": 0.0
+    },
+    "BNKETFAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "BODALCHEM": {
@@ -8789,6 +10088,13 @@
       "basic_industry": "Exchange and Data Platform",
       "shares": 1.0
     },
+    "BSE500IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "BSHSL": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
@@ -8802,6 +10108,27 @@
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
       "shares": 1.0
+    },
+    "BSLGOLDETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BSLNIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "BSLSENETFG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "BSOFT": {
       "macro_sector": "Information Technology",
@@ -8836,7 +10163,7 @@
       "sector": "Construction Materials",
       "industry": "Cement & Cement Products",
       "basic_industry": "Cement & Cement Products",
-      "shares": 0.0
+      "shares": 1.0
     },
     "BUTTERFLY": {
       "macro_sector": "Consumer Discretionary",
@@ -8985,6 +10312,13 @@
       "basic_industry": "Household Appliances",
       "shares": 1.0
     },
+    "CASHIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "CASTROLIND": {
       "macro_sector": "Energy",
       "sector": "Oil Gas & Consumable Fuels",
@@ -9061,6 +10395,13 @@
       "industry": "Consumer Durables",
       "basic_industry": "Houseware",
       "shares": 1.0
+    },
+    "CEMNTGROWW": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "CEMPRO": {
       "macro_sector": "Industrials",
@@ -9216,6 +10557,13 @@
       "basic_industry": "Commodity Chemicals",
       "shares": 1.0
     },
+    "CHEMICAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "CHEMPLASTS": {
       "macro_sector": "Commodities",
       "sector": "Chemicals",
@@ -9236,6 +10584,13 @@
       "industry": "Paper Forest & Jute Products",
       "basic_industry": "Jute & Jute Products",
       "shares": 1.0
+    },
+    "CHOICEGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "CHOICEIN": {
       "macro_sector": "Financial Services",
@@ -9433,6 +10788,13 @@
       "basic_industry": "Breweries & Distilleries",
       "shares": 0.0
     },
+    "COMMOIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "COMPEAU": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Automobile and Auto Components",
@@ -9475,12 +10837,47 @@
       "basic_industry": "LPG/CNG/PNG/LNG Supplier",
       "shares": 1.0
     },
+    "CONS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "CONSOFINVT": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Finance",
       "basic_industry": "Investment Company",
       "shares": 1.0
+    },
+    "CONSUMAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "CONSUMBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "CONSUMER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "CONSUMIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "CONTROLPR": {
       "macro_sector": "Information Technology",
@@ -9565,6 +10962,13 @@
       "industry": "Industrial Manufacturing",
       "basic_industry": "Industrial Products",
       "shares": 1.0
+    },
+    "CPSEETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "CRAFTSMAN": {
       "macro_sector": "Consumer Discretionary",
@@ -9725,7 +11129,7 @@
       "sector": "Media Entertainment & Publication",
       "industry": "Media",
       "basic_industry": "Electronic Media",
-      "shares": 0.0
+      "shares": 1.0
     },
     "CYBERTECH": {
       "macro_sector": "Information Technology",
@@ -10000,6 +11404,13 @@
       "basic_industry": "Oil Equipment & Services",
       "shares": 1.0
     },
+    "DEFENCE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "DELHIVERY": {
       "macro_sector": "Services",
       "sector": "Services",
@@ -10208,7 +11619,7 @@
       "sector": "Textiles",
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
-      "shares": 0.0
+      "shares": 1.0
     },
     "DISAQ": {
       "macro_sector": "Industrials",
@@ -10231,12 +11642,26 @@
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
+    "DIVIDEND": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "DIVISLAB": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Pharmaceuticals & Biotechnology",
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
+    },
+    "DIVOPPBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "DIXON": {
       "macro_sector": "Consumer Discretionary",
@@ -10356,6 +11781,13 @@
       "industry": "Industrial Products",
       "basic_industry": "Iron & Steel Products",
       "shares": 1.0
+    },
+    "DRAGARWQ": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "DRCSYSTEMS": {
       "macro_sector": "Information Technology",
@@ -10490,6 +11922,41 @@
       "basic_industry": "Logistics Solution Provider",
       "shares": 1.0
     },
+    "EBANK10": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EBANKNIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EBBETF0430": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EBBETF0431": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EBBETF0433": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "EBGNG": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -10503,6 +11970,13 @@
       "industry": "Leisure Services",
       "basic_industry": "Hotels & Resorts",
       "shares": 1.0
+    },
+    "ECAPINSURE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ECLERX": {
       "macro_sector": "Services",
@@ -10546,12 +12020,26 @@
       "basic_industry": "Education",
       "shares": 0.0
     },
+    "EENERGY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "EFCIL": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
       "shares": 1.0
+    },
+    "EGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "EICHERMOT": {
       "macro_sector": "Consumer Discretionary",
@@ -10686,6 +12174,13 @@
       "basic_industry": "Household Appliances",
       "shares": 1.0
     },
+    "ELIQUID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ELITECON": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
@@ -10699,6 +12194,27 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Industrial Gases",
       "shares": 1.0
+    },
+    "ELM250": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ELMDIV": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ELPROINTL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "EMAMILTD": {
       "macro_sector": "Fast Moving Consumer Goods",
@@ -10741,6 +12257,13 @@
       "industry": "Pharmaceuticals & Biotechnology",
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
+    },
+    "EMETAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "EMIL": {
       "macro_sector": "Consumer Discretionary",
@@ -10798,6 +12321,13 @@
       "basic_industry": "IT Enabled Services",
       "shares": 1.0
     },
+    "EMULTIMQ": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ENCUBE": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
@@ -10812,6 +12342,20 @@
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
+    "ENERGY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ENERGYAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ENERGYDEV": {
       "macro_sector": "Utilities",
       "sector": "Power",
@@ -10819,12 +12363,26 @@
       "basic_industry": "Power Generation",
       "shares": 1.0
     },
+    "ENEXT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ENGINERSIN": {
       "macro_sector": "Industrials",
       "sector": "Construction",
       "industry": "Construction",
       "basic_industry": "Civil Construction",
       "shares": 1.0
+    },
+    "ENIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ENIL": {
       "macro_sector": "Consumer Discretionary",
@@ -10889,6 +12447,27 @@
       "basic_industry": "Packaging",
       "shares": 1.0
     },
+    "EQUAL200": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EQUAL50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EQUAL50ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "EQUIPPP": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -10938,12 +12517,33 @@
       "basic_industry": "IT Enabled Services",
       "shares": 1.0
     },
+    "ESENSEX": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ESFL": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Plastic Products - Consumer",
       "shares": 1.0
+    },
+    "ESG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ESILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ESSARSHPNG": {
       "macro_sector": "Services",
@@ -11022,6 +12622,20 @@
       "basic_industry": "Other Construction Materials",
       "shares": 1.0
     },
+    "EVIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "EVINDIA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "EVONILE": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
@@ -11091,6 +12705,13 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Specialty Chemicals",
       "shares": 1.0
+    },
+    "FARBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "FAZE3Q": {
       "macro_sector": "Consumer Discretionary",
@@ -11204,6 +12825,13 @@
       "basic_industry": "Specialty Chemicals",
       "shares": 1.0
     },
+    "FINIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "FINKURVE": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -11253,6 +12881,13 @@
       "basic_industry": "Stationary",
       "shares": 1.0
     },
+    "FLEXIADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "FLEXITUFF": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Textiles",
@@ -11273,6 +12908,20 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Specialty Chemicals",
       "shares": 1.0
+    },
+    "FMCGADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "FMCGIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "FMGOETZE": {
       "macro_sector": "Consumer Discretionary",
@@ -11650,7 +13299,7 @@
       "sector": "Services",
       "industry": "Transport Services",
       "basic_industry": "Logistics Solution Provider",
-      "shares": 0.0
+      "shares": 1.0
     },
     "GICRE": {
       "macro_sector": "Financial Services",
@@ -11672,6 +13321,27 @@
       "industry": "Personal Products",
       "basic_industry": "Personal Care",
       "shares": 1.0
+    },
+    "GILT10BETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GILT5BETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GILT5YBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "GINNIFILA": {
       "macro_sector": "Consumer Discretionary",
@@ -11953,11 +13623,74 @@
       "basic_industry": "Edible Oil",
       "shares": 1.0
     },
+    "GOLD1": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLD360": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLDADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLDAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLDBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLDBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLDBND": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GOLDCASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "GOLDENTOBC": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Residential Commercial Projects",
+      "shares": 0.0
+    },
+    "GOLDETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "GOLDIAM": {
@@ -11966,6 +13699,13 @@
       "industry": "Consumer Durables",
       "basic_industry": "Gems Jewellery and Watches",
       "shares": 1.0
+    },
+    "GOLDIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "GOLDTECH": {
       "macro_sector": "Information Technology",
@@ -12156,6 +13896,160 @@
       "basic_industry": "Stockbroking & Allied",
       "shares": 1.0
     },
+    "GROWWCAPM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWCHEM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWDEFNC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWEV": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWHOSPI": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWLIQID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWLOVOL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWMC150": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWMETAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWMOM50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWN200": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWNET": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWNIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWNXT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWPOWER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWPSE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWPSUBK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWRAIL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWRLTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWSC250": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GROWWSLVR": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "GRPLTD": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
@@ -12176,6 +14070,41 @@
       "industry": "Industrial Products",
       "basic_industry": "Plastic Products - Industrial",
       "shares": 1.0
+    },
+    "GSEC10ABSL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GSEC10ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GSEC10IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GSEC10YEAR": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "GSEC5IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "GSFC": {
       "macro_sector": "Commodities",
@@ -12281,6 +14210,13 @@
       "industry": "Pharmaceuticals & Biotechnology",
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
+    },
+    "GUJVICTORY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "GULFOILLUB": {
       "macro_sector": "Energy",
@@ -12534,12 +14470,152 @@
       "basic_industry": "Private Sector Bank",
       "shares": 1.0
     },
+    "HDFCBSE500": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCGROWTH": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "HDFCLIFE": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Insurance",
       "basic_industry": "Life Insurance",
       "shares": 1.0
+    },
+    "HDFCLIQUID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCLOWVOL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCMID150": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCMOMENT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCNEXT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCNIF100": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCNIFBAN": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCNIFIT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCNIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCNIMEG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCPSUBK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCPVTBAN": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCQUAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCSENSEX": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCSILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCSML250": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HDFCVALUE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "HDFIRE": {
       "macro_sector": "Industrials",
@@ -12562,12 +14638,47 @@
       "basic_industry": "Garments & Apparels",
       "shares": 1.0
     },
+    "HEALTHADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HEALTHAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HEALTHCARE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "HEALTHIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "HEALTHX": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare Services",
       "basic_industry": "Healthcare Service Provider",
       "shares": 1.0
+    },
+    "HEALTHY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "HECPROJECT": {
       "macro_sector": "Industrials",
@@ -12666,6 +14777,13 @@
       "industry": "Telecom - Services",
       "basic_industry": "Telecom - Infrastructure",
       "shares": 1.0
+    },
+    "HFTSEINDIA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "HGINFRA": {
       "macro_sector": "Industrials",
@@ -12870,6 +14988,13 @@
       "basic_industry": "Diversified FMCG",
       "shares": 1.0
     },
+    "HNGSNGBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "HOMEFIRST": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -12933,6 +15058,13 @@
       "basic_industry": "Ship Building & Allied Services",
       "shares": 1.0
     },
+    "HSBCGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "HSCL": {
       "macro_sector": "Commodities",
       "sector": "Chemicals",
@@ -12975,6 +15107,13 @@
       "basic_industry": "Packaging",
       "shares": 1.0
     },
+    "HYBRIDETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "HYBRIDFIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -13001,7 +15140,7 @@
       "sector": "Services",
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
-      "shares": 0.0
+      "shares": 1.0
     },
     "ICEMAKE": {
       "macro_sector": "Industrials",
@@ -13016,6 +15155,13 @@
       "industry": "Capital Markets",
       "basic_industry": "Asset Management Company",
       "shares": 1.0
+    },
+    "ICICIB22": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ICICIBANK": {
       "macro_sector": "Financial Services",
@@ -13079,6 +15225,13 @@
       "industry": "Banks",
       "basic_industry": "Private Sector Bank",
       "shares": 1.0
+    },
+    "IDFNIFTYET": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "IEX": {
       "macro_sector": "Financial Services",
@@ -13507,6 +15660,27 @@
       "basic_industry": "Printing & Publication",
       "shares": 1.0
     },
+    "INFRA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "INFRABEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "INFRAIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "INFY": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -13577,6 +15751,20 @@
       "basic_industry": "IT Enabled Services",
       "shares": 1.0
     },
+    "INSURADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "INSUREIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "INTEGRIS": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
@@ -13604,6 +15792,13 @@
       "industry": "Construction",
       "basic_industry": "Civil Construction",
       "shares": 1.0
+    },
+    "INTERNET": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "INTLCONV": {
       "macro_sector": "Industrials",
@@ -13759,6 +15954,41 @@
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
+    "IT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ITADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ITAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ITBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "ITBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ITC": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
@@ -13780,12 +16010,26 @@
       "basic_industry": "Hotels & Resorts",
       "shares": 1.0
     },
+    "ITETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ITI": {
       "macro_sector": "Telecommunication",
       "sector": "Telecommunication",
       "industry": "Telecom - Equipment & Accessories",
       "basic_industry": "Telecom - Equipment & Accessories",
       "shares": 1.0
+    },
+    "ITIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "ITL": {
       "macro_sector": "Industrials",
@@ -13814,6 +16058,48 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Specialty Chemicals",
       "shares": 1.0
+    },
+    "IVZBANKNF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "IVZBSEBK10": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "IVZINGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "IVZINNIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "IVZSENSEX": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "IVZSILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "IWP": {
       "macro_sector": "Commodities",
@@ -14270,6 +16556,13 @@
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
     },
+    "JUNIORBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "JUNIPER": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Consumer Services",
@@ -14443,7 +16736,7 @@
       "sector": "Capital Goods",
       "industry": "Industrial Manufacturing",
       "basic_industry": "Industrial Products",
-      "shares": 0.0
+      "shares": 1.0
     },
     "KANPRPLA": {
       "macro_sector": "Industrials",
@@ -15145,6 +17438,13 @@
       "basic_industry": "Other Textile Products",
       "shares": 1.0
     },
+    "LAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "LALITHAA": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Consumer Durables",
@@ -15178,7 +17478,7 @@
       "sector": "Realty",
       "industry": "Realty",
       "basic_industry": "Residential Commercial Projects",
-      "shares": 0.0
+      "shares": 1.0
     },
     "LANDMARK": {
       "macro_sector": "Consumer Discretionary",
@@ -15200,6 +17500,13 @@
       "industry": "Consumer Durables",
       "basic_industry": "Glass - Consumer",
       "shares": 1.0
+    },
+    "LARGEMID50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "LASA": {
       "macro_sector": "Healthcare",
@@ -15376,6 +17683,48 @@
       "basic_industry": "Life Insurance",
       "shares": 1.0
     },
+    "LICMFGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LICNETFGSC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LICNETFN50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LICNETFSEN": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LICNFNHGP": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LICNMID100": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "LIKHITHA": {
       "macro_sector": "Industrials",
       "sector": "Construction",
@@ -15403,6 +17752,97 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Industrial Gases",
       "shares": 1.0
+    },
+    "LIQGRWBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUID1": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDBETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDCASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDPLUS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDSBI": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LIQUIDSHRI": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "LKPSEC": {
       "macro_sector": "Financial Services",
@@ -15488,6 +17928,27 @@
       "basic_industry": "Garments & Apparels",
       "shares": 1.0
     },
+    "LOWVOL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LOWVOL1": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LOWVOLIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "LOYALTEX": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Textiles",
@@ -15522,6 +17983,20 @@
       "industry": "Agricultural Food & Other Products",
       "basic_industry": "Other Agricultural Products",
       "shares": 1.0
+    },
+    "LTGILTBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "LTGILTCASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "LTM": {
       "macro_sector": "Information Technology",
@@ -15642,6 +18117,13 @@
       "basic_industry": "Fertilizers",
       "shares": 1.0
     },
+    "MAFANG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MAFATIND": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Textiles",
@@ -15705,6 +18187,13 @@
       "basic_industry": "Trading & Distributors",
       "shares": 1.0
     },
+    "MAHKTECH": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MAHLIFE": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Realty",
@@ -15718,6 +18207,13 @@
       "industry": "Transport Services",
       "basic_industry": "Logistics Solution Provider",
       "shares": 1.0
+    },
+    "MAHSCOOTER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MAHSEAMLES": {
       "macro_sector": "Industrials",
@@ -15739,6 +18235,13 @@
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
       "shares": 1.0
+    },
+    "MAKEINDIA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MAKERSL": {
       "macro_sector": "Healthcare",
@@ -15794,7 +18297,7 @@
       "sector": "Metals & Mining",
       "industry": "Ferrous Metals",
       "basic_industry": "Iron & Steel",
-      "shares": 0.0
+      "shares": 1.0
     },
     "MANALIPETC": {
       "macro_sector": "Commodities",
@@ -15894,6 +18397,13 @@
       "basic_industry": "Commodity Chemicals",
       "shares": 1.0
     },
+    "MANUFGBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MANUGRAPH": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
@@ -15984,6 +18494,13 @@
       "industry": "Finance",
       "basic_industry": "Investment Company",
       "shares": 1.0
+    },
+    "MASPTOP50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MASTEK": {
       "macro_sector": "Information Technology",
@@ -16200,7 +18717,7 @@
       "sector": "Automobile and Auto Components",
       "industry": "Auto Components",
       "basic_industry": "Auto Components & Equipments",
-      "shares": 0.0
+      "shares": 1.0
     },
     "MENONBE": {
       "macro_sector": "Consumer Discretionary",
@@ -16229,6 +18746,20 @@
       "industry": "Automobiles",
       "basic_industry": "2/3 Wheelers",
       "shares": 1.0
+    },
+    "METAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "METALIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "METROBRAND": {
       "macro_sector": "Consumer Discretionary",
@@ -16300,12 +18831,96 @@
       "basic_industry": "Other Industrial Products",
       "shares": 1.0
     },
+    "MID150": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MID150BEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MID150CASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDBANKADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDCAP": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDCAPADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDCAPBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDCAPETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDCAPIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MIDHANI": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
       "industry": "Aerospace & Defense",
       "basic_industry": "Aerospace & Defense",
       "shares": 1.0
+    },
+    "MIDQ50ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDSELIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MIDSMALL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MIDWESTLTD": {
       "macro_sector": "Consumer Discretionary",
@@ -16433,12 +19048,54 @@
       "basic_industry": "Film Production Distribution & Exhibition",
       "shares": 0.0
     },
+    "MNC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MO10YGSEC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOALPHA50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOBANK10": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MOBIKWIK": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Financial Technology (Fintech)",
       "basic_industry": "Financial Technology (Fintech)",
       "shares": 1.0
+    },
+    "MOCAPITAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MODEFENCE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MODINATUR": {
       "macro_sector": "Fast Moving Consumer Goods",
@@ -16466,7 +19123,7 @@
       "sector": "Capital Goods",
       "industry": "Electrical Equipment",
       "basic_industry": "Other Electrical Equipment",
-      "shares": 0.0
+      "shares": 1.0
     },
     "MODTHREAD": {
       "macro_sector": "Consumer Discretionary",
@@ -16474,6 +19131,41 @@
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
       "shares": 1.0
+    },
+    "MOENERGY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOGROWTH": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOGSEC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOHEALTH": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MOHITE": {
       "macro_sector": "Consumer Discretionary",
@@ -16495,6 +19187,20 @@
       "industry": "Minerals & Mining",
       "basic_industry": "Industrial Minerals",
       "shares": 1.0
+    },
+    "MOINFRA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOIPO": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MOKSH": {
       "macro_sector": "Consumer Discretionary",
@@ -16531,6 +19237,97 @@
       "basic_industry": "Packaging",
       "shares": 1.0
     },
+    "MOLOWVOL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOM100": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOM30IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOM50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMENTUM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMENTUM30": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMENTUM50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMETAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMGF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMIDMTM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMMIDCAP": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMNC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOMOMENTUM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MOMSBELIEF": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
@@ -16538,12 +19335,33 @@
       "basic_industry": "Hospital",
       "shares": 1.0
     },
+    "MON100": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MON50EQUAL": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MONARCH": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Capital Markets",
       "basic_industry": "Stockbroking & Allied",
       "shares": 1.0
+    },
+    "MONEXT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MONEYBOXX": {
       "macro_sector": "Financial Services",
@@ -16559,11 +19377,32 @@
       "basic_industry": "Financial Technology (Fintech)",
       "shares": 1.0
     },
+    "MONIFTY100": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MONIFTY500": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MONOMARK": {
       "macro_sector": "Services",
       "sector": "Services",
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
+      "shares": 0.0
+    },
+    "MONQ50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "MONTECARLO": {
@@ -16580,11 +19419,60 @@
       "basic_industry": "Garments & Apparels",
       "shares": 0.0
     },
+    "MOOILGAS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOPSE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOPSUBANK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOPVTBANK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOQUALITY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MORARJEE": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Textiles",
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
+      "shares": 0.0
+    },
+    "MOREALTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOREIT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "MOREPENLAB": {
@@ -16600,6 +19488,27 @@
       "industry": "IT - Hardware",
       "basic_industry": "Computers Hardware & Equipments",
       "shares": 1.0
+    },
+    "MOSERVICE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOSILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOSMALL250": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MOTHERSON": {
       "macro_sector": "Consumer Discretionary",
@@ -16628,6 +19537,20 @@
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
       "shares": 1.0
+    },
+    "MOTOUR": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MOVALUE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MPDL": {
       "macro_sector": "Consumer Discretionary",
@@ -16677,6 +19600,27 @@
       "industry": "Petroleum Products",
       "basic_industry": "Refineries & Marketing",
       "shares": 1.0
+    },
+    "MSCI360": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MSCIADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "MSCIINDIA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MSL": {
       "macro_sector": "Fast Moving Consumer Goods",
@@ -16768,6 +19712,13 @@
       "industry": "Entertainment",
       "basic_industry": "Film Production Distribution & Exhibition",
       "shares": 1.0
+    },
+    "MULTICAP": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MUNJALAU": {
       "macro_sector": "Consumer Discretionary",
@@ -17119,6 +20070,13 @@
       "basic_industry": "Packaged Foods",
       "shares": 1.0
     },
+    "NETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "NETWEB": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -17153,6 +20111,48 @@
       "industry": "IT - Software",
       "basic_industry": "Computers - Software & Consulting",
       "shares": 1.0
+    },
+    "NEXT30ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NEXT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NEXT50ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NEXT50BETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NEXT50ETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NEXT50IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "NEXTMEDIA": {
       "macro_sector": "Consumer Discretionary",
@@ -17223,6 +20223,111 @@
       "industry": "Leisure Services",
       "basic_industry": "Amusement Parks/ Other Recreation",
       "shares": 1.0
+    },
+    "NIF100BEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIF100IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIF500BETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTY1": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTY100EW": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYBETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYCASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYJBLK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NIFTYQLITY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "NIITLTD": {
       "macro_sector": "Consumer Discretionary",
@@ -17406,6 +20511,20 @@
       "basic_industry": "Fertilizers",
       "shares": 1.0
     },
+    "NOVARTIND": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NPBET": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "NPST": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -17497,6 +20616,34 @@
       "basic_industry": "Cement & Cement Products",
       "shares": 1.0
     },
+    "NV20": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NV20BEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NV20IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "NXT100CASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "NYKAA": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Consumer Services",
@@ -17566,6 +20713,13 @@
       "industry": "Oil",
       "basic_industry": "Oil Equipment & Services",
       "shares": 1.0
+    },
+    "OILIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "OLAELEC": {
       "macro_sector": "Consumer Discretionary",
@@ -18253,6 +21407,20 @@
       "basic_industry": "Garments & Apparels",
       "shares": 1.0
     },
+    "PHARMABEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PHARMAIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "PHOENIXLTD": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Realty",
@@ -18525,6 +21693,13 @@
       "industry": "Electrical Equipment",
       "basic_industry": "Heavy Electrical Equipment",
       "shares": 1.0
+    },
+    "POWERIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "POWERINDIA": {
       "macro_sector": "Industrials",
@@ -18813,6 +21988,34 @@
       "basic_industry": "Civil Construction",
       "shares": 1.0
     },
+    "PSUBANK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PSUBANKADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PSUBNKBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PSUBNKIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "PTC": {
       "macro_sector": "Utilities",
       "sector": "Power",
@@ -18869,6 +22072,34 @@
       "basic_industry": "Auto Dealer",
       "shares": 1.0
     },
+    "PVTBANIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PVTBANK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PVTBANKADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "PVTBKGROWW": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "PWL": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Consumer Services",
@@ -18883,12 +22114,26 @@
       "basic_industry": "Packaging",
       "shares": 1.0
     },
+    "QGOLDHALF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "QMSMEDI": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Healthcare Equipment & Supplies",
       "basic_industry": "Medical Equipment & Supplies",
       "shares": 1.0
+    },
+    "QNIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "QPOWER": {
       "macro_sector": "Industrials",
@@ -18903,6 +22148,20 @@
       "industry": "Industrial Products",
       "basic_industry": "Cables - Electricals",
       "shares": 1.0
+    },
+    "QUAL30IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "QUALITY30": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "QUESS": {
       "macro_sector": "Services",
@@ -19210,7 +22469,7 @@
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Gems Jewellery and Watches",
-      "shares": 0.0
+      "shares": 1.0
     },
     "RCF": {
       "macro_sector": "Commodities",
@@ -19525,6 +22784,13 @@
       "sector": "Capital Goods",
       "industry": "Industrial Products",
       "basic_industry": "Packaging",
+      "shares": 0.0
+    },
+    "ROML": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
       "shares": 0.0
     },
     "ROSSARI": {
@@ -20178,12 +23444,82 @@
       "basic_industry": "Residential Commercial Projects",
       "shares": 1.0
     },
+    "SBI10YGILT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIBANKNIF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIBPB": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SBICARD": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Finance",
       "basic_industry": "Non Banking Financial Company (NBFC)",
       "shares": 1.0
+    },
+    "SBICONS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIDEFETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIEQLWT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIETFCON": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIETFIT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIETFPB": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIETFQLTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SBIFUNDS": {
       "macro_sector": "Financial Services",
@@ -20192,6 +23528,20 @@
       "basic_industry": "Asset Management Company",
       "shares": 1.0
     },
+    "SBIGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIIT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SBILIFE": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -20199,12 +23549,103 @@
       "basic_industry": "Life Insurance",
       "shares": 1.0
     },
+    "SBILIQETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIMID150": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIMIDMOM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SBIN": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
       "industry": "Banks",
       "basic_industry": "Public Sector Bank",
       "shares": 1.0
+    },
+    "SBINEQWETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBINEXT50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBINIFTY50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBINMID150": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIPSUBNK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIPVTBNK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIQUALITY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBISILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBISMLETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIVALETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SCANSTL": {
       "macro_sector": "Commodities",
@@ -20276,6 +23717,13 @@
       "basic_industry": "Shipping",
       "shares": 1.0
     },
+    "SECLEDBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SECMARK": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -20318,6 +23766,13 @@
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
+    "SELECTIPO": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SELMC": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Textiles",
@@ -20346,6 +23801,41 @@
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
     },
+    "SENSEXADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SENSEXAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SENSEXBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SENSEXETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SENSEXIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SEPC": {
       "macro_sector": "Industrials",
       "sector": "Construction",
@@ -20373,6 +23863,41 @@
       "industry": "Auto Components",
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
+    },
+    "SETF10GILT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SETFGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SETFNIF50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SETFNIFBK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SETFNN50": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SETL": {
       "macro_sector": "Industrials",
@@ -20569,6 +24094,13 @@
       "industry": "Capital Markets",
       "basic_industry": "Stockbroking & Allied",
       "shares": 1.0
+    },
+    "SHARIABEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SHBAJRG": {
       "macro_sector": "Industrials",
@@ -20808,6 +24340,13 @@
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
     },
+    "SHUKRAPHAR": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SHYAMCENT": {
       "macro_sector": "Commodities",
       "sector": "Metals & Mining",
@@ -20933,6 +24472,90 @@
       "industry": "Finance",
       "basic_industry": "Investment Company",
       "shares": 1.0
+    },
+    "SILVER": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVER001": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVER1": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVER360": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERAG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERBETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERBND": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERCASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SILVERIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SILVERTUC": {
       "macro_sector": "Information Technology",
@@ -21088,6 +24711,41 @@
       "basic_industry": "Logistics Solution Provider",
       "shares": 1.0
     },
+    "SMALL250": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SMALLADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SMALLCAP": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SMALLGROWW": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SMALLIETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SMARTLINK": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -21108,6 +24766,13 @@
       "industry": "Capital Markets",
       "basic_industry": "Stockbroking & Allied",
       "shares": 1.0
+    },
+    "SML100CASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SMLMAH": {
       "macro_sector": "Industrials",
@@ -21143,6 +24808,20 @@
       "industry": "Transport Services",
       "basic_industry": "Logistics Solution Provider",
       "shares": 1.0
+    },
+    "SNXT30BEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SNXT50BETA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SOBHA": {
       "macro_sector": "Consumer Discretionary",
@@ -21373,7 +25052,7 @@
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Footwear",
-      "shares": 0.0
+      "shares": 1.0
     },
     "SRF": {
       "macro_sector": "Commodities",
@@ -21401,7 +25080,7 @@
       "sector": "Capital Goods",
       "industry": "Industrial Products",
       "basic_industry": "Plastic Products - Industrial",
-      "shares": 0.0
+      "shares": 1.0
     },
     "SRIT": {
       "macro_sector": "Information Technology",
@@ -22145,6 +25824,13 @@
       "basic_industry": "Aerospace & Defense",
       "shares": 1.0
     },
+    "TANFACIND": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "TANLA": {
       "macro_sector": "Information Technology",
       "sector": "Information Technology",
@@ -22236,6 +25922,13 @@
       "basic_industry": "Computers - Software & Consulting",
       "shares": 1.0
     },
+    "TATAGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "TATAINVEST": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -22263,6 +25956,13 @@
       "industry": "IT - Services",
       "basic_industry": "IT Enabled Services",
       "shares": 1.0
+    },
+    "TATSILV": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "TATVA": {
       "macro_sector": "Commodities",
@@ -22347,6 +26047,13 @@
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
       "shares": 1.0
+    },
+    "TECH": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "TECHM": {
       "macro_sector": "Information Technology",
@@ -22719,6 +26426,13 @@
       "basic_industry": "Passenger Cars & Utility Vehicles",
       "shares": 1.0
     },
+    "TNIDETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "TNPETRO": {
       "macro_sector": "Commodities",
       "sector": "Chemicals",
@@ -22761,6 +26475,34 @@
       "basic_industry": "Aerospace & Defense",
       "shares": 1.0
     },
+    "TOP100CASE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "TOP10ADD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "TOP15IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "TOP20": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "TORNTPHARM": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
@@ -22780,7 +26522,7 @@
       "sector": "Services",
       "industry": "Transport Services",
       "basic_industry": "Logistics Solution Provider",
-      "shares": 0.0
+      "shares": 1.0
     },
     "TOUCHWOOD": {
       "macro_sector": "Consumer Discretionary",
@@ -23048,6 +26790,13 @@
       "basic_industry": "TV Broadcasting & Software Production",
       "shares": 0.0
     },
+    "TWCGOLDETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "UBL": {
       "macro_sector": "Fast Moving Consumer Goods",
       "sector": "Fast Moving Consumer Goods",
@@ -23160,6 +26909,13 @@
       "basic_industry": "E-Learning",
       "shares": 1.0
     },
+    "UMIYA-MRO": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "UNICHEMLAB": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
@@ -23208,6 +26964,13 @@
       "industry": "Banks",
       "basic_industry": "Public Sector Bank",
       "shares": 1.0
+    },
+    "UNIONGOLD": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "UNIPARTS": {
       "macro_sector": "Consumer Discretionary",
@@ -23398,12 +27161,19 @@
       "basic_industry": "IT Enabled Services",
       "shares": 1.0
     },
+    "VAL30IETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "VALIANTLAB": {
       "macro_sector": "Healthcare",
       "sector": "Healthcare",
       "industry": "Pharmaceuticals & Biotechnology",
       "basic_industry": "Pharmaceuticals",
-      "shares": 0.0
+      "shares": 1.0
     },
     "VALIANTORG": {
       "macro_sector": "Commodities",
@@ -23411,6 +27181,20 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Specialty Chemicals",
       "shares": 1.0
+    },
+    "VALUE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "VALUEAXIS": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "VAML": {
       "macro_sector": "Commodities",
@@ -23754,6 +27538,13 @@
       "industry": "Realty",
       "basic_industry": "Residential Commercial Projects",
       "shares": 1.0
+    },
+    "VIRAT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "VIRINCHI": {
       "macro_sector": "Information Technology",
