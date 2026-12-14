@@ -2,17 +2,17 @@
   "NSE": {
     "is_latest": true,
     "has_delivery": true,
-    "latest_data_date": "2026-12-11",
-    "latest_delivery_date": "2026-12-11",
-    "expected_date": "2026-12-11",
-    "message": "Weekend \u2014 NSE is closed. Showing verified official Price, Volume & Delivery data up to Friday (2026-12-11). Next scheduled update: Monday at 6:30 PM IST.",
-    "checked_at_utc": "2026-12-13 04:36 UTC"
+    "latest_data_date": "2026-12-14",
+    "latest_delivery_date": "2026-12-14",
+    "expected_date": "2026-12-14",
+    "message": "NSE Official Exchange Data (Price, Volume & Delivery) updated for 2026-12-14. Next scheduled check: Today at 8:30 PM IST.",
+    "checked_at_utc": "2026-12-14 14:46 UTC"
   },
   "US": {
     "is_latest": true,
     "latest_data_date": "2026-12-11",
     "expected_date": "2026-12-11",
-    "message": "Weekend \u2014 US Markets are closed. Showing verified data up to Friday (2026-12-11). Next scheduled update: Monday at 5:00 PM EST (Tuesday 3:30 AM IST).",
-    "checked_at_utc": "2026-12-13 05:02 UTC"
+    "message": "US market data is up to date (2026-12-11).",
+    "checked_at_utc": "2026-12-14 14:46 UTC"
   }
 }
