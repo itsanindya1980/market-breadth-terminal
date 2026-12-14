@@ -119,19 +119,15 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
     if len(aligned) < 5:
         return {}, {}, pd.Series(dtype="float64")
     raw_rs = aligned["a"] / aligned["b"].replace(0, np.nan)
-    m_res = {}
+    m_res, se_res = {}, {}
     for p in m_periods:
-        ema_rs = raw_rs.ewm(span=p, adjust=False).mean()
-        val = ((raw_rs / ema_rs) - 1.0) * 100.0
+        val = ((raw_rs / raw_rs.ewm(span=p, adjust=False).mean()) - 1.0) * 100.0
         m_res[p] = float(val.iloc[-1]) if pd.notna(val.iloc[-1]) else 0.0
-
-    se_res = {}
+        m_res[f"{p}_chg"] = float(val.iloc[-1] - val.iloc[-2]) if len(val) >= 2 and pd.notna(val.iloc[-2]) else 0.0
     for p in se_periods:
-        if len(raw_rs) > p:
-            val = ((raw_rs / raw_rs.shift(p)) - 1.0) * 100.0
-            se_res[p] = float(val.iloc[-1]) if pd.notna(val.iloc[-1]) else 0.0
-        else:
-            se_res[p] = 0.0
+        val = ((raw_rs / raw_rs.shift(p)) - 1.0) * 100.0 if len(raw_rs) > p else pd.Series(0.0, index=raw_rs.index)
+        se_res[p] = float(val.iloc[-1]) if pd.notna(val.iloc[-1]) else 0.0
+        se_res[f"{p}_chg"] = float(val.iloc[-1] - val.iloc[-2]) if len(val) >= 2 and pd.notna(val.iloc[-2]) else 0.0
     return m_res, se_res, raw_rs
 
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", selected_emas=None):
@@ -236,9 +232,13 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         mp = m_trio[idx_h]
         sep = se_trio[idx_h]
         row[f"Broad M-{mp}"] = round(m_broad.get(mp, 0.0), 2)
+        row[f"Broad M-{mp} Chg"] = round(m_broad.get(f"{mp}_chg", 0.0), 2)
         row[f"Peer M-{mp}"] = round(m_parent.get(mp, 0.0), 2)
+        row[f"Peer M-{mp} Chg"] = round(m_parent.get(f"{mp}_chg", 0.0), 2)
         row[f"Broad SE-{sep}"] = round(se_broad.get(sep, 0.0), 2)
+        row[f"Broad SE-{sep} Chg"] = round(se_broad.get(f"{sep}_chg", 0.0), 2)
         row[f"Peer SE-{sep}"] = round(se_parent.get(sep, 0.0), 2)
+        row[f"Peer SE-{sep} Chg"] = round(se_parent.get(f"{sep}_chg", 0.0), 2)
 
     return row
 
@@ -499,7 +499,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     ])
 
     with t1:
-        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Peer M-{m_mid}", f"Broad SE-{se_mid}", f"Peer SE-{se_mid}"] + sma_cols[-2:] + [f"Vol vs {vol_lookback}P%", "Deliv %"]
+        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Broad M-{m_mid} Chg", f"Peer M-{m_mid}", f"Peer M-{m_mid} Chg", f"Broad SE-{se_long}", f"Broad SE-{se_long} Chg", f"Peer SE-{se_long}", f"Peer SE-{se_long} Chg", sma_cols[1], sma_cols[3], f"Vol vs {vol_lookback}P%", "Deliv %"]
         df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Master Scorecard (CSV)", df_t1.to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
