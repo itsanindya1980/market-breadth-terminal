@@ -707,147 +707,64 @@ def build_us_hierarchy_and_update(status_obj):
     }
 
 
-NSE_INDEX_YF_MAP = {
-    "Nifty 50": "^NSEI",
-    "Nifty Next 50": "^NSMIDCP",
-    "Nifty 100": "^CNX100",
-    "Nifty 200": "^CNX200",
-    "Nifty 500": "^CRSLDX",
-    "Nifty Midcap 50": "^NSEMDCP50",
-    "Nifty Smallcap 100": "^CNXSC",
-    "Nifty Auto": "^CNXAUTO",
-    "Nifty Bank": "^NSEBANK",
-    "Nifty Financial Services": "^CNXFIN",
-    "Nifty FMCG": "^CNXFMCG",
-    "Nifty IT": "^CNXIT",
-    "Nifty Media": "^CNXMEDIA",
-    "Nifty Metal": "^CNXMETAL",
-    "Nifty Pharma": "^CNXPHARMA",
-    "Nifty PSU Bank": "^CNXPSUBANK",
-    "Nifty Realty": "^CNXREALTY",
-    "Nifty Commodities": "^CNXCMDT",
-    "Nifty Energy": "^CNXENERGY",
-    "Nifty Infrastructure": "^CNXINFRA",
-    "Nifty MNC": "^CNXMNC",
-    "Nifty PSE": "^CNXPSE",
-    "Nifty Services Sector": "^CNXSERVICE",
-}
-
-US_INDEX_YF_MAP = {
-    "S&P 500": "^GSPC",
-    "NASDAQ 100": "^NDX",
-    "Dow Jones 30": "^DJI",
-}
-
+NSE_INDEX_YF_MAP = {"Nifty 50": "^NSEI", "Nifty Next 50": "^NSMIDCP", "Nifty 100": "^CNX100", "Nifty 200": "^CNX200", "Nifty 500": "^CRSLDX", "Nifty Auto": "^CNXAUTO", "Nifty Bank": "^NSEBANK", "Nifty Financial Services": "^CNXFIN", "Nifty FMCG": "^CNXFMCG", "Nifty IT": "^CNXIT", "Nifty Media": "^CNXMEDIA", "Nifty Metal": "^CNXMETAL", "Nifty Pharma": "^CNXPHARMA", "Nifty PSU Bank": "^CNXPSUBANK", "Nifty Realty": "^CNXREALTY", "Nifty Commodities": "^CNXCMDT", "Nifty Energy": "^CNXENERGY", "Nifty Infrastructure": "^CNXINFRA", "Nifty MNC": "^CNXMNC", "Nifty PSE": "^CNXPSE", "Nifty Services Sector": "^CNXSERVICE"}
+US_INDEX_YF_MAP = {"S&P 500": "^GSPC", "NASDAQ 100": "^NDX", "Dow Jones 30": "^DJI"}
 def update_official_indices(market):
+    from concurrent.futures import ThreadPoolExecutor
     is_nse = market == "NSE"
     out_path = DATA_DIR / ("nse_indices.parquet" if is_nse else "us_indices.parquet")
     existing = pd.read_parquet(out_path) if out_path.exists() else pd.DataFrame()
     if not existing.empty:
         existing["date"] = pd.to_datetime(existing["date"])
-
     frames = []
     if is_nse:
-        from concurrent.futures import ThreadPoolExecutor
-        arch_domain = "nsearchives" + chr(46) + "nseindia" + chr(46) + "com"
-        exp_dt_str = get_expected_trading_date("NSE")
-        end_dt = datetime.strptime(exp_dt_str, "%Y-%m-%d")
+        arch = "nsearchives" + chr(46) + "nseindia" + chr(46) + "com"
+        exp_s = get_expected_trading_date("NSE")
+        end_dt = datetime.strptime(exp_s, "%Y-%m-%d")
         min_5y = end_dt - timedelta(days=int(365 * BACKFILL_YEARS))
-        if existing.empty or existing["date"].min() > (min_5y + timedelta(days=15)):
-            start_dt = min_5y
-        else:
-            start_dt = existing["date"].max().to_pydatetime()
-
-        bdays = []
-        cur = start_dt
-        while cur.date() <= end_dt.date():
-            if cur.weekday() < 5:
-                bdays.append(cur)
-            cur += timedelta(days=1)
-
-        name_lookup = {k.lower(): k for k in NSE_INDEX_FILES.keys()}
-        if bdays:
-            print(f"[NSE] Fetching official NSE index archive for {len(bdays)} trading days...", flush=True)
-
-        def _fetch_day(dt_obj):
-            ddmmyyyy = dt_obj.strftime("%d%m%Y")
-            url = "https://" + arch_domain + f"/content/indices/ind_close_all_{ddmmyyyy}.csv"
+        start_dt = min_5y if (existing.empty or existing["date"].min() > min_5y + timedelta(days=15)) else existing["date"].max().to_pydatetime()
+        bdays = [start_dt + timedelta(days=i) for i in range((end_dt - start_dt).days + 1) if (start_dt + timedelta(days=i)).weekday() < 5]
+        lk = {k.lower(): k for k in NSE_INDEX_FILES.keys()}
+        def _one(d):
+            u = "https://" + arch + f"/content/indices/ind_close_all_{d.strftime('%d%m%Y')}.csv"
             try:
-                r = requests.get(url, headers=NSE_HEADERS, timeout=12)
+                r = requests.get(u, headers=NSE_HEADERS, timeout=12)
                 if r.status_code == 200 and "Index Name" in r.text:
                     idf = pd.read_csv(io.StringIO(r.text))
                     idf.columns = [c.strip() for c in idf.columns]
-                    rows = []
-                    dt_str = dt_obj.strftime("%Y-%m-%d")
-                    for _, row in idf.iterrows():
-                        raw_nm = str(row.get("Index Name", "")).strip()
-                        mapped = name_lookup.get(raw_nm.lower())
-                        if mapped:
-                            val = pd.to_numeric(row.get("Closing Index Value"), errors="coerce")
-                            if pd.notna(val) and val > 0:
-                                rows.append((dt_str, mapped, float(val)))
-                    return rows
+                    return [(d.strftime("%Y-%m-%d"), lk[str(x["Index Name"]).strip().lower()], float(x["Closing Index Value"])) for _, x in idf.iterrows() if str(x.get("Index Name", "")).strip().lower() in lk and pd.to_numeric(x.get("Closing Index Value"), errors="coerce") > 0]
             except Exception:
                 pass
             return []
-
-        all_rows = []
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            for i, res_rows in enumerate(pool.map(_fetch_day, bdays), 1):
-                all_rows.extend(res_rows)
-                if i % 250 == 0 or i == len(bdays):
-                    print(f"  -> Official NSE index days scanned: {i}/{len(bdays)} (rows: {len(all_rows)})", flush=True)
-
-        official_dates = set()
-        if all_rows:
-            df_new = pd.DataFrame(all_rows, columns=["date", "index_name", "close"])
-            official_dates = set(df_new["date"].unique())
-            df_new["date"] = pd.to_datetime(df_new["date"])
-            df_new["close"] = df_new["close"].astype("float32")
-            frames.append(df_new)
-
-        # Fallback to Yahoo Finance only if official NSE index CSV is not yet published for exp_dt_str
-        if exp_dt_str not in official_dates:
-            print(f"[NSE] Official index CSV pending for {exp_dt_str}; checking Yahoo Finance fallback...", flush=True)
-            yf_rows = []
-            for idx_name, ytk in NSE_INDEX_YF_MAP.items():
-                try:
-                    raw = yf.download(ytk, period="5d", interval="1d", auto_adjust=True, progress=False)
-                    if not raw.empty and "Close" in raw.columns:
-                        close_s = raw["Close"].squeeze().dropna()
-                        for dt_idx, val in close_s.items():
-                            d_s = pd.to_datetime(dt_idx).strftime("%Y-%m-%d")
-                            if d_s == exp_dt_str and float(val) > 0:
-                                yf_rows.append((d_s, idx_name, float(val)))
-                except Exception:
-                    pass
-            if yf_rows:
-                df_yf = pd.DataFrame(yf_rows, columns=["date", "index_name", "close"])
-                df_yf["date"] = pd.to_datetime(df_yf["date"])
-                df_yf["close"] = df_yf["close"].astype("float32")
-                frames.append(df_yf)
+        rows = []
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for idx, r in enumerate(ex.map(_one, bdays), 1):
+                rows.extend(r)
+                if idx % 250 == 0 or idx == len(bdays):
+                    print(f"  -> NSE index days: {idx}/{len(bdays)} (rows: {len(rows)})", flush=True)
+        off_dates = set()
+        if rows:
+            dfn = pd.DataFrame(rows, columns=["date", "index_name", "close"])
+            off_dates = set(dfn["date"].unique())
+            dfn["date"], dfn["close"] = pd.to_datetime(dfn["date"]), dfn["close"].astype("float32")
+            frames.append(dfn)
+        if exp_s not in off_dates:
+            yrows = [(exp_s, k, float(v)) for k, y in NSE_INDEX_YF_MAP.items() for d_i, v in yf.download(y, period="5d", interval="1d", auto_adjust=True, progress=False).get("Close", pd.Series()).squeeze().dropna().items() if pd.to_datetime(d_i).strftime("%Y-%m-%d") == exp_s and float(v) > 0]
+            if yrows:
+                dfy = pd.DataFrame(yrows, columns=["date", "index_name", "close"])
+                dfy["date"], dfy["close"] = pd.to_datetime(dfy["date"]), dfy["close"].astype("float32")
+                frames.append(dfy)
     else:
-        period = "7d" if not existing.empty else f"{BACKFILL_YEARS}y"
-        for idx_name, ytk in US_INDEX_YF_MAP.items():
-            try:
-                raw = yf.download(ytk, period=period, interval="1d", auto_adjust=True, progress=False)
-                if not raw.empty and "Close" in raw.columns:
-                    close_s = raw["Close"].squeeze().dropna()
-                    if not close_s.empty:
-                        frames.append(pd.DataFrame({
-                            "date": pd.to_datetime(close_s.index).tz_localize(None),
-                            "index_name": idx_name,
-                            "close": close_s.values.astype("float32"),
-                        }))
-            except Exception:
-                pass
-
+        per = "7d" if not existing.empty else f"{BACKFILL_YEARS}y"
+        for k, y in US_INDEX_YF_MAP.items():
+            cs = yf.download(y, period=per, interval="1d", auto_adjust=True, progress=False).get("Close", pd.Series()).squeeze().dropna()
+            if not cs.empty:
+                frames.append(pd.DataFrame({"date": pd.to_datetime(cs.index).tz_localize(None), "index_name": k, "close": cs.values.astype("float32")}))
     if frames:
-        added = pd.concat(frames, ignore_index=True)
-        comb = pd.concat([existing, added], ignore_index=True) if not existing.empty else added
+        comb = pd.concat([existing] + frames, ignore_index=True) if not existing.empty else pd.concat(frames, ignore_index=True)
         comb = comb.drop_duplicates(subset=["date", "index_name"], keep="last").sort_values(["index_name", "date"])
         comb.to_parquet(out_path, index=False, compression="snappy")
-        print(f"[{market}] Official index prices updated ({comb['index_name'].nunique()} indices, latest: {comb['date'].max().strftime('%Y-%m-%d')}).")
+        print(f"[{market}] Official index prices updated ({comb['index_name'].nunique()} indices, {len(comb)} rows).")
 
 if __name__ == "__main__":
     status = load_status()
