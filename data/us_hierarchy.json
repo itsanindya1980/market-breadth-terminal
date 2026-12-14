@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-13",
+  "updated_date": "2026-12-14",
   "indices": {
     "All US Listed (NYSE + NASDAQ + AMEX)": [
       "A",
@@ -28,6 +28,7 @@
       "AAPG",
       "AAPL",
       "AARD",
+      "AASE",
       "AAT",
       "AAUC",
       "AB",
@@ -628,6 +629,7 @@
       "AVO",
       "AVPT",
       "AVR",
+      "AVRX",
       "AVT",
       "AVTR",
       "AVTX",
@@ -2274,7 +2276,9 @@
       "FBK",
       "FBLA",
       "FBLG",
+      "FBLL",
       "FBLLU",
+      "FBLLW",
       "FBNC",
       "FBP",
       "FBRT",
@@ -2423,6 +2427,7 @@
       "FMFC",
       "FMN",
       "FMNB",
+      "FMND",
       "FMS",
       "FMST",
       "FMSTW",
@@ -4566,7 +4571,6 @@
       "NXRT",
       "NXST",
       "NXT",
-      "NXTC",
       "NXTS",
       "NXTT",
       "NYAX",
@@ -5514,7 +5518,6 @@
       "RYAM",
       "RYAN",
       "RYDE",
-      "RYET",
       "RYM",
       "RYN",
       "RYOJ",
@@ -6240,7 +6243,6 @@
       "TMP",
       "TMQ",
       "TMS",
-      "TMSWW",
       "TMTS",
       "TMTSU",
       "TMTSW",
@@ -9496,6 +9498,7 @@
       "AAPG",
       "AAPL",
       "AARD",
+      "AASE",
       "ABAT",
       "ABCL",
       "ABEO",
@@ -9890,6 +9893,7 @@
       "AVO",
       "AVPT",
       "AVR",
+      "AVRX",
       "AVT",
       "AVTX",
       "AVX",
@@ -10838,7 +10842,9 @@
       "FBIZ",
       "FBLA",
       "FBLG",
+      "FBLL",
       "FBLLU",
+      "FBLLW",
       "FBNC",
       "FBYD",
       "FBYDP",
@@ -10936,6 +10942,7 @@
       "FMBH",
       "FMFC",
       "FMNB",
+      "FMND",
       "FMST",
       "FMSTW",
       "FNKO",
@@ -12251,7 +12258,6 @@
       "NXPL",
       "NXST",
       "NXT",
-      "NXTC",
       "NXTS",
       "NXTT",
       "NYAX",
@@ -12853,7 +12859,6 @@
       "RXST",
       "RXT",
       "RYAAY",
-      "RYET",
       "RYM",
       "RYOJ",
       "RYTM",
@@ -13294,7 +13299,6 @@
       "TMCR",
       "TMDX",
       "TMS",
-      "TMSWW",
       "TMTS",
       "TMTSU",
       "TMTSW",
@@ -14079,6 +14083,7 @@
       "AAPG",
       "AAPL",
       "AARD",
+      "AASE",
       "AAT",
       "AAUC",
       "AB",
@@ -14679,6 +14684,7 @@
       "AVO",
       "AVPT",
       "AVR",
+      "AVRX",
       "AVT",
       "AVTR",
       "AVTX",
@@ -16325,7 +16331,9 @@
       "FBK",
       "FBLA",
       "FBLG",
+      "FBLL",
       "FBLLU",
+      "FBLLW",
       "FBNC",
       "FBP",
       "FBRT",
@@ -16474,6 +16482,7 @@
       "FMFC",
       "FMN",
       "FMNB",
+      "FMND",
       "FMS",
       "FMST",
       "FMSTW",
@@ -18617,7 +18626,6 @@
       "NXRT",
       "NXST",
       "NXT",
-      "NXTC",
       "NXTS",
       "NXTT",
       "NYAX",
@@ -19565,7 +19573,6 @@
       "RYAM",
       "RYAN",
       "RYDE",
-      "RYET",
       "RYM",
       "RYN",
       "RYOJ",
@@ -20291,7 +20298,6 @@
       "TMP",
       "TMQ",
       "TMS",
-      "TMSWW",
       "TMTS",
       "TMTSU",
       "TMTSW",
@@ -21206,6 +21212,13 @@
       "shares": 0.0
     },
     "AARD": {
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
+      "shares": 0.0
+    },
+    "AASE": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -23964,6 +23977,13 @@
       "shares": 0.0
     },
     "AVR": {
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
+      "shares": 0.0
+    },
+    "AVRX": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -30606,7 +30626,21 @@
       "basic_industry": "Unclassified",
       "shares": 0.0
     },
+    "FBLL": {
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
+      "shares": 0.0
+    },
     "FBLLU": {
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
+      "shares": 0.0
+    },
+    "FBLLW": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -31286,6 +31320,13 @@
       "shares": 0.0
     },
     "FMNB": {
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
+      "shares": 0.0
+    },
+    "FMND": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
@@ -40497,13 +40538,6 @@
       "basic_industry": "Unclassified",
       "shares": 0.0
     },
-    "NXTC": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
     "NXTS": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
@@ -44711,13 +44745,6 @@
       "basic_industry": "Unclassified",
       "shares": 0.0
     },
-    "RYET": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
     "RYM": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
@@ -47792,13 +47819,6 @@
       "shares": 0.0
     },
     "TMS": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
-      "shares": 0.0
-    },
-    "TMSWW": {
       "macro_sector": "Unclassified",
       "sector": "Unclassified",
       "industry": "Unclassified",
