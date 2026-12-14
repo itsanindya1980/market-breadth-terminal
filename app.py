@@ -463,7 +463,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
     if label_str.startswith("[Index] "):
         name = label_str.replace("[Index] ", "", 1)
         if use_official_idx and idx_raw is not None and not idx_raw.empty:
-            off_s = get_official_index_series(idx_raw, name, tf)
+            off_s, _ = get_stitched_index_series(idx_raw, name, tf, df_tf, indices_map.get(name, list()), synth_wt_mode)
             if len(off_s) >= 5:
                 return off_s
         syms = indices_map.get(name, list())
@@ -574,6 +574,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         final_chart_name = chart_target_name
         final_chart_syms = chart_target_syms
 
+    stitched_res = get_stitched_index_series(idx_raw, final_chart_name, tf, df_tf, final_chart_syms, synth_wt_mode) if (use_official_idx and final_chart_name in indices_map) else (None, None)
     render_four_pane_chart(
         df_tf=df_tf,
         symbols=final_chart_syms,
@@ -589,10 +590,12 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         is_nse=is_nse,
         show_bar_labels=show_bar_labels,
         selected_rasi_modes=selected_rasi_modes,
-        official_px_override=(get_official_index_series(idx_raw, final_chart_name, tf) if (use_official_idx and final_chart_name in indices_map) else None),
+        official_px_override=(stitched_res[0] if (use_official_idx and final_chart_name in indices_map) else None),
         synth_wt_mode=synth_wt_mode,
         selected_emas=selected_emas,
     )
+    if stitched_res[1]:
+        st.caption(stitched_res[1])
 
 def main():
     st.title("📊 Institutional Market Breadth & RASI Terminal")
