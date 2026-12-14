@@ -713,26 +713,19 @@ NSE_INDEX_YF_MAP = {
     "Nifty 100": "^CNX100",
     "Nifty 200": "^CNX200",
     "Nifty 500": "^CRSLDX",
-    "Nifty Midcap 150": "NIFTYMIDCAP150.NS",
     "Nifty Midcap 50": "^NSEMDCP50",
-    "Nifty Smallcap 250": "NIFTYSMLCAP250.NS",
     "Nifty Smallcap 100": "^CNXSC",
     "Nifty Auto": "^CNXAUTO",
     "Nifty Bank": "^NSEBANK",
-    "Nifty Consumer Durables": "NIFTYCONSRDURBL.NS",
     "Nifty Financial Services": "^CNXFIN",
     "Nifty FMCG": "^CNXFMCG",
-    "Nifty Healthcare": "NIFTYHEALTHCARE.NS",
     "Nifty IT": "^CNXIT",
     "Nifty Media": "^CNXMEDIA",
     "Nifty Metal": "^CNXMETAL",
-    "Nifty Oil & Gas": "NIFTYOILANDGAS.NS",
     "Nifty Pharma": "^CNXPHARMA",
-    "Nifty Private Bank": "NIFTYPVTBANK.NS",
     "Nifty PSU Bank": "^CNXPSUBANK",
     "Nifty Realty": "^CNXREALTY",
     "Nifty Commodities": "^CNXCMDT",
-    "Nifty CPSE": "CPSE.NS",
     "Nifty Energy": "^CNXENERGY",
     "Nifty Infrastructure": "^CNXINFRA",
     "Nifty MNC": "^CNXMNC",
@@ -755,52 +748,84 @@ def update_official_indices(market):
 
     frames = []
     if is_nse:
-        if existing.empty:
-            print("[NSE] Backfilling official index history...")
-            for idx_name, ytk in NSE_INDEX_YF_MAP.items():
-                try:
-                    raw = yf.download(ytk, period=f"{BACKFILL_YEARS}y", interval="1d", auto_adjust=True, progress=False)
-                    if not raw.empty and "Close" in raw.columns:
-                        close_s = raw["Close"].squeeze().dropna()
-                        if not close_s.empty:
-                            frames.append(pd.DataFrame({
-                                "date": pd.to_datetime(close_s.index).tz_localize(None),
-                                "index_name": idx_name,
-                                "close": close_s.values.astype("float32"),
-                            }))
-                except Exception:
-                    pass
-                time.sleep(0.15)
-
+        from concurrent.futures import ThreadPoolExecutor
         arch_domain = "nsearchives" + chr(46) + "nseindia" + chr(46) + "com"
-        sess = requests.Session()
-        start_dt = (existing["date"].max().to_pydatetime() + timedelta(days=1)) if not existing.empty else (datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=10))
-        end_dt = datetime.now(timezone.utc).replace(tzinfo=None)
+        exp_dt_str = get_expected_trading_date("NSE")
+        end_dt = datetime.strptime(exp_dt_str, "%Y-%m-%d")
+        min_5y = end_dt - timedelta(days=int(365 * BACKFILL_YEARS))
+        if existing.empty or existing["date"].min() > (min_5y + timedelta(days=15)):
+            start_dt = min_5y
+        else:
+            start_dt = existing["date"].max().to_pydatetime()
+
+        bdays = []
         cur = start_dt
-        name_lookup = {k.lower(): k for k in NSE_INDEX_FILES.keys()}
         while cur.date() <= end_dt.date():
             if cur.weekday() < 5:
-                ddmmyyyy = cur.strftime("%d%m%Y")
-                url = "https://" + arch_domain + f"/content/indices/ind_close_all_{ddmmyyyy}.csv"
+                bdays.append(cur)
+            cur += timedelta(days=1)
+
+        name_lookup = {k.lower(): k for k in NSE_INDEX_FILES.keys()}
+        if bdays:
+            print(f"[NSE] Fetching official NSE index archive for {len(bdays)} trading days...", flush=True)
+
+        def _fetch_day(dt_obj):
+            ddmmyyyy = dt_obj.strftime("%d%m%Y")
+            url = "https://" + arch_domain + f"/content/indices/ind_close_all_{ddmmyyyy}.csv"
+            try:
+                r = requests.get(url, headers=NSE_HEADERS, timeout=12)
+                if r.status_code == 200 and "Index Name" in r.text:
+                    idf = pd.read_csv(io.StringIO(r.text))
+                    idf.columns = [c.strip() for c in idf.columns]
+                    rows = []
+                    dt_str = dt_obj.strftime("%Y-%m-%d")
+                    for _, row in idf.iterrows():
+                        raw_nm = str(row.get("Index Name", "")).strip()
+                        mapped = name_lookup.get(raw_nm.lower())
+                        if mapped:
+                            val = pd.to_numeric(row.get("Closing Index Value"), errors="coerce")
+                            if pd.notna(val) and val > 0:
+                                rows.append((dt_str, mapped, float(val)))
+                    return rows
+            except Exception:
+                pass
+            return []
+
+        all_rows = []
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for i, res_rows in enumerate(pool.map(_fetch_day, bdays), 1):
+                all_rows.extend(res_rows)
+                if i % 250 == 0 or i == len(bdays):
+                    print(f"  -> Official NSE index days scanned: {i}/{len(bdays)} (rows: {len(all_rows)})", flush=True)
+
+        official_dates = set()
+        if all_rows:
+            df_new = pd.DataFrame(all_rows, columns=["date", "index_name", "close"])
+            official_dates = set(df_new["date"].unique())
+            df_new["date"] = pd.to_datetime(df_new["date"])
+            df_new["close"] = df_new["close"].astype("float32")
+            frames.append(df_new)
+
+        # Fallback to Yahoo Finance only if official NSE index CSV is not yet published for exp_dt_str
+        if exp_dt_str not in official_dates:
+            print(f"[NSE] Official index CSV pending for {exp_dt_str}; checking Yahoo Finance fallback...", flush=True)
+            yf_rows = []
+            for idx_name, ytk in NSE_INDEX_YF_MAP.items():
                 try:
-                    r = sess.get(url, headers=NSE_HEADERS, timeout=12)
-                    if r.status_code == 200 and "Index Name" in r.text:
-                        idf = pd.read_csv(io.StringIO(r.text))
-                        idf.columns = [c.strip() for c in idf.columns]
-                        for _, row in idf.iterrows():
-                            raw_nm = str(row.get("Index Name", "")).strip()
-                            mapped = name_lookup.get(raw_nm.lower())
-                            if mapped:
-                                val = pd.to_numeric(row.get("Closing Index Value"), errors="coerce")
-                                if pd.notna(val) and val > 0:
-                                    frames.append(pd.DataFrame({
-                                        "date": [pd.to_datetime(cur.strftime("%Y-%m-%d"))],
-                                        "index_name": [mapped],
-                                        "close": [np.float32(val)],
-                                    }))
+                    raw = yf.download(ytk, period="5d", interval="1d", auto_adjust=True, progress=False)
+                    if not raw.empty and "Close" in raw.columns:
+                        close_s = raw["Close"].squeeze().dropna()
+                        for dt_idx, val in close_s.items():
+                            d_s = pd.to_datetime(dt_idx).strftime("%Y-%m-%d")
+                            if d_s == exp_dt_str and float(val) > 0:
+                                yf_rows.append((d_s, idx_name, float(val)))
                 except Exception:
                     pass
-            cur += timedelta(days=1)
+            if yf_rows:
+                df_yf = pd.DataFrame(yf_rows, columns=["date", "index_name", "close"])
+                df_yf["date"] = pd.to_datetime(df_yf["date"])
+                df_yf["close"] = df_yf["close"].astype("float32")
+                frames.append(df_yf)
     else:
         period = "7d" if not existing.empty else f"{BACKFILL_YEARS}y"
         for idx_name, ytk in US_INDEX_YF_MAP.items():
