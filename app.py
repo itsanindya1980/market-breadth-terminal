@@ -130,7 +130,7 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
         se_res[f"{p}_chg"] = float(val.iloc[-1] - val.iloc[-2]) if len(val) >= 2 and pd.notna(val.iloc[-2]) else 0.0
     return m_res, se_res, raw_rs
 
-def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", selected_emas=None):
+def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
         return None
@@ -203,7 +203,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     mcap_prev = float(piv_m.loc[prev_dt].sum())
     mcap_chg_pct = ((mcap_curr / mcap_prev) - 1.0) * 100.0 if mcap_prev > 0 else 0.0
 
-    grp_px = build_synthetic_index_series(sub, synth_wt_mode)
+    grp_px = official_px_override if (official_px_override is not None and len(official_px_override) >= 5) else build_synthetic_index_series(sub, synth_wt_mode)
     m_broad, se_broad, _ = calc_rs_metrics(grp_px, broad_bench_px, m_trio, se_trio)
     m_parent, se_parent, _ = calc_rs_metrics(grp_px, parent_bench_px, m_trio, se_trio)
 
@@ -646,10 +646,9 @@ def main():
         with r1:
             custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
         with r2:
-            idx_basis = st.selectbox("Index Price Basis", ["Official Exchange Index (Default)", "Synthetic Index"], index=0)
-            use_official_idx = idx_basis.startswith("Official")
-            synth_wt_choice = st.selectbox("Synthetic Index Weighting", ["Equal-Weighted (Default)", "MCap-Weighted"], index=0)
+            synth_wt_choice = st.selectbox("Index & Group Weighting", ["Equal-Weighted (Default)", "MCap-Weighted (Official NSE + MCap Groups)"], index=0)
             synth_wt_mode = "MCap" if synth_wt_choice.startswith("MCap") else "Equal"
+            use_official_idx = (synth_wt_mode == "MCap")
             auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
 
         st.markdown("**Mansfield RS Baselines (EMA):**")
@@ -690,8 +689,9 @@ def main():
     if view_mode == "All Indices Overview":
         st.caption("Showing all tracked indices benchmarked against your selected primary benchmark.")
         for idx_name, idx_syms in sorted(indices_map.items()):
+            off_ov = get_stitched_index_series(idx_raw, idx_name, tf, df_tf, idx_syms, "MCap")[0] if use_official_idx else None
             snap = evaluate_group_snapshot(
-                df_tf, idx_syms, broad_bench_px, broad_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode
+                df_tf, idx_syms, broad_bench_px, broad_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, off_ov
             )
             if snap:
                 rows_data.append({"Name": idx_name, **snap})
