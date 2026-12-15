@@ -219,7 +219,20 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     grp_px = official_px_override if (official_px_override is not None and len(official_px_override) >= 5) else build_synthetic_index_series(sub, synth_wt_mode)
     m_broad, se_broad, _ = calc_rs_metrics(grp_px, broad_bench_px, m_trio, se_trio)
     m_parent, se_parent, _ = calc_rs_metrics(grp_px, parent_bench_px, m_trio, se_trio)
+    rs_s = piv_c.div(broad_bench_px.reindex(piv_c.index), axis=0)
+    se55_m = (((rs_s / rs_s.shift(55)) - 1.0) * 100.0 > 0).astype(float)
+    rsi_m = (rsi_df > 50.0).astype(float)
+    sm_m = {sp: (piv_c > piv_c.rolling(sp, min_periods=max(2, sp // 2)).mean()).astype(float) for sp in [20, 50, 100, 200]}
 
+    ts_d = {}
+    for lbl, wm in [("Stocks", piv_c.notna().astype(float)), ("MCap", piv_m.where(piv_c.notna(), 0.0))]:
+        wt = wm.sum(axis=1).replace(0, np.nan)
+        tac = (((rsi_m * wm).sum(axis=1) + (sm_m[20] * wm).sum(axis=1) + (se55_m * wm).sum(axis=1)) / (3.0 * wt) * 100.0).fillna(0.0).ewm(span=5, adjust=False).mean()
+        st_ = (((sm_m[50] * wm).sum(axis=1) + (sm_m[100] * wm).sum(axis=1) + (sm_m[200] * wm).sum(axis=1)) / (3.0 * wt) * 100.0).fillna(0.0).ewm(span=10, adjust=False).mean()
+        ts_d[f"Tac {lbl}%"] = round(float(tac.iloc[-1]), 1)
+        ts_d[f"Tac {lbl} Chg"] = round(float(tac.iloc[-1] - tac.iloc[-2]), 1)
+        ts_d[f"Str {lbl}%"] = round(float(st_.iloc[-1]), 1)
+        ts_d[f"Str {lbl} Chg"] = round(float(st_.iloc[-1] - st_.iloc[-2]), 1)
     row = {
         "Stocks": n_stocks,
         "Adv/Dec": f"{adv_cnt}/{dec_cnt}",
@@ -236,6 +249,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         "Deliv Val": round(grp_del_curr, 2),
         f"Del vs {vol_lookback}P%": round(grp_del_chg, 1),
         "Deliv %": round(deliv_pct_curr, 1),
+        **ts_d,
     }
 
     for sp in sma_list:
@@ -522,9 +536,16 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     m_short, m_mid, m_long = m_trio
     se_short, se_mid, se_long = se_trio
     res_df = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
+    if "breadth_mode_choice" not in st.session_state:
+        st.session_state["breadth_mode_choice"] = "% Stocks"
+    bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
+    bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
+    for d_c, s_c in [("Tactical %", f"Tac {bm_k}%"), ("Tac Chg", f"Tac {bm_k} Chg"), ("Structural %", f"Str {bm_k}%"), ("Str Chg", f"Str {bm_k} Chg")]:
+        if s_c in res_df.columns:
+            res_df[d_c] = res_df[s_c]
     sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
-    pct_cols = ["RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
-    signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c)]
+    pct_cols = ["Tactical %", "Structural %", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
+    signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
 
     t1, t2, t3, t4 = st.tabs([
         "1️⃣ Master Scorecard",
@@ -534,10 +555,10 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     ])
 
     with t1:
-        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Broad M-{m_mid} Chg", f"Peer M-{m_mid}", f"Peer M-{m_mid} Chg", f"Broad SE-{se_long}", f"Broad SE-{se_long} Chg", f"Peer SE-{se_long}", f"Peer SE-{se_long} Chg", sma_cols[1], sma_cols[3], f"Vol vs {vol_lookback}P%", "Deliv %"]
+        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", f"Broad M-{m_mid}", f"Broad M-{m_mid} Chg", f"Peer M-{m_mid}", f"Peer M-{m_mid} Chg", f"Broad SE-{se_long}", f"Broad SE-{se_long} Chg", f"Peer SE-{se_long}", f"Peer SE-{se_long} Chg", "Tactical %", "Tac Chg", "Structural %", "Str Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
         df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Master Scorecard (CSV)", df_t1.to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
+        st.download_button("📥 Export Master Scorecard (CSV)", res_df[[c for c in cols_t1 + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
 
     with t2:
         rs_cols = ["Name", "Stocks"]
@@ -548,10 +569,10 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         st.download_button("📥 Export Dual RS Matrix (CSV)", df_t2.to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf}.csv", "text/csv", key="dl_tab2")
 
     with t3:
-        tech_cols = ["Name", "Stocks", "RASI", "RSI>50 %"] + sma_cols
+        tech_cols = ["Name", "Stocks", "RASI", "Tactical %", "Tac Chg", "Structural %", "Str Chg", "RSI>50 %"] + sma_cols
         df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Technical Breadth (CSV)", df_t3.to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf}.csv", "text/csv", key="dl_tab3")
+        st.download_button("📥 Export Technical Breadth (CSV)", res_df[[c for c in tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf}.csv", "text/csv", key="dl_tab3")
 
     with t4:
         vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
@@ -585,7 +606,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
         selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
         show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
-        breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% MCap", "% Stocks"], index=0, horizontal=True)
+        breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
         breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
         b_opts = ["Tactical (5P)", "Structural (10P)", "RS55>0%", "RSI>50%", "SMA20%", "SMA50%", "SMA100%", "SMA200%"]
         sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
