@@ -308,7 +308,7 @@ def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode
             return stitched, note
     return off_s, None
 
-def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap"):
+def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
         st.warning("No historical data available for this selection.")
@@ -409,10 +409,16 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for yv, clr in [(50, "#16a34a"), (-50, "#dc2626")]:
             fig.add_hline(y=yv, line_dash="dot", line_color=clr, row=5, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=5, col=1)
-        b_pal = {"RS55>0%": ("#7c3aed", "solid"), "RSI>50%": ("#0f172a", "solid"), "SMA20%": ("#16a34a", "solid"), "SMA50%": ("#2563eb", "solid"), "SMA100%": ("#f97316", "solid"), "SMA200%": ("#dc2626", "solid")}
-        for bk, bc in b_pal.items():
-            if bk in locals().get("breadth_curves", {}):
-                fig.add_trace(go.Scatter(x=breadth_curves[bk].index, y=breadth_curves[bk].values, name=bk, line=dict(color=bc[0], width=1.1, dash=bc[1])), row=6, col=1)
+        bc_d = locals().get("breadth_curves", {})
+    if all(k in bc_d for k in ("RSI>50%", "SMA20%", "RS55>0%")):
+        bc_d["Tactical (5P)"] = ((bc_d["RSI>50%"] + bc_d["SMA20%"] + bc_d["RS55>0%"]) / 3.0).ewm(span=5, adjust=False).mean()
+    if all(k in bc_d for k in ("SMA50%", "SMA100%", "SMA200%")):
+        bc_d["Structural (10P)"] = ((bc_d["SMA50%"] + bc_d["SMA100%"] + bc_d["SMA200%"]) / 3.0).ewm(span=10, adjust=False).mean()
+    b_pal = {"Tactical (5P)": ("#2563eb", "solid", 1.9), "Structural (10P)": ("#0f172a", "solid", 1.9), "RS55>0%": ("#7c3aed", "solid", 1.1), "RSI>50%": ("#475569", "solid", 1.1), "SMA20%": ("#16a34a", "solid", 1.1), "SMA50%": ("#0284c7", "solid", 1.1), "SMA100%": ("#f97316", "solid", 1.1), "SMA200%": ("#dc2626", "solid", 1.1)}
+        for bk in (selected_breadth_curves or ["Tactical (5P)", "Structural (10P)"]):
+            if bk in bc_d and bk in b_pal:
+                fig.add_trace(go.Scatter(x=bc_d[bk].index, y=bc_d[bk].values, name=bk, line=dict(color=b_pal[bk][0], width=b_pal[bk][2], dash=b_pal[bk][1])), row=6, col=1)
+        fig.add_hline(y=50, line_dash="dot", line_color="#94a3b8", row=6, col=1)
         fig.add_hline(y=50, line_dash="dot", line_color="#64748b", row=6, col=1)
         fig.update_yaxes(range=[0, 100], row=6, col=1)
     fig.update_layout(
@@ -582,6 +588,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
         breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% MCap", "% Stocks"], index=0, horizontal=True)
         breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
+        b_opts = ["Tactical (5P)", "Structural (10P)", "RS55>0%", "RSI>50%", "SMA20%", "SMA50%", "SMA100%", "SMA200%"]
+        sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
 
     if picked_stock != "None (Use Group Above)":
         final_chart_name = picked_stock
@@ -625,7 +633,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         official_px_override=(stitched_res[0] if (use_official_idx and final_chart_name in indices_map) else None),
         synth_wt_mode=synth_wt_mode,
         selected_emas=selected_emas,
-        breadth_mode=breadth_mode,
+        breadth_mode=breadth_mode, selected_breadth_curves=sel_b_curves,
     )
     if stitched_res[1]:
         st.caption(stitched_res[1])
