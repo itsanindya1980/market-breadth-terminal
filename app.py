@@ -17,7 +17,7 @@ st.set_page_config(
 DATA_DIR = Path("data")
 STATUS_FILE = DATA_DIR / "status.json"
 
-@st.cache_data(ttl=1800)
+@st.cache_data(ttl=1800, max_entries=1)
 def load_status():
     if STATUS_FILE.exists():
         try:
@@ -28,7 +28,7 @@ def load_status():
     return {}
 
 @st.cache_data(ttl=1800)
-def load_market_data(market):
+def load_market_data(market, tf="Daily"):
     if market == "India NSE":
         p_file = DATA_DIR / "nse_daily.parquet"
         h_file = DATA_DIR / "nse_hierarchy.json"
@@ -41,8 +41,9 @@ def load_market_data(market):
 
     cols = ["date", "symbol", "close", "volume", "traded_val_cr", "deliv_qty", "deliv_val_cr", "mcap_cr"] if market == "India NSE" else ["date", "symbol", "close", "volume", "traded_val_cr", "mcap_cr"]
     df = pd.read_parquet(p_file, columns=cols)
-    keep_d = sorted(df["date"].unique())[-520:]
-    df = df[df["date"].isin(keep_d)]
+    if tf == "Daily":
+        keep_d = sorted(df["date"].unique())[-520:]
+        df = df[df["date"].isin(keep_d)]
     if "deliv_val_cr" not in df.columns:
         df["deliv_qty"], df["deliv_val_cr"] = np.float32(0.0), np.float32(0.0)
     df["date"] = pd.to_datetime(df["date"])
@@ -646,7 +647,7 @@ def main():
         else:
             st.warning(f"⚠️ {mkt_status.get('message', 'Today/latest data not updated yet.')}")
 
-    df_raw, hier, idx_raw = load_market_data(market)
+    df_raw, hier, idx_raw = load_market_data(market, tf)
     if df_raw.empty or not hier:
         st.error(f"No dataset found for {market} yet. Run the GitHub Actions workflow first.")
         return
