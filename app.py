@@ -415,10 +415,9 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     if all(k in bc_d for k in ("SMA50%", "SMA100%", "SMA200%")):
         bc_d["Structural (10P)"] = ((bc_d["SMA50%"] + bc_d["SMA100%"] + bc_d["SMA200%"]) / 3.0).ewm(span=10, adjust=False).mean()
     b_pal = {"Tactical (5P)": ("#2563eb", "solid", 1.9), "Structural (10P)": ("#0f172a", "solid", 1.9), "RS55>0%": ("#7c3aed", "solid", 1.1), "RSI>50%": ("#475569", "solid", 1.1), "SMA20%": ("#16a34a", "solid", 1.1), "SMA50%": ("#0284c7", "solid", 1.1), "SMA100%": ("#f97316", "solid", 1.1), "SMA200%": ("#dc2626", "solid", 1.1)}
-        for bk in (selected_breadth_curves or ["Tactical (5P)", "Structural (10P)"]):
-            if bk in bc_d and bk in b_pal:
-                fig.add_trace(go.Scatter(x=bc_d[bk].index, y=bc_d[bk].values, name=bk, line=dict(color=b_pal[bk][0], width=b_pal[bk][2], dash=b_pal[bk][1])), row=6, col=1)
-        fig.add_hline(y=50, line_dash="dot", line_color="#94a3b8", row=6, col=1)
+    for bk in (selected_breadth_curves or ["Tactical (5P)", "Structural (10P)"]):
+        if bk in bc_d and bk in b_pal:
+            fig.add_trace(go.Scatter(x=bc_d[bk].index, y=bc_d[bk].values, name=bk, line=dict(color=b_pal[bk][0], width=b_pal[bk][2], dash=b_pal[bk][1])), row=6, col=1)
         fig.add_hline(y=50, line_dash="dot", line_color="#64748b", row=6, col=1)
         fig.update_yaxes(range=[0, 100], row=6, col=1)
     fig.update_layout(
