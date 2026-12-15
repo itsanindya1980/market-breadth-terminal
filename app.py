@@ -637,6 +637,7 @@ def main():
     with c_mkt:
         market = os.environ.get("LOCKED_MARKET", "India NSE")
         st.markdown(f"**Market:** {market}")
+        st.link_button("🇺🇸 Open US Market Terminal" if market == "India NSE" else "🇮🇳 Open India NSE Terminal", "https://us-market-breadth-terminal.streamlit.app" if market == "India NSE" else "https://market-breadth-terminal-7zkvzekxsk3jsm9zxeapcj.streamlit.app")
     with c_tf:
         tf = st.selectbox("Timeframe", ["Daily", "Weekly", "Monthly"], index=0)
     with c_vol:
