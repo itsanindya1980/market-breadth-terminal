@@ -606,7 +606,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
         selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
         show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
-        breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
+        st.session_state["pane6_breadth_radio"] = st.session_state.get("breadth_mode_choice", "% Stocks")
+        breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], key="pane6_breadth_radio", on_change=lambda: st.session_state.update(breadth_mode_choice=st.session_state["pane6_breadth_radio"]), horizontal=True)
         breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
         b_opts = ["Tactical (5P)", "Structural (10P)", "RS55>0%", "RSI>50%", "SMA20%", "SMA50%", "SMA100%", "SMA200%"]
         sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
