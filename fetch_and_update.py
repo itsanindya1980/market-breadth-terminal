@@ -456,6 +456,31 @@ def fetch_all_us_stocks_master():
             pass
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
 
+def _enrich_us_tv(h):
+    try:
+        u = "https://" + ".".join(["scanner","tradingview","com"]) + "/america/scan"
+        r = requests.post(u, json={"markets":["america"],"columns":["name","sector","industry","market_cap_basic","close","indexes"],"range":list((0,15000))}, timeout=20).json().get("data", [])
+        tv = {x["d"][0]: x["d"] for x in r if x.get("s","").startswith(("NYSE:","NASDAQ:","AMEX:"))}
+        sec_map, sp5, ndx, dji = {}, [], [], []
+        for sym, info in h.get("stocks", {}).items():
+            d = tv.get(sym) or tv.get(sym.replace("-","."))
+            if d:
+                sec, ind, mc, px = (d[1] or "Unclassified"), (d[2] or "Unclassified"), float(d[3] or 0), float(d[4] or 0)
+                info.update({"macro_sector": sec, "sector": sec, "industry": ind, "basic_industry": ind, "shares": (mc / px) if (mc > 0 and px > 0) else info.get("shares", 0.0)})
+                if sec != "Unclassified": sec_map.setdefault(f"US Sector: {sec}", []).append(sym)
+                idxs = [ix.get("name","") for ix in (d[5] or []) if isinstance(ix, dict)]
+                if any("S&P 500" in x for x in idxs): sp5.append(sym)
+                if any("NASDAQ 100" in x for x in idxs): ndx.append(sym)
+                if any("Dow Jones" in x for x in idxs): dji.append(sym)
+        h["indices"] = {k: v for k, v in h.get("indices", {}).items() if not k.startswith("US Sector:")}
+        if sp5: h["indices"]["S&P 500"] = sorted(sp5)
+        if ndx: h["indices"]["NASDAQ 100"] = sorted(ndx)
+        if dji: h["indices"]["Dow Jones 30"] = sorted(dji)
+        for k, v in sorted(sec_map.items()): h["indices"][k] = sorted(v)
+    except Exception as e:
+        print("[WARN] TV US enrich skipped:", e)
+    return h
+
 def build_us_hierarchy_and_update(status_obj):
     expected_dt = get_expected_trading_date("US")
     us_hier_path = DATA_DIR / "us_hierarchy.json"
@@ -595,6 +620,7 @@ def build_us_hierarchy_and_update(status_obj):
         "indices": indices_map,
         "stocks": stocks_meta,
     }
+    hierarchy_obj = _enrich_us_tv(hierarchy_obj)
     with open(us_hier_path, "w", encoding="utf-8") as f:
         json.dump(us_hierarchy, f, indent=2)
 
