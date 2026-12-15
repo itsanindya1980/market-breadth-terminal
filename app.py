@@ -44,6 +44,12 @@ def load_market_data(market, tf="Daily"):
     if tf == "Daily":
         keep_d = sorted(df["date"].unique())[-520:]
         df = df[df["date"].isin(keep_d)]
+    else:
+        df["date"] = pd.to_datetime(df["date"]).dt.to_period("W-FRI" if tf=="Weekly" else "M").dt.end_time.dt.strftime("%Y-%m-%d")
+        agg = {"close":"last","volume":"sum","traded_val_cr":"sum","mcap_cr":"last"}
+        if "deliv_qty" in df.columns: agg.update({"deliv_qty":"sum","deliv_val_cr":"sum"})
+        df = df.sort_values("date").groupby(["symbol","date"], as_index=False).agg(agg)
+        if "deliv_val_cr" in df.columns: df["deliv_pct"] = (df["deliv_val_cr"] / df["traded_val_cr"].replace(0, np.nan) * 100.0).fillna(0.0).astype(np.float32)
     if "deliv_val_cr" not in df.columns:
         df["deliv_qty"], df["deliv_val_cr"] = np.float32(0.0), np.float32(0.0)
     df["date"] = pd.to_datetime(df["date"])
