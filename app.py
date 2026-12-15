@@ -1,3 +1,4 @@
+import os
 import json
 from pathlib import Path
 
@@ -634,7 +635,8 @@ def main():
 
     c_mkt, c_tf, c_vol, c_wt = st.columns([1.2, 1.1, 1.0, 1.2])
     with c_mkt:
-        market = st.selectbox("Market", ["India NSE", "US Market"], index=0)
+        market = os.environ.get("LOCKED_MARKET", "India NSE")
+        st.markdown(f"**Market:** {market}")
     with c_tf:
         tf = st.selectbox("Timeframe", ["Daily", "Weekly", "Monthly"], index=0)
     with c_vol:
