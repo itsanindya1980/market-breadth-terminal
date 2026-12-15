@@ -2,17 +2,17 @@
   "NSE": {
     "is_latest": true,
     "has_delivery": true,
-    "latest_data_date": "2026-12-14",
-    "latest_delivery_date": "2026-12-14",
-    "expected_date": "2026-12-14",
-    "message": "NSE price & delivery data up to date (2026-12-14).",
-    "checked_at_utc": "2026-12-15 04:04 UTC"
+    "latest_data_date": "2026-12-15",
+    "latest_delivery_date": "2026-12-15",
+    "expected_date": "2026-12-15",
+    "message": "NSE Official Exchange Data (Price, Volume & Delivery) updated for 2026-12-15. Next scheduled check: Today at 8:30 PM IST.",
+    "checked_at_utc": "2026-12-15 14:43 UTC"
   },
   "US": {
     "is_latest": true,
     "latest_data_date": "2026-12-14",
     "expected_date": "2026-12-14",
     "message": "US market data is up to date (2026-12-14).",
-    "checked_at_utc": "2026-12-15 04:04 UTC"
+    "checked_at_utc": "2026-12-15 14:43 UTC"
   }
 }
