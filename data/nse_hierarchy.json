@@ -5299,6 +5299,18 @@
       "TORNTPOWER",
       "VEDPOWER"
     ],
+    "Nifty Private Bank": [
+      "AXISBANK",
+      "BANDHANBNK",
+      "FEDERALBNK",
+      "HDFCBANK",
+      "ICICIBANK",
+      "IDFCFIRSTB",
+      "INDUSINDBK",
+      "KOTAKBANK",
+      "RBLBANK",
+      "YESBANK"
+    ],
     "Nifty PSU Bank": [
       "BANKBARODA",
       "BANKINDIA",
