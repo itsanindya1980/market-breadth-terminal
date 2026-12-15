@@ -382,7 +382,7 @@ def update_nse_daily_data(hierarchy, status_obj):
 
         cutoff = pd.Timestamp.now("UTC").tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
         combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
-        combined.to_parquet(parquet_path, index=False, compression="snappy")
+        combined.to_parquet(parquet_path, index=False, compression="zstd")
 
         latest_saved = combined["date"].max().strftime("%Y-%m-%d")
         deliv_days = combined.groupby("date")["deliv_val_cr"].sum()
@@ -676,7 +676,7 @@ def build_us_hierarchy_and_update(status_obj):
             combined = added_df
         cutoff = pd.Timestamp.now("UTC").tz_localize(None) - pd.Timedelta(days=int(365 * 5.5))
         combined = combined[combined["date"] >= cutoff].sort_values(["symbol", "date"])
-        combined.to_parquet(us_parquet_path, index=False, compression="snappy")
+        combined.to_parquet(us_parquet_path, index=False, compression="zstd")
         latest_saved = combined["date"].max().strftime("%Y-%m-%d")
 
     expected_dt, is_wknd, next_run_str = get_market_clock_info("US")
@@ -755,7 +755,7 @@ def update_official_indices(market):
     if frames:
         comb = pd.concat([existing] + frames, ignore_index=True) if not existing.empty else pd.concat(frames, ignore_index=True)
         comb = comb.drop_duplicates(subset=["date", "index_name"], keep="last").sort_values(["index_name", "date"])
-        comb.to_parquet(out_path, index=False, compression="snappy")
+        comb.to_parquet(out_path, index=False, compression="zstd")
         print(f"[{market}] Official index prices updated ({comb['index_name'].nunique()} indices, {len(comb)} rows).")
 
 if __name__ == "__main__":

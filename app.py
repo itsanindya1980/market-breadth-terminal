@@ -41,6 +41,8 @@ def load_market_data(market):
 
     cols = ["date", "symbol", "close", "volume", "traded_val_cr", "deliv_qty", "deliv_val_cr", "mcap_cr"] if market == "India NSE" else ["date", "symbol", "close", "volume", "traded_val_cr", "mcap_cr"]
     df = pd.read_parquet(p_file, columns=cols)
+    keep_d = sorted(df["date"].unique())[-520:]
+    df = df[df["date"].isin(keep_d)]
     if "deliv_val_cr" not in df.columns:
         df["deliv_qty"], df["deliv_val_cr"] = np.float32(0.0), np.float32(0.0)
     df["date"] = pd.to_datetime(df["date"])
