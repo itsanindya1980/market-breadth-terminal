@@ -614,6 +614,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     )
 
 def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw=None, use_official_idx=True, synth_wt_mode="Equal"):
+    p_px, p_nm = parent_px_for_chart, parent_name_for_chart
     st.divider()
     st.subheader("📈 Graphical Analysis (Price, Dual RS, RASI & Nested Volume/Delivery)")
 
@@ -655,8 +656,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
                     p_lbl = str(row_sub[p_col].dropna().iloc[0])
                     p_syms = active_df[active_df[p_col] == p_lbl]["symbol"].tolist()
                     if p_syms:
-                        parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(p_syms)], synth_wt_mode)
-                        parent_name_for_chart = p_lbl
+                        p_px = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(p_syms)], synth_wt_mode)
+                        p_nm = p_lbl
     else:
         final_chart_name = chart_target_name
         final_chart_syms = chart_target_syms
@@ -668,8 +669,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         title_name=final_chart_name,
         broad_bench_px=broad_bench_px,
         broad_bench_name=broad_bench_short_name,
-        parent_bench_px=parent_px_for_chart,
-        parent_bench_name=parent_name_for_chart,
+        parent_bench_px=p_px,
+        parent_bench_name=p_nm,
         tf=tf,
         vol_lookback=vol_lookback,
         m_trio=m_trio,
