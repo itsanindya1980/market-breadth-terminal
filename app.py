@@ -219,8 +219,9 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     grp_px = official_px_override if (official_px_override is not None and len(official_px_override) >= 5) else build_synthetic_index_series(sub, synth_wt_mode)
     m_broad, se_broad, _ = calc_rs_metrics(grp_px, broad_bench_px, m_trio, se_trio)
     m_parent, se_parent, _ = calc_rs_metrics(grp_px, parent_bench_px, m_trio, se_trio)
+    rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
     rs_s = piv_c.div(broad_bench_px.reindex(piv_c.index), axis=0)
-    se55_m = (((rs_s / rs_s.shift(55)) - 1.0) * 100.0 > 0).astype(float)
+    se55_m = (((rs_s / rs_s.shift(rs_p)) - 1.0) * 100.0 > 0).astype(float)
     rsi_m = (rsi_df > 50.0).astype(float)
     sm_m = {sp: (piv_c > piv_c.rolling(sp, min_periods=max(2, sp // 2)).mean()).astype(float) for sp in [20, 50, 100, 200]}
 
@@ -233,6 +234,10 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         ts_d[f"Tac {lbl} Chg"] = round(float(tac.iloc[-1] - tac.iloc[-2]), 1)
         ts_d[f"Str {lbl}%"] = round(float(st_.iloc[-1]), 1)
         ts_d[f"Str {lbl} Chg"] = round(float(st_.iloc[-1] - st_.iloc[-2]), 1)
+        for k_, m_ in [(f"RS{rs_p}>0%", se55_m), ("RSI>50 %", rsi_m)] + [(f"SMA {sp}%", sm_m[sp]) for sp in [20, 50, 100, 200]]:
+            sr = ((m_ * wm).sum(axis=1) / wt * 100.0).fillna(0.0)
+            ts_d[f"{k_}_{lbl}"] = round(float(sr.iloc[-1]), 1)
+            ts_d[f"{k_} Chg_{lbl}"] = round(float(sr.iloc[-1] - sr.iloc[-2]), 1)
     row = {
         "Stocks": n_stocks,
         "Adv/Dec": f"{adv_cnt}/{dec_cnt}",
@@ -360,9 +365,11 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         btot = bw.sum(axis=1).replace(0, np.nan)
         b_idx = px_series.iloc[-180:].index
         rs_stk = piv_c.div(broad_bench_px.reindex(piv_c.index), axis=0)
-        se55_stk = ((rs_stk / rs_stk.shift(55)) - 1.0) * 100.0
+        rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
+        rs_lbl = f"RS{rs_p}>0%"
+        se55_stk = ((rs_stk / rs_stk.shift(rs_p)) - 1.0) * 100.0
         rsi_stk = compute_rsi(piv_c, 14)
-        breadth_curves = {"RS55>0%": (((se55_stk > 0).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0), "RSI>50%": (((rsi_stk > 50).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0)}
+        breadth_curves = {rs_lbl: (((se55_stk > 0).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0), "RSI>50%": (((rsi_stk > 50).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0)}
         for sp in [20, 50, 100, 200]:
             sm = piv_c.rolling(sp, min_periods=max(2, sp // 2)).mean()
             breadth_curves[f"SMA{sp}%"] = (((piv_c > sm).astype(float) * bw).sum(axis=1) / btot * 100.0).reindex(b_idx).fillna(0.0)
@@ -424,11 +431,11 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             fig.add_hline(y=yv, line_dash="dot", line_color=clr, row=5, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=5, col=1)
         bc_d = locals().get("breadth_curves", {})
-    if all(k in bc_d for k in ("RSI>50%", "SMA20%", "RS55>0%")):
-        bc_d["Tactical (5P)"] = ((bc_d["RSI>50%"] + bc_d["SMA20%"] + bc_d["RS55>0%"]) / 3.0).ewm(span=5, adjust=False).mean()
+    if all(k in bc_d for k in ("RSI>50%", "SMA20%", rs_lbl)):
+        bc_d["Tactical (5P)"] = ((bc_d["RSI>50%"] + bc_d["SMA20%"] + bc_d[rs_lbl]) / 3.0).ewm(span=5, adjust=False).mean()
     if all(k in bc_d for k in ("SMA50%", "SMA100%", "SMA200%")):
         bc_d["Structural (10P)"] = ((bc_d["SMA50%"] + bc_d["SMA100%"] + bc_d["SMA200%"]) / 3.0).ewm(span=10, adjust=False).mean()
-    b_pal = {"Tactical (5P)": ("#2563eb", "solid", 1.9), "Structural (10P)": ("#0f172a", "solid", 1.9), "RS55>0%": ("#7c3aed", "solid", 1.1), "RSI>50%": ("#475569", "solid", 1.1), "SMA20%": ("#16a34a", "solid", 1.1), "SMA50%": ("#0284c7", "solid", 1.1), "SMA100%": ("#f97316", "solid", 1.1), "SMA200%": ("#dc2626", "solid", 1.1)}
+    b_pal = {"Tactical (5P)": ("#2563eb", "solid", 1.9), "Structural (10P)": ("#0f172a", "solid", 1.9), rs_lbl: ("#7c3aed", "solid", 1.1), "RSI>50%": ("#475569", "solid", 1.1), "SMA20%": ("#16a34a", "solid", 1.1), "SMA50%": ("#0284c7", "solid", 1.1), "SMA100%": ("#f97316", "solid", 1.1), "SMA200%": ("#dc2626", "solid", 1.1)}
     for bk in (selected_breadth_curves or ["Tactical (5P)", "Structural (10P)"]):
         if bk in bc_d and bk in b_pal:
             fig.add_trace(go.Scatter(x=bc_d[bk].index, y=bc_d[bk].values, name=bk, line=dict(color=b_pal[bk][0], width=b_pal[bk][2], dash=b_pal[bk][1])), row=6, col=1)
@@ -540,11 +547,15 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         st.session_state["breadth_mode_choice"] = "% Stocks"
     bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
-    for d_c, s_c in [("Tactical %", f"Tac {bm_k}%"), ("Tac Chg", f"Tac {bm_k} Chg"), ("Structural %", f"Str {bm_k}%"), ("Str Chg", f"Str {bm_k} Chg")]:
+    rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
+    t3_pairs = [("Tactical %", f"Tac {bm_k}%"), ("Tac Chg", f"Tac {bm_k} Chg"), ("Structural %", f"Str {bm_k}%"), ("Str Chg", f"Str {bm_k} Chg")]
+    for b_ in [f"RS{rs_p}>0%", "RSI>50 %", "SMA 20%", "SMA 50%", "SMA 100%", "SMA 200%"]:
+        t3_pairs += [(b_, f"{b_}_{bm_k}"), (f"{b_} Chg", f"{b_} Chg_{bm_k}")]
+    for d_c, s_c in t3_pairs:
         if s_c in res_df.columns:
             res_df[d_c] = res_df[s_c]
     sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
-    pct_cols = ["Tactical %", "Structural %", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
+    pct_cols = ["Tactical %", "Structural %", f"RS{rs_p}>0%", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
     signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
 
     t1, t2, t3, t4 = st.tabs([
@@ -569,7 +580,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         st.download_button("📥 Export Dual RS Matrix (CSV)", df_t2.to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf}.csv", "text/csv", key="dl_tab2")
 
     with t3:
-        tech_cols = ["Name", "Stocks", "RASI", "Tactical %", "Tac Chg", "Structural %", "Str Chg", "RSI>50 %"] + sma_cols
+        tech_cols = ["Name", "Stocks", "RASI", "RASI Chg", "Tactical %", "Tac Chg", "Structural %", "Str Chg", f"RS{rs_p}>0%", f"RS{rs_p}>0% Chg", "RSI>50 %", "RSI>50 % Chg", "SMA 20%", "SMA 20% Chg", "SMA 50%", "SMA 50% Chg", "SMA 100%", "SMA 100% Chg", "SMA 200%", "SMA 200% Chg"]
         df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Technical Breadth (CSV)", res_df[[c for c in tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf}.csv", "text/csv", key="dl_tab3")
@@ -609,7 +620,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         st.session_state["pane6_breadth_radio"] = st.session_state.get("breadth_mode_choice", "% Stocks")
         breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], key="pane6_breadth_radio", on_change=lambda: st.session_state.update(breadth_mode_choice=st.session_state["pane6_breadth_radio"]), horizontal=True)
         breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
-        b_opts = ["Tactical (5P)", "Structural (10P)", "RS55>0%", "RSI>50%", "SMA20%", "SMA50%", "SMA100%", "SMA200%"]
+        rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
+        b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%", "SMA20%", "SMA50%", "SMA100%", "SMA200%"]
         sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
 
     if picked_stock != "None (Use Group Above)":
