@@ -569,7 +569,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     ])
 
     with t1:
-        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", "Tactical %", "Tac Chg", "Structural %", "Str Chg", f"Broad M-{m_mid}", f"Broad M-{m_mid} Chg", f"Peer M-{m_mid}", f"Peer M-{m_mid} Chg", f"Broad SE-{se_long}", f"Broad SE-{se_long} Chg", f"Peer SE-{se_long}", f"Peer SE-{se_long} Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
+        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", "Tactical %", "Tac Chg", "Structural %", "Str Chg", f"Broad M-{m_mid}", f"Broad M-{m_mid} Chg", f"Peer M-{m_mid}", f"Peer M-{m_mid} Chg", f"Broad SE-{rs_p}", f"Broad SE-{rs_p} Chg", f"Peer SE-{rs_p}", f"Peer SE-{rs_p} Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
         df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Master Scorecard (CSV)", res_df[[c for c in cols_t1 + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
