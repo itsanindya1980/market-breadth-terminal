@@ -412,11 +412,11 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     rs_sets = selected_rs_sets if selected_rs_sets is not None else ["Broad RS", "Parent RS"]
     if any(x in rs_sets for x in ("Broad RS", "Parent RS")):
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
-    for lbl, frs, clr, dsh, ok in [("Broad", full_rs_broad, "#16a34a", "solid", "Broad RS" in rs_sets and not raw_rs_broad.empty), ("Parent", full_rs_parent, "#be185d", "dot", "Parent RS" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name)]:
+    for lbl, frs, clr, dsh, ok in [("Broad", full_rs_broad, "#16a34a", "solid", "Broad RS" in rs_sets and not raw_rs_broad.empty), ("Parent", full_rs_parent, "#be185d", "solid", "Parent RS" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name)]:
         if ok:
             ms_ = {mp: ((frs / frs.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
-            for w_lbl, ps_, wd in [("Tactical RS", [5, 13, 26], 1.3), ("Structural RS", [50, 100, 200], 2.1)]:
-                wv_ = (sum(ms_[x] for x in ps_) / 3.0).reindex(px_series.index)
+            for w_lbl, ps_, sm_p, wd in [("Tactical RS", [5, 13, 26], 5, 1.3), ("Structural RS", [50, 100, 200], 10, 2.1)]:
+                wv_ = (sum(ms_[x] for x in ps_) / 3.0).ewm(span=sm_p, adjust=False).mean().reindex(px_series.index)
                 fig.add_trace(go.Scatter(x=wv_.index, y=wv_.values, name=f"{lbl} {w_lbl}", line=dict(color=clr, width=wd, dash=dsh)), row=3, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_broad.empty:
         base_rs = float(raw_rs_broad.iloc[0])
