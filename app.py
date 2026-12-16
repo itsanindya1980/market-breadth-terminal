@@ -235,7 +235,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         ts_d[f"Tac {lbl} Chg"] = round(float(tac.iloc[-1] - tac.iloc[-2]), 1)
         ts_d[f"Str {lbl}%"] = round(float(st_.iloc[-1]), 1)
         ts_d[f"Str {lbl} Chg"] = round(float(st_.iloc[-1] - st_.iloc[-2]), 1)
-        for k_, m_ in [(f"RS{rs_p}>0%", se55_m), ("RSI>50 %", rsi_m)] + [(f"SMA {sp}%", sm_m[sp]) for sp in [20, 50, 100, 200]]:
+        for k_, m_ in [(f"RS{rs_p}>0%", se55_m), ("RSI>50 %", rsi_m)] + [(f"SMA {sp}%", sm_m[sp]) for sp in sm_ps]:
             sr = ((m_ * wm).sum(axis=1) / wt * 100.0).fillna(0.0)
             ts_d[f"{k_}_{lbl}"] = round(float(sr.iloc[-1]), 1)
             ts_d[f"{k_} Chg_{lbl}"] = round(float(sr.iloc[-1] - sr.iloc[-2]), 1)
