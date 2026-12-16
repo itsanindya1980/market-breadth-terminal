@@ -640,7 +640,9 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
             sel_rs_sets = st.multiselect("Pane 3 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs"], default=["Broad RS", "Parent RS"])
         if st.form_submit_button("🔄 Update Chart", use_container_width=True):
-            st.session_state["breadth_mode_choice"] = breadth_plot_choice
+            if st.session_state.get("breadth_mode_choice") != breadth_plot_choice:
+                st.session_state["breadth_mode_choice"] = breadth_plot_choice
+                st.rerun()
 
     if picked_stock != "None (Use Group Above)":
         final_chart_name = picked_stock
