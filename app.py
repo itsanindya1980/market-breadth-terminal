@@ -414,9 +414,10 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
     for lbl, frs, clr, dsh, ok in [("Broad", full_rs_broad, "#16a34a", "solid", "Broad RS" in rs_sets and not raw_rs_broad.empty), ("Parent", full_rs_parent, "#be185d", "dot", "Parent RS" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name)]:
         if ok:
-            for mp, sp, wd in zip(m_trio, [3, 5, 8], [1.0, 1.6, 2.3]):
-                mv_ = (((frs / frs.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0).ewm(span=sp, adjust=False).mean().reindex(px_series.index)
-                fig.add_trace(go.Scatter(x=mv_.index, y=mv_.values, name=f"{lbl} M-{mp}", line=dict(color=clr, width=wd, dash=dsh)), row=3, col=1)
+            ms_ = {mp: ((frs / frs.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
+            for w_lbl, ps_, wd in [("Tactical RS", [5, 13, 26], 1.3), ("Structural RS", [50, 100, 200], 2.1)]:
+                wv_ = (sum(ms_[x] for x in ps_) / 3.0).reindex(px_series.index)
+                fig.add_trace(go.Scatter(x=wv_.index, y=wv_.values, name=f"{lbl} {w_lbl}", line=dict(color=clr, width=wd, dash=dsh)), row=3, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_broad.empty:
         base_rs = float(raw_rs_broad.iloc[0])
         rs_norm = (raw_rs_broad / base_rs) * 100.0
