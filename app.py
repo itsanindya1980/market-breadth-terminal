@@ -424,6 +424,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for mp, mc in zip(m_trio, ["#f59e0b", "#9333ea", "#2563eb"]):
             mv = ((full_rs_broad.ewm(span=mp, adjust=False).mean() / base_rs) * 100.0).reindex(rs_norm.index)
             fig.add_trace(go.Scatter(x=mv.index, y=mv.values, name=f"RS EMA-{mp}", line=dict(color=mc, width=1.25, dash="dot")), row=3, col=1, secondary_y=True)
+    if not raw_rs_broad.empty:
         for sp, sc in zip(se_trio, ["#0284c7", "#16a34a", "#be185d"]):
             sv = (((full_rs_broad / full_rs_broad.shift(sp)) - 1.0) * 100.0).reindex(px_series.index)
             se_series_dict[sp] = sv
