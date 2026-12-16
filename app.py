@@ -434,9 +434,9 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=5, col=1)
         bc_d = locals().get("breadth_curves", {})
     if all(k in bc_d for k in ("RSI>50%", f"SMA{sm_ps[0]}%", rs_lbl)):
-        bc_d["Tactical (5P)"] = ((bc_d["RSI>50%"] + bc_d["SMA20%"] + bc_d[rs_lbl]) / 3.0).ewm(span=5, adjust=False).mean()
+        bc_d["Tactical (5P)"] = ((bc_d["RSI>50%"] + bc_d[f"SMA{sm_ps[0]}%"] + bc_d[rs_lbl]) / 3.0).ewm(span=5, adjust=False).mean()
     if all(k in bc_d for k in (f"SMA{sm_ps[1]}%", f"SMA{sm_ps[2]}%", f"SMA{sm_ps[3]}%")):
-        bc_d["Structural (10P)"] = ((bc_d["SMA50%"] + bc_d["SMA100%"] + bc_d["SMA200%"]) / 3.0).ewm(span=10, adjust=False).mean()
+        bc_d["Structural (10P)"] = ((bc_d[f"SMA{sm_ps[1]}%"] + bc_d[f"SMA{sm_ps[2]}%"] + bc_d[f"SMA{sm_ps[3]}%"]) / 3.0).ewm(span=10, adjust=False).mean()
     b_pal = {"Tactical (5P)": ("#2563eb", "solid", 1.9), "Structural (10P)": ("#0f172a", "solid", 1.9), rs_lbl: ("#7c3aed", "solid", 1.1), "RSI>50%": ("#475569", "solid", 1.1), f"SMA{sm_ps[0]}%": ("#16a34a", "solid", 1.1), f"SMA{sm_ps[1]}%": ("#0284c7", "solid", 1.1), f"SMA{sm_ps[2]}%": ("#f97316", "solid", 1.1), f"SMA{sm_ps[3]}%": ("#dc2626", "solid", 1.1)}
     for bk in (selected_breadth_curves or ["Tactical (5P)", "Structural (10P)"]):
         if bk in bc_d and bk in b_pal:
