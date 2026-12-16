@@ -619,26 +619,28 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
     st.divider()
     st.subheader("📈 Graphical Analysis (Price, Dual RS, RASI & Nested Volume/Delivery)")
 
-    g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
-    with g1:
-        table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
-        picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
-    with g2:
-        all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
-        picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
-    with g3:
-        selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
-        rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
-        selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
-        show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
-        st.session_state["pane6_breadth_radio"] = st.session_state.get("breadth_mode_choice", "% Stocks")
-        breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], key="pane6_breadth_radio", on_change=lambda: st.session_state.update(breadth_mode_choice=st.session_state["pane6_breadth_radio"]), horizontal=True)
-        breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
-        rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
-        sm_lbls = [f"SMA{x}%" for x in ([12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200])]
-        b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%"] + sm_lbls
-        sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
-        sel_rs_sets = st.multiselect("Pane 3 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs"], default=["Broad RS", "Parent RS"])
+    with st.form("chart_controls_form"):
+        g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
+        with g1:
+            table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
+            picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
+        with g2:
+            all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
+            picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
+        with g3:
+            selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
+            rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
+            selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
+            show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
+            breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], index=0 if st.session_state.get("breadth_mode_choice", "% Stocks") == "% Stocks" else 1, horizontal=True)
+            breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
+            rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
+            sm_lbls = [f"SMA{x}%" for x in ([12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200])]
+            b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%"] + sm_lbls
+            sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
+            sel_rs_sets = st.multiselect("Pane 3 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs"], default=["Broad RS", "Parent RS"])
+        if st.form_submit_button("🔄 Update Chart", use_container_width=True):
+            st.session_state["breadth_mode_choice"] = breadth_plot_choice
 
     if picked_stock != "None (Use Group Above)":
         final_chart_name = picked_stock
@@ -726,36 +728,38 @@ def main():
     meta_df = meta_df.reset_index()
 
     with st.expander("⚙️ Relative Strength (RS) & Benchmark Settings", expanded=False):
-        r1, r2 = st.columns([1.5, 1.0])
-        default_bench = "Nifty 500" if is_nse else "S&P 500"
-        all_bench_options = [f"[Index] {k}" for k in indices_map.keys()]
-        for tier_col, prefix in [("macro_sector", "[Macro]"), ("sector", "[Sector]"), ("industry", "[Industry]"), ("basic_industry", "[Basic Ind]")]:
-            if tier_col in meta_df.columns:
-                for val in sorted(meta_df[tier_col].dropna().unique()):
-                    all_bench_options.append(f"{prefix} {val}")
+        with st.form("rs_bench_form"):
+            r1, r2 = st.columns([1.5, 1.0])
+            default_bench = "Nifty 500" if is_nse else "S&P 500"
+            all_bench_options = [f"[Index] {k}" for k in indices_map.keys()]
+            for tier_col, prefix in [("macro_sector", "[Macro]"), ("sector", "[Sector]"), ("industry", "[Industry]"), ("basic_industry", "[Basic Ind]")]:
+                if tier_col in meta_df.columns:
+                    for val in sorted(meta_df[tier_col].dropna().unique()):
+                        all_bench_options.append(f"{prefix} {val}")
 
-        def_idx = next((i for i, x in enumerate(all_bench_options) if default_bench in x), 0)
-        with r1:
-            custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
-        with r2:
-            synth_wt_choice = st.selectbox("Index & Group Weighting", ["Equal-Weighted (Default)", "MCap-Weighted (Official NSE + MCap Groups)"], index=0)
-            synth_wt_mode = "MCap" if synth_wt_choice.startswith("MCap") else "Equal"
-            use_official_idx = (synth_wt_mode == "MCap")
-            auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
+            def_idx = next((i for i, x in enumerate(all_bench_options) if default_bench in x), 0)
+            with r1:
+                custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
+            with r2:
+                synth_wt_choice = st.selectbox("Index & Group Weighting", ["Equal-Weighted (Default)", "MCap-Weighted (Official NSE + MCap Groups)"], index=0)
+                synth_wt_mode = "MCap" if synth_wt_choice.startswith("MCap") else "Equal"
+                use_official_idx = (synth_wt_mode == "MCap")
+                auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
 
-        st.markdown("**Mansfield RS Baselines (EMA):**")
-        m_c1, m_c2, m_c3 = st.columns(3)
-        m_opts = [5, 13, 26, 50, 100, 200]
-        m_short = m_c1.selectbox("Mansfield Short", m_opts, index=1)
-        m_mid = m_c2.selectbox("Mansfield Mid", m_opts, index=3)
-        m_long = m_c3.selectbox("Mansfield Long", m_opts, index=5)
+            st.markdown("**Mansfield RS Baselines (EMA):**")
+            m_c1, m_c2, m_c3 = st.columns(3)
+            m_opts = [5, 13, 26, 50, 100, 200]
+            m_short = m_c1.selectbox("Mansfield Short", m_opts, index=1)
+            m_mid = m_c2.selectbox("Mansfield Mid", m_opts, index=3)
+            m_long = m_c3.selectbox("Mansfield Long", m_opts, index=5)
 
-        st.markdown("**StockEdge RS Periods (Lookback):**")
-        s_c1, s_c2, s_c3 = st.columns(3)
-        se_opts = [5, 13, 21, 34, 55, 89, 123]
-        se_short = s_c1.selectbox("StockEdge Short", se_opts, index=1)
-        se_mid = s_c2.selectbox("StockEdge Mid", se_opts, index=2)
-        se_long = s_c3.selectbox("StockEdge Long", se_opts, index=4)
+            st.markdown("**StockEdge RS Periods (Lookback):**")
+            s_c1, s_c2, s_c3 = st.columns(3)
+            se_opts = [5, 13, 21, 34, 55, 89, 123]
+            se_short = s_c1.selectbox("StockEdge Short", se_opts, index=1)
+            se_mid = s_c2.selectbox("StockEdge Mid", se_opts, index=2)
+            se_long = s_c3.selectbox("StockEdge Long", se_opts, index=4)
+            st.form_submit_button("✅ Apply RS & Benchmark Settings", use_container_width=True)
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
