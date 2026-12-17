@@ -665,8 +665,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         else:
             row_sub = active_df[active_df[group_col] == row_name]
             final_chart_syms = row_sub["symbol"].tolist()
-            if view_mode == "All Basic Industries" and not row_sub.empty:
-                p_col = locals().get("peer_col", "industry")
+            if not row_sub.empty:
+                p_col = locals().get("peer_col") if view_mode == "All Basic Industries" else {"basic_industry": "industry", "industry": "sector", "sector": "macro_sector"}.get(group_col, "")
                 if p_col in row_sub.columns and not row_sub[p_col].dropna().empty:
                     p_lbl = str(row_sub[p_col].dropna().iloc[0])
                     p_syms = active_df[active_df[p_col] == p_lbl]["symbol"].tolist()
@@ -902,8 +902,9 @@ def main():
 
         chart_target_name = parent_label
         chart_target_syms = parent_syms
-        parent_px_for_chart = parent_px
-        parent_name_for_chart = parent_name
+        _gp_df, _gp_nm = (sub_m3, sel_ind) if sel_basic != "All Basic Industries" and sel_ind != "All Industries" else ((sub_m2, sel_sec) if sel_ind != "All Industries" else ((sub_m1, sel_macro) if sel_sec != "All Sectors" else (scoped_meta, broad_bench_short_name)))
+        parent_name_for_chart = _gp_nm if (auto_parent and _gp_nm != "All Macro Sectors") else broad_bench_short_name
+        parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(_gp_df["symbol"])], synth_wt_mode) if parent_name_for_chart != broad_bench_short_name else broad_bench_px
 
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf)
     render_chart_selector_section(
