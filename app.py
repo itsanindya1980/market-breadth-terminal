@@ -422,7 +422,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_broad.empty:
         base_rs = float(raw_rs_broad.iloc[0])
         rs_norm = (raw_rs_broad / base_rs) * 100.0
-        fig.add_trace(go.Scatter(x=rs_norm.index, y=rs_norm.values, name=f"RS vs {broad_bench_name}", line=dict(color="#16a34a", width=2.2)), row=3, col=1, secondary_y=True)
+        fig.add_trace(go.Scatter(x=rs_norm.index, y=rs_norm.values, name=f"RS vs {broad_bench_name}", line=dict(color="#0f172a", width=2.0)), row=3, col=1, secondary_y=True)
         for mp, mc in zip(m_trio, ["#f59e0b", "#9333ea", "#2563eb"]):
             mv = ((full_rs_broad.ewm(span=mp, adjust=False).mean() / base_rs) * 100.0).reindex(rs_norm.index)
             fig.add_trace(go.Scatter(x=mv.index, y=mv.values, name=f"RS EMA-{mp}", line=dict(color=mc, width=1.25, dash="dot")), row=3, col=1, secondary_y=True)
@@ -443,7 +443,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=4, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
-        fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#dc2626", width=1.6, dash="dash")), row=3, col=1, secondary_y=True)
+        fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#ea580c", width=1.8)), row=3, col=1, secondary_y=True)
     if not is_single_stock:
         pal = {"Equal": "#2563eb", "MCap": "#d97706", "Volume": "#9333ea", "Delivery": "#059669"}
         for k in (selected_rasi_modes or ["Equal"]):
