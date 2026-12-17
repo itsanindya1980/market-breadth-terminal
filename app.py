@@ -720,15 +720,18 @@ def main():
         market = os.environ.get("LOCKED_MARKET", "India NSE")
         st.markdown(f"**Market:** {market}")
         st.link_button("🇺🇸 Open US Market Terminal" if market == "India NSE" else "🇮🇳 Open India NSE Terminal", "https://us-market-breadth-terminal.streamlit.app" if market == "India NSE" else "https://market-breadth-terminal-7zkvzekxsk3jsm9zxeapcj.streamlit.app")
-    with c_tf:
-        tf = st.selectbox("Timeframe", ["Daily", "Weekly", "Monthly"], index=0)
-    with c_vol:
-        vol_lookback = st.selectbox("Vol/Del Lookback", [5, 20], index=0)
-    with c_wt:
-        is_nse = market == "India NSE"
-        rasi_opts = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
-        rasi_weight = st.selectbox("RASI Weighting", rasi_opts, index=0)
+    with st.form("top_controls_form"):
+        c_tf, c_vol, c_wt = st.columns(3)
+        with c_tf:
+            tf = st.selectbox("Timeframe", ["Daily", "Weekly", "Monthly"], index=0)
+        with c_vol:
+            vol_lookback = st.selectbox("Vol/Del Lookback", [5, 20], index=0)
+        with c_wt:
+            is_nse = market == "India NSE"
+            rasi_opts = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
+            rasi_weight = st.selectbox("RASI Weighting", rasi_opts, index=0)
 
+        st.form_submit_button("Apply Settings")
     status_all = load_status()
     mkt_key = "NSE" if is_nse else "US"
     mkt_status = status_all.get(mkt_key, {})
