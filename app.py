@@ -743,7 +743,7 @@ def main():
         st.markdown(f"**Market:** {market}")
         st.link_button("🇺🇸 Open US Market Terminal" if market == "India NSE" else "🇮🇳 Open India NSE Terminal", "https://us-market-breadth-terminal.streamlit.app" if market == "India NSE" else "https://market-breadth-terminal-7zkvzekxsk3jsm9zxeapcj.streamlit.app")
     with st.form("top_controls_form"):
-        c_tf, c_vol, c_wt = st.columns(3)
+        c_tf, c_vol, c_wt, c_dt = st.columns(4)
         with c_tf:
             tf = st.selectbox("Timeframe", ["Daily", "Weekly", "Monthly"], index=0)
         with c_vol:
@@ -752,6 +752,8 @@ def main():
             is_nse = market == "India NSE"
             rasi_opts = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
             rasi_weight = st.selectbox("RASI Weighting", rasi_opts, index=0)
+        with c_dt:
+            as_of_date = st.date_input("As-Of Date", value=None, help="Blank = latest date; pick a past date for historical snapshot")
 
         st.form_submit_button("Apply Settings")
     status_all = load_status()
@@ -768,6 +770,15 @@ def main():
         st.error(f"No dataset found for {market} yet. Run the GitHub Actions workflow first.")
         return
 
+    if as_of_date is not None:
+        _cut = pd.Timestamp(as_of_date)
+        df_raw = df_raw[df_raw["date"] <= _cut]
+        if idx_raw is not None and not idx_raw.empty and "date" in idx_raw.columns:
+            idx_raw = idx_raw[idx_raw["date"] <= _cut]
+        if df_raw.empty:
+            st.warning(f"No trading data on or before {as_of_date}. Pick a later date.")
+            return
+        st.info(f"📅 Historical Snapshot Mode — Showing data as of **{df_raw['date'].max().strftime('%Y-%m-%d')}** (clear As-Of Date to return to latest)")
     df_tf = resample_stock_df(df_raw, tf)
     indices_map = hier.get("indices", {})
     stocks_meta = hier.get("stocks", {})
