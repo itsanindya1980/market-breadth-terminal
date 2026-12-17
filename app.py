@@ -579,6 +579,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     if "breadth_mode_choice" not in st.session_state:
         st.session_state["breadth_mode_choice"] = "% Stocks"
     bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
+    export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if all_tf_fn else False
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
     rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
     t3_pairs = [("Brd Tac %", f"Tac {bm_k}%"), ("Brd Tac Chg", f"Tac {bm_k} Chg"), ("Brd Str %", f"Str {bm_k}%"), ("Brd Str Chg", f"Str {bm_k} Chg")]
@@ -592,6 +593,27 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     pct_cols = ["Brd Tac %", "Brd Str %", f"RS{rs_p}>0%", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
     signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
 
+    exp_df = res_df.copy()
+    tf_tag = tf
+    if export_all_tf and all_tf_fn:
+        frames = []
+        for _t in ("Daily", "Weekly", "Monthly"):
+            _r = all_tf_fn(_t)
+            if _r:
+                _d = pd.DataFrame(_r).sort_values("RASI", ascending=False)
+                _d.insert(1, "Timeframe", _t)
+                _rp = 21 if _t == "Weekly" else (13 if _t == "Monthly" else 55)
+                _sp = [12, 24, 36, 60] if _t == "Monthly" else [20, 50, 100, 200]
+                _pr = [("Brd Tac %",f"Tac {bm_k}%"),("Brd Tac Chg",f"Tac {bm_k} Chg"),("Brd Str %",f"Str {bm_k}%"),("Brd Str Chg",f"Str {bm_k} Chg")]
+                for _b in [f"RS{_rp}>0%", "RSI>50 %"] + [f"SMA {_s}%" for _s in _sp]:
+                    _pr += [(_b, f"{_b}_{bm_k}"), (f"{_b} Chg", f"{_b} Chg_{bm_k}")]
+                for _dc, _sc in _pr:
+                    if _sc in _d.columns: _d[_dc] = _d[_sc]
+                frames.append(_d)
+        if frames:
+            exp_df = pd.concat(frames, ignore_index=True)
+            tf_tag = "all_timeframes"
+    _ec = lambda cols: (["Name","Timeframe"] + [c for c in cols if c != "Name"]) if "Timeframe" in exp_df.columns else cols
     t1, t2, t3, t4 = st.tabs([
         "1️⃣ Master Scorecard",
         "2️⃣ Dual RS Matrix (Mansfield & StockEdge)",
@@ -603,7 +625,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", "Broad M-Tac", "Broad M-Tac Chg", "Broad M-Str", "Broad M-Str Chg", "Broad SE-Tac", "Broad SE-Tac Chg", "Broad SE-Str", "Broad SE-Str Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
         df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Master Scorecard (CSV)", res_df[[c for c in cols_t1 + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
+        st.download_button("📥 Export Master Scorecard (CSV)", exp_df[[c for c in _ec(cols_t1 + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"]) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf_tag}.csv", "text/csv", key="dl_tab1")
 
     with t2:
         rs_cols = ["Name", "Stocks"] + [f"{p}-{l}{c}" for p in ("Broad M","Peer M","Broad SE","Peer SE") for l in ("Tac","Str") for c in (""," Chg")]
@@ -611,13 +633,13 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
             rs_cols.extend([f"Broad M-{mp}", f"Peer M-{mp}", f"Broad SE-{sep}", f"Peer SE-{sep}"])
         df_t2 = res_df[[c for c in rs_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t2, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Dual RS Matrix (CSV)", df_t2.to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf}.csv", "text/csv", key="dl_tab2")
+        st.download_button("📥 Export Dual RS Matrix (CSV)", exp_df[[c for c in _ec(rs_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf_tag}.csv", "text/csv", key="dl_tab2")
 
     with t3:
         tech_cols = ["Name", "Stocks", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", f"RS{rs_p}>0%", f"RS{rs_p}>0% Chg", "RSI>50 %", "RSI>50 % Chg", ] + [x for sp in sm_ps for x in (f"SMA {sp}%", f"SMA {sp}% Chg")]
-        df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
+        df_t3 = exp_df[[c for c in _ec(tech_cols) if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Technical Breadth (CSV)", res_df[[c for c in tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf}.csv", "text/csv", key="dl_tab3")
+        st.download_button("📥 Export Technical Breadth (CSV)", res_df[[c for c in tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf_tag}.csv", "text/csv", key="dl_tab3")
 
     with t4:
         vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
@@ -625,12 +647,12 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
             vol_cols.extend(["Deliv Val", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
         df_t4 = res_df[[c for c in vol_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t4, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Volume & Delivery (CSV)", df_t4.to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf}.csv", "text/csv", key="dl_tab4")
+        st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
-        data=res_df.to_csv(index=False).encode("utf-8"),
-        file_name=f"full_breadth_report_{tf}.csv",
+        data=exp_df.to_csv(index=False).encode("utf-8"),
+        file_name=f"full_breadth_report_{tf_tag}.csv",
         mime="text/csv",
         key="dl_all_combined",
     )
@@ -920,6 +942,29 @@ def main():
         parent_name_for_chart = _gp_nm if (auto_parent and _gp_nm != "All Macro Sectors") else broad_bench_short_name
         parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(_gp_df["symbol"])], synth_wt_mode) if parent_name_for_chart != broad_bench_short_name else broad_bench_px
 
+    def build_rows_for_tf(_tf):
+        if _tf == tf: return rows_data
+        _dft = resample_stock_df(df_raw, _tf)
+        _bpx = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, _dft, idx_raw, _tf, use_official_idx, synth_wt_mode)
+        out = []
+        if view_mode == "All Indices Overview":
+            for nm, syms in sorted(indices_map.items()):
+                ov = get_stitched_index_series(idx_raw, nm, _tf, _dft, syms, "MCap")[0] if use_official_idx else None
+                sn = evaluate_group_snapshot(_dft, syms, _bpx, _bpx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, ov)
+                if sn: out.append({"Name": nm, **sn})
+        elif view_mode == "All Basic Industries":
+            pc = {k: build_synthetic_index_series(_dft[_dft["symbol"].isin(sy)], synth_wt_mode) for k, sy in peer_groups.items()}
+            for nm, gdf in scoped_meta.groupby("basic_industry"):
+                pg = gdf[peer_col].dropna().iloc[0] if not gdf[peer_col].dropna().empty else None
+                ppx = pc.get(pg, _bpx) if auto_parent and pg else _bpx
+                sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode)
+                if sn: out.append({"Name": nm, **sn})
+        else:
+            ppx = build_synthetic_index_series(_dft[_dft["symbol"].isin(parent_syms)], synth_wt_mode) if parent_name != broad_bench_short_name else _bpx
+            for nm, gdf in active_df.groupby(group_col):
+                sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode)
+                if sn: out.append({"Name": nm, **sn})
+        return out
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
