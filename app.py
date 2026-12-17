@@ -426,7 +426,15 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for mp, mc in zip(m_trio, ["#f59e0b", "#9333ea", "#2563eb"]):
             mv = ((full_rs_broad.ewm(span=mp, adjust=False).mean() / base_rs) * 100.0).reindex(rs_norm.index)
             fig.add_trace(go.Scatter(x=mv.index, y=mv.values, name=f"RS EMA-{mp}", line=dict(color=mc, width=1.25, dash="dot")), row=3, col=1, secondary_y=True)
-    if not raw_rs_broad.empty:
+    def _se_smooth(frs):
+        se = lambda n: ((frs / frs.shift(n)) - 1.0) * 100.0
+        return (sum(se(n) for n in (5,13,21))/3.0).ewm(span=5,adjust=False).mean().reindex(px_series.index), (sum(se(n) for n in (34,55,89))/3.0).ewm(span=10,adjust=False).mean().reindex(px_series.index)
+    for on, frs, lbl, clr in [("Broad RS",full_rs_broad,"Broad","#16a34a"),("Parent RS",full_rs_parent,"Parent","#be185d")]:
+        if on in rs_sets and not frs.empty and (on=="Broad RS" or parent_bench_name!=broad_bench_name):
+            tac, st = _se_smooth(frs)
+            fig.add_trace(go.Scatter(x=tac.index,y=tac.values,name=f"{lbl} Tac SE",line=dict(color=clr,width=1.3)),row=4,col=1)
+            fig.add_trace(go.Scatter(x=st.index,y=st.values,name=f"{lbl} Str SE",line=dict(color=clr,width=2.1)),row=4,col=1)
+    if "Individual SE (13/21/55)" in rs_sets and not raw_rs_broad.empty:
         for sp, sc in zip(se_trio, ["#0284c7", "#16a34a", "#be185d"]):
             sv = (((full_rs_broad / full_rs_broad.shift(sp)) - 1.0) * 100.0).reindex(px_series.index)
             se_series_dict[sp] = sv
@@ -639,7 +647,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             sm_lbls = [f"SMA{x}%" for x in ([12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200])]
             b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%"] + sm_lbls
             sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
-            sel_rs_sets = st.multiselect("Pane 3 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs"], default=["Broad RS", "Parent RS"])
+            sel_rs_sets = st.multiselect("Pane 3 & 4 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs", "Individual SE (13/21/55)"], default=["Broad RS", "Parent RS"])
         if st.form_submit_button("🔄 Update Chart", use_container_width=True):
             if st.session_state.get("breadth_mode_choice") != breadth_plot_choice:
                 st.session_state["breadth_mode_choice"] = breadth_plot_choice
