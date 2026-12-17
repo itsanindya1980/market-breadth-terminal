@@ -142,7 +142,7 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
         val = ((raw_rs / raw_rs.shift(p)) - 1.0) * 100.0 if len(raw_rs) > p else pd.Series(0.0, index=raw_rs.index)
         se_res[p] = float(val.iloc[-1]) if pd.notna(val.iloc[-1]) else 0.0
         se_res[f"{p}_chg"] = float(val.iloc[-1] - val.iloc[-2]) if len(val) >= 2 and pd.notna(val.iloc[-2]) else 0.0
-    for d, fn, tp, sp in [(m_res, lambda n: (raw_rs/raw_rs.rolling(n).mean()-1)*100, (5,13,26), (50,100,200)), (se_res, lambda n: (raw_rs/raw_rs.shift(n)-1)*100, (5,13,21), (34,55,89))]:
+    for d, fn, tp, sp in [(m_res, lambda n: (raw_rs/raw_rs.ewm(span=n,adjust=False).mean()-1)*100, (5,13,26), (50,100,200)), (se_res, lambda n: (raw_rs/raw_rs.shift(n)-1)*100, (5,13,21), (34,55,89))]:
         for k, ns, em in [("tac", tp, 5), ("str", sp, 10)]:
             sr = (sum(fn(n) for n in ns)/3.0).ewm(span=em, adjust=False).mean()
             d[k] = float(sr.iloc[-1]) if pd.notna(sr.iloc[-1]) else 0.0
