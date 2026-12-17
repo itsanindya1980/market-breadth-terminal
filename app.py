@@ -476,6 +476,8 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     )
     fig.update_xaxes(showgrid=True, gridcolor="#e2e8f0", linecolor="#cbd5e1", tickfont=dict(color="#0f172a"))
     fig.update_yaxes(showgrid=True, gridcolor="#e2e8f0", linecolor="#cbd5e1", tickfont=dict(color="#0f172a"))
+    fig.add_hline(y=0, line_width=0, row=3, col=1)
+    fig.update_yaxes(domain=fig.layout.yaxis3.domain, row=3, col=1, secondary_y=True)
     fig.update_annotations(font=dict(color="#0f172a", size=12))
     st.plotly_chart(fig, use_container_width=True, config={"displaylogo": False})
 
