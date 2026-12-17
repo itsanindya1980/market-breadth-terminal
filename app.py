@@ -637,9 +637,9 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t3:
         tech_cols = ["Name", "Stocks", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", f"RS{rs_p}>0%", f"RS{rs_p}>0% Chg", "RSI>50 %", "RSI>50 % Chg", ] + [x for sp in sm_ps for x in (f"SMA {sp}%", f"SMA {sp}% Chg")]
-        df_t3 = exp_df[[c for c in _ec(tech_cols) if c in res_df.columns]]
+        df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
-        st.download_button("📥 Export Technical Breadth (CSV)", res_df[[c for c in tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf_tag}.csv", "text/csv", key="dl_tab3")
+        st.download_button("📥 Export Technical Breadth (CSV)", exp_df[[c for c in _ec(tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"]) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf_tag}.csv", "text/csv", key="dl_tab3")
 
     with t4:
         vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
