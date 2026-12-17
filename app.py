@@ -431,9 +431,9 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         return (sum(se(n) for n in (5,13,21))/3.0).ewm(span=5,adjust=False).mean().reindex(px_series.index), (sum(se(n) for n in (34,55,89))/3.0).ewm(span=10,adjust=False).mean().reindex(px_series.index)
     for on, frs, lbl, clr in [("Broad RS",full_rs_broad,"Broad","#16a34a"),("Parent RS",full_rs_parent,"Parent","#be185d")]:
         if on in rs_sets and frs is not None and not frs.empty and (on=="Broad RS" or parent_bench_name!=broad_bench_name):
-            tac, st = _se_smooth(frs)
+            tac, str_se = _se_smooth(frs)
             fig.add_trace(go.Scatter(x=tac.index,y=tac.values,name=f"{lbl} Tac SE",line=dict(color=clr,width=1.3)),row=4,col=1)
-            fig.add_trace(go.Scatter(x=st.index,y=st.values,name=f"{lbl} Str SE",line=dict(color=clr,width=2.1)),row=4,col=1)
+            fig.add_trace(go.Scatter(x=str_se.index,y=str_se.values,name=f"{lbl} Str SE",line=dict(color=clr,width=2.1)),row=4,col=1)
     if not raw_rs_broad.empty:
         for sp, sc in zip(se_trio, ["#0284c7", "#16a34a", "#be185d"]):
             sv = (((full_rs_broad / full_rs_broad.shift(sp)) - 1.0) * 100.0).reindex(px_series.index)
