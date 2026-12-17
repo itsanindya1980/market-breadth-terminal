@@ -128,7 +128,8 @@ def build_synthetic_index_series(df_sub, weight_mode="Equal"):
     return (1.0 + port_ret).cumprod() * 100.0
 
 def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
-    aligned = pd.DataFrame({"a": asset_px, "b": bench_px}).dropna()
+    b_al = bench_px.reindex(asset_px.index).ffill().bfill()
+    aligned = pd.DataFrame({"a": asset_px, "b": b_al}).dropna()
     if len(aligned) < 5:
         return {}, {}, pd.Series(dtype="float64")
     raw_rs = aligned["a"] / aligned["b"].replace(0, np.nan)
