@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-15",
+  "updated_date": "2026-12-17",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -6867,7 +6867,6 @@
       "ABBOTINDIA",
       "ABCAPITAL",
       "ABCIND",
-      "ABCOTS",
       "ABDL",
       "ABFRL",
       "ABGSEC",
@@ -7038,6 +7037,7 @@
       "ARCHIES",
       "ARCIL",
       "ARCL",
+      "ARCOTECH",
       "ARDEE",
       "ARE&M",
       "ARENTERP",
@@ -7681,6 +7681,7 @@
       "FEL",
       "FELDVR",
       "FERMENTA",
+      "FIBE",
       "FIBERWEB",
       "FIEMIND",
       "FILATEX",
@@ -8057,6 +8058,7 @@
       "IMPAL",
       "IMPEXFERRO",
       "INA",
+      "INCRDFIN",
       "INCREDIBLE",
       "INDBANK",
       "INDGN",
@@ -8323,6 +8325,7 @@
       "KRISHANA",
       "KRISHIVAL",
       "KRISHNADEF",
+      "KRISHNAGVK",
       "KRITI",
       "KRITIKA",
       "KRITINUT",
@@ -8349,6 +8352,7 @@
       "LAKPRE",
       "LAKSHMIMIL",
       "LAL",
+      "LALBABA",
       "LALITHAA",
       "LALPATHLAB",
       "LAMBODHARA",
@@ -8528,6 +8532,7 @@
       "MEDPLUS",
       "MEESHO",
       "MEGASTAR",
+      "MEHTAHITEC",
       "MEIL",
       "MELSTAR",
       "MENNPIS",
@@ -9048,7 +9053,6 @@
       "RAJRILTD",
       "RAJSREESUG",
       "RAJTV",
-      "RAJVIR",
       "RALLIS",
       "RAMANEWS",
       "RAMAPHO",
@@ -9756,6 +9760,7 @@
       "VENUSPIPES",
       "VENUSREM",
       "VERANDA",
+      "VERITASFIN",
       "VERTOZ",
       "VESUVIUS",
       "VETO",
@@ -10098,13 +10103,6 @@
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
       "shares": 1.0
-    },
-    "ABCOTS": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 21963620.0
     },
     "ABDL": {
       "macro_sector": "Fast Moving Consumer Goods",
@@ -11295,6 +11293,13 @@
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Commodity Chemicals",
       "shares": 1.0
+    },
+    "ARCOTECH": {
+      "macro_sector": "Commodities",
+      "sector": "Metals",
+      "industry": "Non - Ferrous Metals",
+      "basic_industry": "Copper & Copper Products",
+      "shares": 0.0
     },
     "ARDEE": {
       "macro_sector": "Commodities",
@@ -15797,6 +15802,13 @@
       "basic_industry": "Pharmaceuticals",
       "shares": 1.0
     },
+    "FIBE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "FIBERWEB": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Textiles",
@@ -18429,6 +18441,13 @@
       "basic_industry": "Other Electrical Equipment",
       "shares": 1.0
     },
+    "INCRDFIN": {
+      "macro_sector": "Financial Services",
+      "sector": "Financial Services",
+      "industry": "Finance",
+      "basic_industry": "Holding Company",
+      "shares": 1.0
+    },
     "INCREDIBLE": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
@@ -20291,6 +20310,13 @@
       "basic_industry": "Aerospace & Defense",
       "shares": 1.0
     },
+    "KRISHNAGVK": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "KRITI": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
@@ -20472,6 +20498,13 @@
       "industry": "Other",
       "basic_industry": "Other",
       "shares": 172736551.0
+    },
+    "LALBABA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "LALITHAA": {
       "macro_sector": "Consumer Discretionary",
@@ -21726,6 +21759,13 @@
       "basic_industry": "Other Food Products",
       "shares": 1.0
     },
+    "MEHTAHITEC": {
+      "macro_sector": "Industrials",
+      "sector": "Capital Goods",
+      "industry": "Industrial Manufacturing",
+      "basic_industry": "Industrial Products",
+      "shares": 0.0
+    },
     "MEIL": {
       "macro_sector": "Industrials",
       "sector": "Capital Goods",
@@ -21965,10 +22005,10 @@
       "shares": 1.0
     },
     "MILEGEARS": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
+      "macro_sector": "Consumer Discretionary",
+      "sector": "Automobile and Auto Components",
+      "industry": "Auto Components",
+      "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
     "MILKYMIST": {
@@ -25365,13 +25405,6 @@
       "industry": "Entertainment",
       "basic_industry": "TV Broadcasting & Software Production",
       "shares": 51913344.0
-    },
-    "RAJVIR": {
-      "macro_sector": "Consumer Discretionary",
-      "sector": "Textiles",
-      "industry": "Textiles & Apparels",
-      "basic_industry": "Other Textile Products",
-      "shares": 0.0
     },
     "RALLIS": {
       "macro_sector": "Commodities",
@@ -30321,6 +30354,13 @@
       "industry": "Other Consumer Services",
       "basic_industry": "E-Learning",
       "shares": 96506610.0
+    },
+    "VERITASFIN": {
+      "macro_sector": "Financial Services",
+      "sector": "Financial Services",
+      "industry": "Finance",
+      "basic_industry": "Non Banking Financial Company (NBFC)",
+      "shares": 1.0
     },
     "VERTOZ": {
       "macro_sector": "Information Technology",
