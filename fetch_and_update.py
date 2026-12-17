@@ -620,7 +620,7 @@ def build_us_hierarchy_and_update(status_obj):
         "indices": indices_map,
         "stocks": stocks_meta,
     }
-    hierarchy_obj = _enrich_us_tv(hierarchy_obj)
+    us_hierarchy = _enrich_us_tv(us_hierarchy)
     with open(us_hier_path, "w", encoding="utf-8") as f:
         json.dump(us_hierarchy, f, indent=2)
 
