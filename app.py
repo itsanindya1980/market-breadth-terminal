@@ -142,6 +142,11 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
         val = ((raw_rs / raw_rs.shift(p)) - 1.0) * 100.0 if len(raw_rs) > p else pd.Series(0.0, index=raw_rs.index)
         se_res[p] = float(val.iloc[-1]) if pd.notna(val.iloc[-1]) else 0.0
         se_res[f"{p}_chg"] = float(val.iloc[-1] - val.iloc[-2]) if len(val) >= 2 and pd.notna(val.iloc[-2]) else 0.0
+    for d, fn, tp, sp in [(m_res, lambda n: (raw_rs/raw_rs.rolling(n).mean()-1)*100, (5,13,26), (50,100,200)), (se_res, lambda n: (raw_rs/raw_rs.shift(n)-1)*100, (5,13,21), (34,55,89))]:
+        for k, ns, em in [("tac", tp, 5), ("str", sp, 10)]:
+            sr = (sum(fn(n) for n in ns)/3.0).ewm(span=em, adjust=False).mean()
+            d[k] = float(sr.iloc[-1]) if pd.notna(sr.iloc[-1]) else 0.0
+            d[f"{k}_chg"] = float(sr.iloc[-1]-sr.iloc[-2]) if len(sr)>=2 and pd.notna(sr.iloc[-2]) else 0.0
     return m_res, se_res, raw_rs
 
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
@@ -273,6 +278,10 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         row[f"Broad SE-{sep} Chg"] = round(se_broad.get(f"{sep}_chg", 0.0), 2)
         row[f"Peer SE-{sep}"] = round(se_parent.get(sep, 0.0), 2)
         row[f"Peer SE-{sep} Chg"] = round(se_parent.get(f"{sep}_chg", 0.0), 2)
+    for pfx, d in [("Broad M",m_broad),("Peer M",m_parent),("Broad SE",se_broad),("Peer SE",se_parent)]:
+        for k, lb in [("tac","Tac"),("str","Str")]:
+            row[f"{pfx}-{lb}"] = round(d.get(k, 0.0), 2)
+            row[f"{pfx}-{lb} Chg"] = round(d.get(f"{k}_chg", 0.0), 2)
 
     return row
 
@@ -572,7 +581,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
     rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
-    t3_pairs = [("Tactical %", f"Tac {bm_k}%"), ("Tac Chg", f"Tac {bm_k} Chg"), ("Structural %", f"Str {bm_k}%"), ("Str Chg", f"Str {bm_k} Chg")]
+    t3_pairs = [("Brd Tac %", f"Tac {bm_k}%"), ("Brd Tac Chg", f"Tac {bm_k} Chg"), ("Brd Str %", f"Str {bm_k}%"), ("Brd Str Chg", f"Str {bm_k} Chg")]
     sm_ps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
     for b_ in [f"RS{rs_p}>0%", "RSI>50 %"] + [f"SMA {sp}%" for sp in sm_ps]:
         t3_pairs += [(b_, f"{b_}_{bm_k}"), (f"{b_} Chg", f"{b_} Chg_{bm_k}")]
@@ -580,7 +589,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         if s_c in res_df.columns:
             res_df[d_c] = res_df[s_c]
     sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
-    pct_cols = ["Tactical %", "Structural %", f"RS{rs_p}>0%", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
+    pct_cols = ["Brd Tac %", "Brd Str %", f"RS{rs_p}>0%", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
     signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
 
     t1, t2, t3, t4 = st.tabs([
@@ -591,13 +600,13 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
     ])
 
     with t1:
-        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", "Tactical %", "Tac Chg", "Structural %", "Str Chg", f"Broad M-{m_mid}", f"Broad M-{m_mid} Chg", f"Peer M-{m_mid}", f"Peer M-{m_mid} Chg", f"Broad SE-{rs_p}", f"Broad SE-{rs_p} Chg", f"Peer SE-{rs_p}", f"Peer SE-{rs_p} Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
+        cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", "Broad M-Tac", "Broad M-Tac Chg", "Broad M-Str", "Broad M-Str Chg", "Broad SE-Tac", "Broad SE-Tac Chg", "Broad SE-Str", "Broad SE-Str Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
         df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Master Scorecard (CSV)", res_df[[c for c in cols_t1 + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf}.csv", "text/csv", key="dl_tab1")
 
     with t2:
-        rs_cols = ["Name", "Stocks"]
+        rs_cols = ["Name", "Stocks"] + [f"{p}-{l}{c}" for p in ("Broad M","Peer M","Broad SE","Peer SE") for l in ("Tac","Str") for c in (""," Chg")]
         for mp, sep in [(m_short, se_short), (m_mid, se_mid), (m_long, se_long)]:
             rs_cols.extend([f"Broad M-{mp}", f"Peer M-{mp}", f"Broad SE-{sep}", f"Peer SE-{sep}"])
         df_t2 = res_df[[c for c in rs_cols if c in res_df.columns]]
@@ -605,7 +614,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
         st.download_button("📥 Export Dual RS Matrix (CSV)", df_t2.to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf}.csv", "text/csv", key="dl_tab2")
 
     with t3:
-        tech_cols = ["Name", "Stocks", "RASI", "RASI Chg", "Tactical %", "Tac Chg", "Structural %", "Str Chg", f"RS{rs_p}>0%", f"RS{rs_p}>0% Chg", "RSI>50 %", "RSI>50 % Chg", ] + [x for sp in sm_ps for x in (f"SMA {sp}%", f"SMA {sp}% Chg")]
+        tech_cols = ["Name", "Stocks", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", f"RS{rs_p}>0%", f"RS{rs_p}>0% Chg", "RSI>50 %", "RSI>50 % Chg", ] + [x for sp in sm_ps for x in (f"SMA {sp}%", f"SMA {sp}% Chg")]
         df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Technical Breadth (CSV)", res_df[[c for c in tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"] if c in res_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf}.csv", "text/csv", key="dl_tab3")
