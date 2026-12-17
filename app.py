@@ -434,11 +434,12 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             tac, st = _se_smooth(frs)
             fig.add_trace(go.Scatter(x=tac.index,y=tac.values,name=f"{lbl} Tac SE",line=dict(color=clr,width=1.3)),row=4,col=1)
             fig.add_trace(go.Scatter(x=st.index,y=st.values,name=f"{lbl} Str SE",line=dict(color=clr,width=2.1)),row=4,col=1)
-    if "Individual SE (13/21/55)" in rs_sets and not raw_rs_broad.empty:
+    if not raw_rs_broad.empty:
         for sp, sc in zip(se_trio, ["#0284c7", "#16a34a", "#be185d"]):
             sv = (((full_rs_broad / full_rs_broad.shift(sp)) - 1.0) * 100.0).reindex(px_series.index)
             se_series_dict[sp] = sv
-            fig.add_trace(go.Scatter(x=sv.index, y=sv.values, name=f"SE-{sp}%", line=dict(color=sc, width=1.5)), row=4, col=1)
+            if "Individual SE (13/21/55)" in rs_sets:
+                fig.add_trace(go.Scatter(x=sv.index, y=sv.values, name=f"SE-{sp}%", line=dict(color=sc, width=1.5)), row=4, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=4, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
