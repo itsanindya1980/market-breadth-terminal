@@ -570,7 +570,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
         syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
-def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf):
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
@@ -965,7 +965,7 @@ def main():
                 sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode)
                 if sn: out.append({"Name": nm, **sn})
         return out
-    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf)
+    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
         broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx, synth_wt_mode
