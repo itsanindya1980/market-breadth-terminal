@@ -835,7 +835,6 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             row_sub = active_df[active_df[group_col] == row_name]
             final_chart_syms = row_sub["symbol"].tolist()
             if not row_sub.empty:
-                p_px, p_nm = parent_px, parent_name
                 p_col = (locals().get("peer_col") or "industry") if view_mode == "All Basic Industries" else {"basic_industry": "industry", "industry": "sector", "sector": "macro_sector"}.get(group_col, "")
                 if p_col in row_sub.columns and not row_sub[p_col].dropna().empty:
                     p_lbl = str(row_sub[p_col].dropna().iloc[0])
