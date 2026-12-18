@@ -329,12 +329,12 @@ def style_heatmap(df, pct_cols, signed_cols, spread_cols=None):
     if valid_sgn:
         styler = styler.map(color_signed, subset=valid_sgn)
     def _c_sp(v):
-        if pd.isna(v) or abs(v)<1.0: return ""
-        if v>=15: return "background-color: #1d4ed8; color: white;"
-        if v>=5: return "background-color: #93c5fd; color: #0f172a;"
+        if pd.isna(v) or abs(v)<0.05: return ""
+        if v>=5.0: return "background-color: #1d4ed8; color: white;"
+        if v>=1.5: return "background-color: #93c5fd; color: #0f172a;"
         if v>0: return "background-color: #dbeafe; color: #0f172a;"
-        if v<=-15: return "background-color: #b45309; color: white;"
-        if v<=-5: return "background-color: #fcd34d; color: #0f172a;"
+        if v<=-5.0: return "background-color: #b45309; color: white;"
+        if v<=-1.5: return "background-color: #fcd34d; color: #0f172a;"
         return "background-color: #fef3c7; color: #0f172a;"
     _vsp = [c for c in (spread_cols or []) if c in work_df.columns]
     if _vsp: styler = styler.map(_c_sp, subset=_vsp)
