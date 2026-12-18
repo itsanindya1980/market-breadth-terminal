@@ -680,17 +680,17 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         if not st.checkbox("Load / Show Comparison Tables", value=False, key="show_wt_cmp"):
             st.caption("Check above to compare Equal vs. MCap RS, % Stocks vs. % MCap Breadth, and All RASI Flows side by side.")
             return
-        alt_wt = "MCap-Weighted (Official NSE + MCap Groups)" if synth_wt_mode == "Equal-Weighted" else "Equal-Weighted"
+        alt_wt = "MCap" if synth_wt_mode == "Equal" else "Equal"
         _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, alt_wt)
         alt_rows = []
         if view_mode == "All Indices Overview":
-            _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "Equal-Weighted")
-            _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "MCap-Weighted (Official NSE + MCap Groups)")
+            _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "Equal")
+            _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "MCap")
             _eq_r, _mc_r = [], []
             for nm, syms in sorted(indices_map.items()):
                 ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if use_official_idx else None
-                s1 = evaluate_group_snapshot(df_tf, syms, _ew_b, _ew_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "Equal-Weighted", None)
-                s2 = evaluate_group_snapshot(df_tf, syms, _mc_b, _mc_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "MCap-Weighted (Official NSE + MCap Groups)", ov)
+                s1 = evaluate_group_snapshot(df_tf, syms, _ew_b, _ew_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "Equal", None)
+                s2 = evaluate_group_snapshot(df_tf, syms, _mc_b, _mc_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "MCap", ov)
                 if s1: _eq_r.append({"Name": nm, **s1})
                 if s2: _mc_r.append({"Name": nm, **s2})
         elif view_mode == "All Basic Industries":
@@ -710,7 +710,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
             eq_df, mc_df = pd.DataFrame(_eq_r).set_index("Name"), pd.DataFrame(_mc_r).set_index("Name")
         else:
             alt_df = pd.DataFrame(alt_rows).set_index("Name") if alt_rows else pd.DataFrame()
-            eq_df, mc_df = (base, alt_df) if synth_wt_mode == "Equal-Weighted" else (alt_df, base)
+            eq_df, mc_df = (base, alt_df) if synth_wt_mode == "Equal" else (alt_df, base)
         ta, tb, tc = st.tabs(["📊 RS Weighting (Equal vs. MCap)", "📈 Technical Breadth (%Stk vs. %MCap)", "🌊 RASI Flow Weighting"])
         with ta:
             if not eq_df.empty and not mc_df.empty:
@@ -887,7 +887,7 @@ def main():
             with r1:
                 custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
             with r2:
-                synth_wt_choice = st.selectbox("Index & Group Weighting", ["Equal-Weighted (Default)", "MCap-Weighted (Official NSE + MCap Groups)"], index=0)
+                synth_wt_choice = st.selectbox("Index & Group Weighting", ["Equal-Weighted (Default)", "MCap"], index=0)
                 synth_wt_mode = "MCap" if synth_wt_choice.startswith("MCap") else "Equal"
                 use_official_idx = (synth_wt_mode == "MCap")
                 auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
