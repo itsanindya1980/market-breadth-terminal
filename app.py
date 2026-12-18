@@ -711,7 +711,19 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         else:
             alt_df = pd.DataFrame(alt_rows).set_index("Name") if alt_rows else pd.DataFrame()
             eq_df, mc_df = (base, alt_df) if synth_wt_mode == "Equal" else (alt_df, base)
-        ta, tb, tc = st.tabs(["📊 RS Weighting (Equal vs. MCap)", "📈 Technical Breadth (%Stk vs. %MCap)", "🌊 RASI Flow Weighting"])
+        ta, tp, tb, tc = st.tabs(["📊 Broad RS (Equal vs. MCap)", "🧬 Parent RS (Equal vs. MCap)", "📈 Technical Breadth (%Stk vs. %MCap)", "🌊 RASI Flow Weighting"])
+        with tp:
+            if not eq_df.empty and not mc_df.empty:
+                rp_df = pd.DataFrame({"Stocks": base["Stocks"]}, index=base.index)
+                sgn_p, sp_p = [], []
+                for m, l in [("Peer M-Tac","Peer M-Tac"),("Peer M-Str","Peer M-Str"),("Peer SE-Tac","Peer SE-Tac"),("Peer SE-Str","Peer SE-Str")]:
+                    if m in eq_df and m in mc_df:
+                        rp_df[f"Eq {l}"], rp_df[f"MCap {l}"] = eq_df[m], mc_df[m]
+                        rp_df[f"{l} Spread"] = (mc_df[m] - eq_df[m]).round(2)
+                        sgn_p += [f"Eq {l}", f"MCap {l}"]; sp_p.append(f"{l} Spread")
+                dfp = rp_df.reset_index()
+                st.dataframe(style_heatmap(dfp, [], sgn_p, sp_p), use_container_width=True, height=380)
+                st.download_button("📥 Export Parent RS Comparison (CSV)", dfp.to_csv(index=False).encode("utf-8"), f"parent_rs_cmp_{tf}.csv", "text/csv", key="dl_cmp_p")
         with ta:
             if not eq_df.empty and not mc_df.empty:
                 ra = pd.DataFrame({"Stocks": base["Stocks"]}, index=base.index)
