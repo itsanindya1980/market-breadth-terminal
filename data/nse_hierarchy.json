@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-17",
+  "updated_date": "2026-12-18",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -7097,6 +7097,7 @@
       "ATLANTAA",
       "ATLANTAELE",
       "ATLASCYCLE",
+      "ATOMBERG",
       "ATUL",
       "ATULAUTO",
       "AUBANK",
@@ -7243,6 +7244,7 @@
       "BIRET",
       "BIRLACABLE",
       "BIRLACORPN",
+      "BIRLALIQID",
       "BIRLAMONEY",
       "BIRLANU",
       "BIRLAPREC",
@@ -7276,7 +7278,6 @@
       "BONDADA",
       "BONFIG",
       "BONLON",
-      "BONLON-RE",
       "BORANA",
       "BOROLTD",
       "BORORENEW",
@@ -8621,6 +8622,7 @@
       "MOMENTUM50",
       "MOMETAL",
       "MOMGF",
+      "MOMID100",
       "MOMIDMTM",
       "MOMMIDCAP",
       "MOMNC",
@@ -8632,6 +8634,7 @@
       "MONEXT50",
       "MONEYBOXX",
       "MONEYVIEW",
+      "MONIFTY",
       "MONIFTY100",
       "MONIFTY500",
       "MONOMARK",
@@ -8993,6 +8996,7 @@
       "PRIMO",
       "PRINCEPIPE",
       "PRIORITY",
+      "PRISMOYO",
       "PRISMX",
       "PRITI",
       "PRITIKAUTO",
@@ -11714,6 +11718,13 @@
       "basic_industry": "Cycles",
       "shares": 1.0
     },
+    "ATOMBERG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "ATUL": {
       "macro_sector": "Commodities",
       "sector": "Chemicals",
@@ -12736,6 +12747,13 @@
       "basic_industry": "Cement & Cement Products",
       "shares": 1.0
     },
+    "BIRLALIQID": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "BIRLAMONEY": {
       "macro_sector": "Financial Services",
       "sector": "Financial Services",
@@ -12966,13 +12984,6 @@
       "industry": "Metals & Minerals Trading",
       "basic_industry": "Trading - Metals",
       "shares": 1.0
-    },
-    "BONLON-RE": {
-      "macro_sector": "Commodities",
-      "sector": "Metals & Mining",
-      "industry": "Metals & Minerals Trading",
-      "basic_industry": "Trading - Metals",
-      "shares": 0.0
     },
     "BORANA": {
       "macro_sector": "Consumer Discretionary",
@@ -15803,11 +15814,11 @@
       "shares": 1.0
     },
     "FIBE": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Financial Services",
+      "sector": "Financial Services",
+      "industry": "Finance",
+      "basic_industry": "Other Financial Services",
+      "shares": 1.0
     },
     "FIBERWEB": {
       "macro_sector": "Consumer Discretionary",
@@ -20311,11 +20322,11 @@
       "shares": 1.0
     },
     "KRISHNAGVK": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Consumer Discretionary",
+      "sector": "Consumer Services",
+      "industry": "Leisure Services",
+      "basic_industry": "Hotels & Resorts",
+      "shares": 1.0
     },
     "KRITI": {
       "macro_sector": "Industrials",
@@ -20500,11 +20511,11 @@
       "shares": 172736551.0
     },
     "LALBABA": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Industrials",
+      "sector": "Capital Goods",
+      "industry": "Industrial Products",
+      "basic_industry": "Other Industrial Products",
+      "shares": 1.0
     },
     "LALITHAA": {
       "macro_sector": "Consumer Discretionary",
@@ -22382,6 +22393,13 @@
       "basic_industry": "Other",
       "shares": 0.0
     },
+    "MOMID100": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "MOMIDMTM": {
       "macro_sector": "Other",
       "sector": "Other",
@@ -22458,6 +22476,13 @@
       "industry": "Financial Technology (Fintech)",
       "basic_industry": "Financial Technology (Fintech)",
       "shares": 1.0
+    },
+    "MONIFTY": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "MONIFTY100": {
       "macro_sector": "Other",
@@ -24985,6 +25010,13 @@
       "industry": "Consumer Durables",
       "basic_industry": "Gems Jewellery and Watches",
       "shares": 18000000.0
+    },
+    "PRISMOYO": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "PRISMX": {
       "macro_sector": "Services",
