@@ -181,7 +181,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     net_breadth = (((adv_mask * w).sum(axis=1) - (dec_mask * w).sum(axis=1)) / tot_w) * 100.0
     net_breadth = net_breadth.fillna(0.0)
     rasi_series = compute_zero_calibrated_rasi(net_breadth)
-    _rmap = {"Eq": valid_mask, "MCap": piv_m.fillna(0.0).where(valid_mask, 0.0), "Vol": piv_v}
+    _rmap = {"Eq": valid_mask, "MCap": piv_m.apply(pd.to_numeric, errors="coerce").fillna(0.0) * valid_mask.astype(float), "Vol": piv_v}
     if is_nse: _rmap["Del"] = piv_d
     _rall = {}
     for _rk, _rw in _rmap.items():
