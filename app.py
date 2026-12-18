@@ -452,6 +452,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             for w_lbl, ps_, sm_p, wd in [("Tactical RS", [5, 13, 26], 5, 1.3), ("Structural RS", [50, 100, 200], 10, 2.1)]:
                 wv_ = (sum(ms_[x] for x in ps_) / 3.0).ewm(span=sm_p, adjust=False).mean().reindex(px_series.index)
                 fig.add_trace(go.Scatter(x=wv_.index, y=wv_.values, name=f"{lbl} {w_lbl}", line=dict(color=clr, width=wd, dash=dsh)), row=3, col=1)
+    rs_norm, rs_p_norm = pd.Series(dtype=float), pd.Series(dtype=float)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_broad.empty:
         base_rs = float(raw_rs_broad.iloc[0])
         rs_norm = (raw_rs_broad / base_rs) * 100.0
