@@ -684,10 +684,15 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, alt_wt)
         alt_rows = []
         if view_mode == "All Indices Overview":
+            _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "Equal-Weighted")
+            _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "MCap-Weighted (Official NSE + MCap Groups)")
+            _eq_r, _mc_r = [], []
             for nm, syms in sorted(indices_map.items()):
-                ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if (use_official_idx and alt_wt != "Equal-Weighted") else None
-                sn = evaluate_group_snapshot(df_tf, syms, _b_alt, _b_alt, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt, ov)
-                if sn: alt_rows.append({"Name": nm, **sn})
+                ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if use_official_idx else None
+                s1 = evaluate_group_snapshot(df_tf, syms, _ew_b, _ew_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "Equal-Weighted", None)
+                s2 = evaluate_group_snapshot(df_tf, syms, _mc_b, _mc_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "MCap-Weighted (Official NSE + MCap Groups)", ov)
+                if s1: _eq_r.append({"Name": nm, **s1})
+                if s2: _mc_r.append({"Name": nm, **s2})
         elif view_mode == "All Basic Industries":
             pc = {k: build_synthetic_index_series(df_tf[df_tf["symbol"].isin(sy)], alt_wt) for k, sy in peer_groups.items()}
             for nm, gdf in scoped_meta.groupby("basic_industry"):
@@ -700,9 +705,12 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
             for nm, gdf in active_df.groupby(group_col):
                 sn = evaluate_group_snapshot(df_tf, gdf["symbol"].tolist(), _b_alt, ppx, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt)
                 if sn: alt_rows.append({"Name": nm, **sn})
-        alt_df = pd.DataFrame(alt_rows).set_index("Name") if alt_rows else pd.DataFrame()
         base = res_df.set_index("Name")
-        eq_df, mc_df = (base, alt_df) if synth_wt_mode == "Equal-Weighted" else (alt_df, base)
+        if view_mode == "All Indices Overview":
+            eq_df, mc_df = pd.DataFrame(_eq_r).set_index("Name"), pd.DataFrame(_mc_r).set_index("Name")
+        else:
+            alt_df = pd.DataFrame(alt_rows).set_index("Name") if alt_rows else pd.DataFrame()
+            eq_df, mc_df = (base, alt_df) if synth_wt_mode == "Equal-Weighted" else (alt_df, base)
         ta, tb, tc = st.tabs(["📊 RS Weighting (Equal vs. MCap)", "📈 Technical Breadth (%Stk vs. %MCap)", "🌊 RASI Flow Weighting"])
         with ta:
             if not eq_df.empty and not mc_df.empty:
