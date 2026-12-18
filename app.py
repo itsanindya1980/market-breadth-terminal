@@ -181,6 +181,13 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
     net_breadth = (((adv_mask * w).sum(axis=1) - (dec_mask * w).sum(axis=1)) / tot_w) * 100.0
     net_breadth = net_breadth.fillna(0.0)
     rasi_series = compute_zero_calibrated_rasi(net_breadth)
+    _rmap = {"Eq": valid_mask, "MCap": piv_m.where(valid_mask & piv_m.notna(), 0.0), "Vol": piv_v}
+    if is_nse: _rmap["Del"] = piv_d
+    _rall = {}
+    for _rk, _rw in _rmap.items():
+        _rs = compute_zero_calibrated_rasi((((adv_mask*_rw).sum(axis=1)-(dec_mask*_rw).sum(axis=1))/_rw.sum(axis=1).replace(0,np.nan)*100.0).fillna(0.0))
+        _rall[f"RASI {_rk}"] = round(float(_rs.iloc[-1]), 1)
+        _rall[f"RASI {_rk} Chg"] = round(float(_rs.iloc[-1]-_rs.iloc[-2]), 1) if len(_rs)>=2 else 0.0
 
     latest_dt = piv_c.index[-1]
     prev_dt = piv_c.index[-2]
@@ -251,6 +258,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
         "Net %": round(float(net_breadth.iloc[-1]), 1),
         "RASI": round(float(rasi_series.iloc[-1]), 1),
         "RASI Chg": round(float(rasi_series.iloc[-1] - rasi_series.iloc[-2]), 1),
+        **_rall,
         "RSI>50 %": round(rsi_above_50, 1),
         f"Vol>{vol_lookback}P %": round(vol_above_pct, 1),
         f"Del>{vol_lookback}P %": round(del_above_pct, 1),
@@ -285,7 +293,7 @@ def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf,
 
     return row
 
-def style_heatmap(df, pct_cols, signed_cols):
+def style_heatmap(df, pct_cols, signed_cols, spread_cols=None):
     # Setting Name as index automatically pins/freezes it on the left during horizontal scroll
     work_df = df.set_index("Name") if "Name" in df.columns else df.copy()
 
@@ -320,6 +328,16 @@ def style_heatmap(df, pct_cols, signed_cols):
         styler = styler.map(color_pct, subset=valid_pct)
     if valid_sgn:
         styler = styler.map(color_signed, subset=valid_sgn)
+    def _c_sp(v):
+        if pd.isna(v) or abs(v)<1.0: return ""
+        if v>=15: return "background-color: #1d4ed8; color: white;"
+        if v>=5: return "background-color: #93c5fd; color: #0f172a;"
+        if v>0: return "background-color: #dbeafe; color: #0f172a;"
+        if v<=-15: return "background-color: #b45309; color: white;"
+        if v<=-5: return "background-color: #fcd34d; color: #0f172a;"
+        return "background-color: #fef3c7; color: #0f172a;"
+    _vsp = [c for c in (spread_cols or []) if c in work_df.columns]
+    if _vsp: styler = styler.map(_c_sp, subset=_vsp)
     return styler.format(precision=1, na_rep="-")
 
 def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode):
@@ -657,6 +675,67 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         key="dl_all_combined",
     )
 
+def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, meta_df, scoped_meta, active_df, view_mode, group_col, peer_col, peer_groups, parent_name, parent_syms, broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse):
+    with st.expander("⚖️ Side-by-Side Weighting Comparison (Equal vs. MCap vs. Flow)", expanded=False):
+        if not st.checkbox("Load / Show Comparison Tables", value=False, key="show_wt_cmp"):
+            st.caption("Check above to compare Equal vs. MCap RS, % Stocks vs. % MCap Breadth, and All RASI Flows side by side.")
+            return
+        alt_wt = "MCap-Weighted (Official NSE + MCap Groups)" if synth_wt_mode == "Equal-Weighted" else "Equal-Weighted"
+        _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, alt_wt)
+        alt_rows = []
+        if view_mode == "All Indices Overview":
+            for nm, syms in sorted(indices_map.items()):
+                ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if use_official_idx else None
+                sn = evaluate_group_snapshot(df_tf, syms, _b_alt, _b_alt, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt, ov)
+                if sn: alt_rows.append({"Name": nm, **sn})
+        elif view_mode == "All Basic Industries":
+            pc = {k: build_synthetic_index_series(df_tf[df_tf["symbol"].isin(sy)], alt_wt) for k, sy in peer_groups.items()}
+            for nm, gdf in scoped_meta.groupby("basic_industry"):
+                pg = gdf[peer_col].dropna().iloc[0] if not gdf[peer_col].dropna().empty else None
+                ppx = pc.get(pg, _b_alt) if auto_parent and pg else _b_alt
+                sn = evaluate_group_snapshot(df_tf, gdf["symbol"].tolist(), _b_alt, ppx, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt)
+                if sn: alt_rows.append({"Name": nm, **sn})
+        else:
+            ppx = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(parent_syms)], alt_wt) if parent_name != broad_bench_short_name else _b_alt
+            for nm, gdf in active_df.groupby(group_col):
+                sn = evaluate_group_snapshot(df_tf, gdf["symbol"].tolist(), _b_alt, ppx, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt)
+                if sn: alt_rows.append({"Name": nm, **sn})
+        alt_df = pd.DataFrame(alt_rows).set_index("Name") if alt_rows else pd.DataFrame()
+        base = res_df.set_index("Name")
+        eq_df, mc_df = (base, alt_df) if synth_wt_mode == "Equal-Weighted" else (alt_df, base)
+        ta, tb, tc = st.tabs(["📊 RS Weighting (Equal vs. MCap)", "📈 Technical Breadth (%Stk vs. %MCap)", "🌊 RASI Flow Weighting"])
+        with ta:
+            if not eq_df.empty and not mc_df.empty:
+                ra = pd.DataFrame(index=base.index)
+                sgn_a, sp_a = [], []
+                for m, l in [("Broad M-Tac","M-Tac"),("Broad M-Str","M-Str"),("Broad SE-Tac","SE-Tac"),("Broad SE-Str","SE-Str")]:
+                    if m in eq_df and m in mc_df:
+                        ra[f"Eq {l}"], ra[f"MCap {l}"] = eq_df[m], mc_df[m]
+                        ra[f"{l} Spread"] = (mc_df[m] - eq_df[m]).round(2)
+                        sgn_a += [f"Eq {l}", f"MCap {l}"]; sp_a.append(f"{l} Spread")
+                dfa = ra.reset_index()
+                st.dataframe(style_heatmap(dfa, [], sgn_a, sp_a), use_container_width=True, height=380)
+                st.download_button("📥 Export RS Weighting Comparison (CSV)", dfa.to_csv(index=False).encode("utf-8"), f"rs_weighting_cmp_{tf}.csv", "text/csv", key="dl_cmp_a")
+        with tb:
+            rb = pd.DataFrame(index=base.index)
+            pct_b, sp_b = [], []
+            rp = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
+            sps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
+            pairs = [("Tac","Tac Stocks%","Tac MCap%"),("Str","Str Stocks%","Str MCap%"),(f"RS{rp}>0",f"RS{rp}>0%_Stocks",f"RS{rp}>0%_MCap"),("RSI>50","RSI>50 %_Stocks","RSI>50 %_MCap")] + [(f"SMA{x}",f"SMA {x}%_Stocks",f"SMA {x}%_MCap") for x in sps]
+            for lb, cs, cm in pairs:
+                if cs in base and cm in base:
+                    rb[f"{lb} %Stk"], rb[f"{lb} %MCap"] = base[cs], base[cm]
+                    rb[f"{lb} Spread"] = (base[cm] - base[cs]).round(1)
+                    pct_b += [f"{lb} %Stk", f"{lb} %MCap"]; sp_b.append(f"{lb} Spread")
+            dfb = rb.reset_index()
+            st.dataframe(style_heatmap(dfb, pct_b, [], sp_b), use_container_width=True, height=380)
+            st.download_button("📥 Export Breadth Comparison (CSV)", dfb.to_csv(index=False).encode("utf-8"), f"breadth_wt_cmp_{tf}.csv", "text/csv", key="dl_cmp_b")
+        with tc:
+            rc_cols = [c for c in ["Name","Stocks","RASI Eq","RASI Eq Chg","RASI MCap","RASI MCap Chg","RASI Vol","RASI Vol Chg","RASI Del","RASI Del Chg"] if c in res_df.columns]
+            dfc = res_df[rc_cols].copy()
+            st.dataframe(style_heatmap(dfc, [], [c for c in rc_cols if c not in ("Name","Stocks")]), use_container_width=True, height=380)
+            st.download_button("📥 Export RASI Flow Comparison (CSV)", dfc.to_csv(index=False).encode("utf-8"), f"rasi_flow_cmp_{tf}.csv", "text/csv", key="dl_cmp_c")
+
 def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw=None, use_official_idx=True, synth_wt_mode="Equal"):
     p_px, p_nm = parent_px_for_chart, parent_name_for_chart
     st.divider()
@@ -977,6 +1056,8 @@ def main():
                 if sn: out.append({"Name": nm, **sn})
         return out
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf)
+    res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
+    render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta_df, scoped_meta, active_df, view_mode, group_col, locals().get("peer_col","industry"), locals().get("peer_groups",{}), parent_name, parent_syms, broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
         broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx, synth_wt_mode
