@@ -338,6 +338,12 @@ def style_heatmap(df, pct_cols, signed_cols, spread_cols=None):
         return "background-color: #fef3c7; color: #0f172a;"
     _vsp = [c for c in (spread_cols or []) if c in work_df.columns]
     if _vsp: styler = styler.map(_c_sp, subset=_vsp)
+    def _c_rg(v):
+        m = {"🟢":"#dcfce7; color:#14532d; font-weight:600","🔵":"#dbeafe; color:#1e3a8a; font-weight:600","🟠":"#ffedd5; color:#7c2d12; font-weight:600","🔴":"#fee2e2; color:#7f1d1d; font-weight:600","🟡":"#fef9c3; color:#713f12; font-weight:600"}
+        for k, css in m.items():
+            if str(v).startswith(k): return f"background-color: {css}"
+        return "background-color: #f1f5f9; color: #334155;"
+    if "Regime Bucket" in work_df.columns: styler = styler.map(_c_rg, subset=["Regime Bucket"])
     return styler.format(precision=1, na_rep="-")
 
 def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode):
@@ -632,11 +638,33 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             exp_df = pd.concat(frames, ignore_index=True)
             tf_tag = "all_timeframes"
     _ec = lambda cols: (["Name","Timeframe"] + [c for c in cols if c != "Name"]) if "Timeframe" in exp_df.columns else cols
-    t1, t2, t3, t4 = st.tabs([
+    def _tag_regimes(d):
+        bt, bs = d["Brd Tac %"], d["Brd Str %"]
+        ms, stc = d["Broad M-Str"], d["Broad SE-Tac"]
+        conds = [
+            (bs >= 60) & (bt >= 60) & (ms > 0) & (stc > 0),
+            (bs < 50) & (bt >= 50) & (stc > 0),
+            (bs >= 60) & ((bt < 50) | (stc < 0)),
+            (bs <= 35) & (bt <= 35) & (ms < 0) & (stc < 0),
+            (bs > 45) & (bt < 45) & (stc < 0),
+        ]
+        bks = ["🟢 1. Aggressive Leader","🔵 2. Early Turnaround","🟠 3. Exhausting / Topping","🔴 4. Aggressive Laggard","🟡 5. Early Breakdown"]
+        acts = ["Long: Aggressive","Long: Early Entry","Take Profit / Watch Short","Short: Aggressive","Avoid / Prep Short"]
+        d["Regime Bucket"] = np.select(conds, bks, default="⚪ 6. Neutral / Range")
+        d["Action Bias"] = np.select(conds, acts, default="Range / Non-Directional")
+        vc, vp = f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"
+        hi = (d[vc] > 20) & (d[vp] >= 55) & ((d["Deliv %"] >= 45) if (is_nse and "Deliv %" in d) else True)
+        nr = (d[vc] > 25) & (d[vp] < 35)
+        d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
+        return d
+    res_df = _tag_regimes(res_df)
+    exp_df = _tag_regimes(exp_df)
+    t1, t2, t3, t4, t5 = st.tabs([
         "1️⃣ Master Scorecard",
         "2️⃣ Dual RS Matrix (Mansfield & StockEdge)",
         "3️⃣ Technical Breadth (SMAs & RSI)",
         "4️⃣ Volume & Delivery Flow",
+        "5️⃣ 🎯 Regime Scanner",
     ])
 
     with t1:
@@ -666,6 +694,15 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         df_t4 = res_df[[c for c in vol_cols if c in res_df.columns]]
         st.dataframe(style_heatmap(df_t4, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
+
+    with t5:
+        all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnaround","🟠 3. Exhausting / Topping","🔴 4. Aggressive Laggard","🟡 5. Early Breakdown","⚪ 6. Neutral / Range"]
+        sel_b = st.multiselect("Filter by Regime Bucket", all_b, default=all_b, key="rg_filter_pills")
+        rg_cols = [c for c in ["Name","Stocks","Regime Bucket","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Tac","Broad M-Str","Broad SE-Tac","Broad SE-Str","Peer M-Tac","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
+        df_t5 = res_df[res_df["Regime Bucket"].isin(sel_b)][rg_cols].sort_values(["Regime Bucket","RASI"], ascending=[True,False])
+        st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=440)
+        exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
+        st.download_button("📥 Export Regime Scanner (CSV)", exp_t5.to_csv(index=False).encode("utf-8"), f"regime_scanner_{tf_tag}.csv", "text/csv", key="dl_tab5")
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
