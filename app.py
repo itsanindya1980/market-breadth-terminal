@@ -685,7 +685,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         alt_rows = []
         if view_mode == "All Indices Overview":
             for nm, syms in sorted(indices_map.items()):
-                ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if use_official_idx else None
+                ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if (use_official_idx and alt_wt != "Equal-Weighted") else None
                 sn = evaluate_group_snapshot(df_tf, syms, _b_alt, _b_alt, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt, ov)
                 if sn: alt_rows.append({"Name": nm, **sn})
         elif view_mode == "All Basic Industries":
@@ -706,7 +706,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         ta, tb, tc = st.tabs(["📊 RS Weighting (Equal vs. MCap)", "📈 Technical Breadth (%Stk vs. %MCap)", "🌊 RASI Flow Weighting"])
         with ta:
             if not eq_df.empty and not mc_df.empty:
-                ra = pd.DataFrame(index=base.index)
+                ra = pd.DataFrame({"Stocks": base["Stocks"]}, index=base.index)
                 sgn_a, sp_a = [], []
                 for m, l in [("Broad M-Tac","M-Tac"),("Broad M-Str","M-Str"),("Broad SE-Tac","SE-Tac"),("Broad SE-Str","SE-Str")]:
                     if m in eq_df and m in mc_df:
@@ -717,7 +717,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
                 st.dataframe(style_heatmap(dfa, [], sgn_a, sp_a), use_container_width=True, height=380)
                 st.download_button("📥 Export RS Weighting Comparison (CSV)", dfa.to_csv(index=False).encode("utf-8"), f"rs_weighting_cmp_{tf}.csv", "text/csv", key="dl_cmp_a")
         with tb:
-            rb = pd.DataFrame(index=base.index)
+            rb = pd.DataFrame({"Stocks": base["Stocks"]}, index=base.index)
             pct_b, sp_b = [], []
             rp = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
             sps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
