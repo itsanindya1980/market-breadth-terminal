@@ -341,11 +341,11 @@ def style_heatmap(df, pct_cols, signed_cols, spread_cols=None):
     _vsp = [c for c in (spread_cols or []) if c in work_df.columns]
     if _vsp: styler = styler.map(_c_sp, subset=_vsp)
     def _c_rg(v):
-        m = {"🟢":"#dcfce7; color:#14532d; font-weight:600","🔵":"#dbeafe; color:#1e3a8a; font-weight:600","🟠":"#ffedd5; color:#7c2d12; font-weight:600","🔴":"#fee2e2; color:#7f1d1d; font-weight:600","🟡":"#fef9c3; color:#713f12; font-weight:600"}
+        m = {"🟢":"#dcfce7; color:#14532d; font-weight:600","🔵":"#dbeafe; color:#1e3a8a; font-weight:600","🌱":"#ccfbf1; color:#115e59; font-weight:600","🟠":"#ffedd5; color:#7c2d12; font-weight:600","🔴":"#fee2e2; color:#7f1d1d; font-weight:600","🟡":"#fef9c3; color:#713f12; font-weight:600"}
         for k, css in m.items():
             if str(v).startswith(k): return f"background-color: {css}"
         return "background-color: #f1f5f9; color: #334155;"
-    for _rc in ["Regime Bucket","Regime (%Stk)","Regime (%MCap)"]:
+    for _rc in ["Regime Bucket","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)"]:
         if _rc in work_df.columns: styler = styler.map(_c_rg, subset=[_rc])
     return styler.format(precision=1, na_rep="-")
 
@@ -646,17 +646,26 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             exp_df = pd.concat(frames, ignore_index=True)
             tf_tag = "all_timeframes"
     _ec = lambda cols: (["Name","Timeframe"] + [c for c in cols if c != "Name"]) if "Timeframe" in exp_df.columns else cols
-    def _calc_bkt(d, bt_c, bs_c):
-        bt, bs = d[bt_c], d[bs_c]
-        ms, stc = d["Broad M-Str"], d["Broad SE-Tac"]
-        conds = [(bs>=60)&(bt>=60)&(ms>0)&(stc>0),(bs<50)&(bt>=50)&(stc>0),(bs>=60)&((bt<50)|(stc<0)),(bs<=35)&(bt<=35)&(ms<0)&(stc<0),(bs>45)&(bt<45)&(stc<0)]
-        bks = ["🟢 1. Aggressive Leader","🔵 2. Early Turnaround","🟠 3. Exhausting / Topping","🔴 4. Aggressive Laggard","🟡 5. Early Breakdown"]
-        acts = ["Long: Aggressive","Long: Early Entry","Take Profit / Watch Short","Short: Aggressive","Avoid / Prep Short"]
-        return np.select(conds, bks, default="⚪ 6. Neutral / Range"), np.select(conds, acts, default="Range / Non-Directional")
+    def _calc_bkt(d, bt_c, bs_c, ms_c="Broad M-Str", st_c="Broad SE-Tac"):
+        bt, bs, ms, stc = d[bt_c], d[bs_c], d[ms_c], d[st_c]
+        btc = d["Brd Tac Chg"] if "Brd Tac Chg" in d else 0.0
+        c = [(bs>=60)&(bt>=60)&(ms>0)&(stc>0),(bs<55)&(bt>=45)&(stc>0),(bs<=35)&(bt<45)&((btc>3)|(stc>-0.5)),(bs>=60)&((bt<50)|(stc<0)),(bs>=40)&(bt<45)&(stc<0),(bs<=35)&(bt<=35)&(ms<0)&(stc<0)]
+        b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard"]
+        a = ["Long: Aggressive","Long: Early Entry","Long: Accumulate Base","Take Profit / Watch Short","Avoid / Prep Short","Short: Aggressive"]
+        return np.select(c, b, default="⚪ 7. Neutral"), np.select(c, a, default="Range / Non-Directional")
     def _tag_regimes(d):
         d["Regime Bucket"], d["Action Bias"] = _calc_bkt(d, "Brd Tac %", "Brd Str %")
-        if "Tac Stocks%" in d and "Str Stocks%" in d: d["Regime (%Stk)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%")
-        if "Tac MCap%" in d and "Str MCap%" in d: d["Regime (%MCap)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%")
+        d["Broad (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Broad M-Str", "Eq Broad SE-Tac")
+        d["Broad (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Broad M-Str", "MCap Broad SE-Tac")
+        d["Parent (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Peer M-Str", "Eq Peer SE-Tac")
+        d["Parent (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Peer M-Str", "MCap Peer SE-Tac")
+        pr_reg, _ = _calc_bkt(d, "Brd Tac %", "Brd Str %", "Peer M-Str", "Peer SE-Tac")
+        bo = d["Regime Bucket"].str[:1].isin(["🟢","🔵","🌱"]); bu = d["Regime Bucket"].str[:1].isin(["🟠","🟡","🔴"])
+        po = pd.Series(pr_reg, index=d.index).str[:1].isin(["🟢","🔵","🌱"]); pu = pd.Series(pr_reg, index=d.index).str[:1].isin(["🟠","🟡","🔴"])
+        d["Cross-Tier Setup"] = np.select([bo&po, bu&po, bo&pu, bu&pu], ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer"], default="⚖️ Neutral / Mixed")
+        s20 = d["SMA 20%"] if "SMA 20%" in d else d["SMA 12%"]
+        s50 = d["SMA 50%"] if "SMA 50%" in d else d["SMA 24%"]
+        d["Abs Price State"] = np.select([(s20>=50)&(s50>=50), (s20>=45)|(d["Brd Tac Chg"]>5)], ["✅ Above SMAs (>20 & >50)", "🌱 Base / Turnup (>20 or Rising)"], default="🔻 Below SMAs (<20 & <50)")
         vc, vp = f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"
         hi = (d[vc] > 20) & (d[vp] >= 55) & ((d["Deliv %"] >= 45) if (is_nse and "Deliv %" in d) else True)
         nr = (d[vc] > 25) & (d[vp] < 35)
@@ -701,13 +710,17 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
 
     with t5:
-        all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnaround","🟠 3. Exhausting / Topping","🔴 4. Aggressive Laggard","🟡 5. Early Breakdown","⚪ 6. Neutral / Range"]
-        sel_b = st.multiselect("Filter by Regime Bucket", all_b, default=all_b, key="rg_filter_pills")
-        rg_cols = [c for c in ["Name","Stocks","Regime Bucket","Regime (%Stk)","Regime (%MCap)","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Tac","Broad M-Str","Broad SE-Tac","Broad SE-Str","Peer M-Tac","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
-        df_t5 = res_df[res_df["Regime Bucket"].isin(sel_b)][rg_cols].sort_values(["Regime Bucket","RASI"], ascending=[True,False])
-        st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=440)
-        exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
-        st.download_button("📥 Export Regime Scanner (CSV)", exp_t5.to_csv(index=False).encode("utf-8"), f"regime_scanner_{tf_tag}.csv", "text/csv", key="dl_tab5")
+        all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
+        all_ct = ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","⚖️ Neutral / Mixed"]
+        c_f1, c_f2 = st.columns(2)
+        sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
+        sel_ct = c_f2.multiselect("Filter by Cross-Tier Setup", all_ct, default=all_ct, key="ct_filter_pills_v7")
+        rg_cols = [c for c in ["Name","Stocks","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier Setup","Abs Price State","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
+        m_f = res_df["Regime Bucket"].isin(sel_b) & res_df["Cross-Tier Setup"].isin(sel_ct)
+        df_t5 = res_df[m_f][rg_cols].sort_values(["Broad (Eq-All)","RASI"], ascending=[True,False])
+        st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=450)
+        exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b) & exp_df["Cross-Tier Setup"].isin(sel_ct)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
+        st.download_button("📥 Export 7-Regime Multi-Tier Scanner (CSV)", exp_t5.to_csv(index=False).encode("utf-8"), f"regime_scanner_7state_{tf_tag}.csv", "text/csv", key="dl_tab5_v7")
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
@@ -1097,29 +1110,37 @@ def main():
         parent_name_for_chart = _gp_nm if (auto_parent and _gp_nm != "All Macro Sectors") else broad_bench_short_name
         parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(_gp_df["symbol"])], synth_wt_mode) if parent_name_for_chart != broad_bench_short_name else broad_bench_px
 
-    def build_rows_for_tf(_tf):
-        if _tf == tf: return rows_data
+    def _build_wt(_tf, _wt):
         _dft = resample_stock_df(df_raw, _tf)
-        _bpx = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, _dft, idx_raw, _tf, use_official_idx, synth_wt_mode)
+        _bpx = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, _dft, idx_raw, _tf, use_official_idx, _wt)
         out = []
         if view_mode == "All Indices Overview":
             for nm, syms in sorted(indices_map.items()):
-                ov = get_stitched_index_series(idx_raw, nm, _tf, _dft, syms, "MCap")[0] if use_official_idx else None
-                sn = evaluate_group_snapshot(_dft, syms, _bpx, _bpx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, ov)
+                ov = get_stitched_index_series(idx_raw, nm, _tf, _dft, syms, "MCap")[0] if (use_official_idx and _wt=="MCap") else None
+                sn = evaluate_group_snapshot(_dft, syms, _bpx, _bpx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, _wt, ov)
                 if sn: out.append({"Name": nm, **sn})
         elif view_mode == "All Basic Industries":
-            pc = {k: build_synthetic_index_series(_dft[_dft["symbol"].isin(sy)], synth_wt_mode) for k, sy in peer_groups.items()}
+            pc = {k: build_synthetic_index_series(_dft[_dft["symbol"].isin(sy)], _wt) for k, sy in peer_groups.items()}
             for nm, gdf in scoped_meta.groupby("basic_industry"):
                 pg = gdf[peer_col].dropna().iloc[0] if not gdf[peer_col].dropna().empty else None
                 ppx = pc.get(pg, _bpx) if auto_parent and pg else _bpx
-                sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode)
+                sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, _wt)
                 if sn: out.append({"Name": nm, **sn})
         else:
-            ppx = build_synthetic_index_series(_dft[_dft["symbol"].isin(parent_syms)], synth_wt_mode) if parent_name != broad_bench_short_name else _bpx
+            ppx = build_synthetic_index_series(_dft[_dft["symbol"].isin(parent_syms)], _wt) if parent_name != broad_bench_short_name else _bpx
             for nm, gdf in active_df.groupby(group_col):
-                sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode)
+                sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, _wt)
                 if sn: out.append({"Name": nm, **sn})
         return out
+    def build_rows_for_tf(_tf):
+        eq_l, mc_l = _build_wt(_tf, "Equal"), _build_wt(_tf, "MCap")
+        base_l = eq_l if synth_wt_mode == "Equal" else mc_l
+        eq_m, mc_m = {r["Name"]: r for r in eq_l}, {r["Name"]: r for r in mc_l}
+        for r in base_l:
+            nm = r["Name"]
+            for px, mp in [("Eq", eq_m.get(nm, r)), ("MCap", mc_m.get(nm, r))]:
+                for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): r[f"{px} {k}"] = mp.get(k, r.get(k, 0.0))
+        return base_l
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf)
     res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
     render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta_df, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
