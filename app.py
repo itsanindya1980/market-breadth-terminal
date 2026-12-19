@@ -499,8 +499,9 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     for bk in (selected_breadth_curves or ["Tactical (5P)", "Structural (10P)"]):
         if bk in bc_d and bk in b_pal:
             fig.add_trace(go.Scatter(x=bc_d[bk].index, y=bc_d[bk].values, name=bk, line=dict(color=b_pal[bk][0], width=b_pal[bk][2], dash=b_pal[bk][1])), row=6, col=1)
-        fig.add_hline(y=50, line_dash="dot", line_color="#64748b", row=6, col=1)
-        fig.update_yaxes(range=[0, 100], row=6, col=1)
+        if not is_single_stock:
+            fig.add_hline(y=50, line_dash="dot", line_color="#64748b", row=6, col=1)
+            fig.update_yaxes(range=[0, 100], row=6, col=1)
     fig.update_layout(
         height=1120 if not is_single_stock else 800,
         barmode="overlay",
