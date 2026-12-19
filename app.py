@@ -604,7 +604,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
 @st.fragment
-def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None):
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None, _sctx=None):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
@@ -721,6 +721,37 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=450)
         exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b) & exp_df["Cross-Tier Setup"].isin(sel_ct)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
         st.download_button("📥 Export 7-Regime Multi-Tier Scanner (CSV)", exp_t5.to_csv(index=False).encode("utf-8"), f"regime_scanner_7state_{tf_tag}.csv", "text/csv", key="dl_tab5_v7")
+        if _sctx is not None:
+            st.divider()
+            st.markdown("#### 🔍 Stock-Level 7-Regime Drill-Down (Constituent Stocks)")
+            _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx
+            _g_opts = df_t5["Name"].tolist() if not df_t5.empty else res_df["Name"].tolist()
+            if _g_opts:
+                _sel_g = st.selectbox("Select Group / Index / Industry to Scan Stocks", _g_opts, index=0, key="t5_stk_grp")
+                if _vm == "All Indices Overview": _gsyms = _imap.get(_sel_g, [])
+                elif _vm == "All Basic Industries": _gsyms = _sm[_sm["basic_industry"] == _sel_g]["symbol"].tolist()
+                else: _gsyms = _adf[_adf[_gc] == _sel_g]["symbol"].tolist() if _gc in _adf.columns else []
+                if _gsyms and st.checkbox(f"Load Stock-Level 7-Regime Scanner for {_sel_g} ({len(_gsyms)} stocks)", value=False, key="run_t5_stks"):
+                    _be = resolve_benchmark_px(_cbl, _imap, _mdf, _dft, _iraw, tf, _uoi, "Equal")
+                    _bm = resolve_benchmark_px(_cbl, _imap, _mdf, _dft, _iraw, tf, _uoi, "MCap")
+                    _pe = build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "Equal")
+                    _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
+                    _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
+                    _srows = []
+                    for _sy in sorted(_gsyms):
+                        _se = evaluate_group_snapshot(_dft, [_sy], _be, _pe, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
+                        _sm2 = evaluate_group_snapshot(_dft, [_sy], _bm, _pm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
+                        if _se and _sm2:
+                            _rb = _se if _swt == "Equal" else _sm2
+                            for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
+                                for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0)
+                            _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
+                    if _srows:
+                        _sdf = _tag_regimes(pd.DataFrame(_srows))
+                        _scols = [c for c in ["Name","Company","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier Setup","Abs Price State","Action Bias","Flow Conviction","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%","Deliv %"] if c in _sdf.columns]
+                        _sdf_v = _sdf[_sdf["Regime Bucket"].isin(sel_b) & _sdf["Cross-Tier Setup"].isin(sel_ct)][_scols].sort_values(["Broad (Eq-All)","Broad SE-Tac"], ascending=[True,False])
+                        st.dataframe(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
+                        st.download_button("📥 Export Stock-Level 7-Regime Scanner (CSV)", _sdf_v.to_csv(index=False).encode("utf-8"), f"stock_regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_t5_stk")
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
@@ -1142,7 +1173,7 @@ def main():
                 for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): r[f"{px} {k}"] = mp.get(k, r.get(k, 0.0))
         return base_l
     rows_data = build_rows_for_tf(tf)
-    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf)
+    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf, _sctx=(df_tf, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), indices_map, idx_raw, custom_bench_label, use_official_idx, synth_wt_mode, rasi_weight, meta_df))
     res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
     render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta_df, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
     render_chart_selector_section(
