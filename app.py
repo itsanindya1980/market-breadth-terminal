@@ -62,6 +62,7 @@ def load_market_data(market, tf="Daily"):
         idx_df["date"] = pd.to_datetime(idx_df["date"])
     return df, hier, idx_df
 
+@st.cache_data(show_spinner=False, max_entries=12)
 def resample_stock_df(df, tf):
     if tf == "Daily":
         return df.sort_values(["symbol", "date"]).copy()
@@ -149,6 +150,7 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
             d[f"{k}_chg"] = float(sr.iloc[-1]-sr.iloc[-2]) if len(sr)>=2 and pd.notna(sr.iloc[-2]) else 0.0
     return m_res, se_res, raw_rs
 
+@st.cache_data(show_spinner=False, max_entries=500)
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
@@ -600,7 +602,8 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
         syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
-def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None):
+@st.fragment
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, __all_tf_fn=None):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
@@ -609,7 +612,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
     if "breadth_mode_choice" not in st.session_state:
         st.session_state["breadth_mode_choice"] = "% Stocks"
     bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
-    export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if all_tf_fn else False
+    export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if _all_tf_fn else False
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
     rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
     t3_pairs = [("Brd Tac %", f"Tac {bm_k}%"), ("Brd Tac Chg", f"Tac {bm_k} Chg"), ("Brd Str %", f"Str {bm_k}%"), ("Brd Str Chg", f"Str {bm_k} Chg")]
@@ -625,10 +628,10 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     exp_df = res_df.copy()
     tf_tag = tf
-    if export_all_tf and all_tf_fn:
+    if export_all_tf and _all_tf_fn:
         frames = []
         for _t in ("Daily", "Weekly", "Monthly"):
-            _r = all_tf_fn(_t)
+            _r = _all_tf_fn(_t)
             if _r:
                 _d = pd.DataFrame(_r).sort_values("RASI", ascending=False)
                 _d.insert(1, "Timeframe", _t)
@@ -718,6 +721,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         key="dl_all_combined",
     )
 
+@st.fragment
 def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, meta_df, scoped_meta, active_df, view_mode, group_col, peer_col, peer_groups, parent_name, parent_syms, broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse):
     with st.expander("⚖️ Side-by-Side Weighting Comparison (Equal vs. MCap vs. Flow)", expanded=False):
         if not st.checkbox("Load / Show Comparison Tables", value=False, key="show_wt_cmp"):
@@ -799,6 +803,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
             st.dataframe(style_heatmap(dfc, [], [c for c in rc_cols if c not in ("Name","Stocks")]), use_container_width=True, height=380)
             st.download_button("📥 Export RASI Flow Comparison (CSV)", dfc.to_csv(index=False).encode("utf-8"), f"rasi_flow_cmp_{tf}.csv", "text/csv", key="dl_cmp_c")
 
+@st.fragment
 def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col, broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw=None, use_official_idx=True, synth_wt_mode="Equal"):
     p_px, p_nm = parent_px_for_chart, parent_name_for_chart
     st.divider()
