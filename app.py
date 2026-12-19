@@ -345,7 +345,8 @@ def style_heatmap(df, pct_cols, signed_cols, spread_cols=None):
         for k, css in m.items():
             if str(v).startswith(k): return f"background-color: {css}"
         return "background-color: #f1f5f9; color: #334155;"
-    if "Regime Bucket" in work_df.columns: styler = styler.map(_c_rg, subset=["Regime Bucket"])
+    for _rc in ["Regime Bucket","Regime (%Stk)","Regime (%MCap)"]:
+        if _rc in work_df.columns: styler = styler.map(_c_rg, subset=[_rc])
     return styler.format(precision=1, na_rep="-")
 
 def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode):
@@ -603,16 +604,13 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
 @st.fragment
-@st.fragment
 def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
     se_short, se_mid, se_long = se_trio
     res_df = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
-    if "breadth_mode_choice" not in st.session_state:
-        st.session_state["breadth_mode_choice"] = "% Stocks"
-    bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
+    bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], index=0, horizontal=True, key="bm_radio_v2")
     export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if all_tf_fn else False
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
     rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
@@ -648,20 +646,17 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             exp_df = pd.concat(frames, ignore_index=True)
             tf_tag = "all_timeframes"
     _ec = lambda cols: (["Name","Timeframe"] + [c for c in cols if c != "Name"]) if "Timeframe" in exp_df.columns else cols
-    def _tag_regimes(d):
-        bt, bs = d["Brd Tac %"], d["Brd Str %"]
+    def _calc_bkt(d, bt_c, bs_c):
+        bt, bs = d[bt_c], d[bs_c]
         ms, stc = d["Broad M-Str"], d["Broad SE-Tac"]
-        conds = [
-            (bs >= 60) & (bt >= 60) & (ms > 0) & (stc > 0),
-            (bs < 50) & (bt >= 50) & (stc > 0),
-            (bs >= 60) & ((bt < 50) | (stc < 0)),
-            (bs <= 35) & (bt <= 35) & (ms < 0) & (stc < 0),
-            (bs > 45) & (bt < 45) & (stc < 0),
-        ]
+        conds = [(bs>=60)&(bt>=60)&(ms>0)&(stc>0),(bs<50)&(bt>=50)&(stc>0),(bs>=60)&((bt<50)|(stc<0)),(bs<=35)&(bt<=35)&(ms<0)&(stc<0),(bs>45)&(bt<45)&(stc<0)]
         bks = ["🟢 1. Aggressive Leader","🔵 2. Early Turnaround","🟠 3. Exhausting / Topping","🔴 4. Aggressive Laggard","🟡 5. Early Breakdown"]
         acts = ["Long: Aggressive","Long: Early Entry","Take Profit / Watch Short","Short: Aggressive","Avoid / Prep Short"]
-        d["Regime Bucket"] = np.select(conds, bks, default="⚪ 6. Neutral / Range")
-        d["Action Bias"] = np.select(conds, acts, default="Range / Non-Directional")
+        return np.select(conds, bks, default="⚪ 6. Neutral / Range"), np.select(conds, acts, default="Range / Non-Directional")
+    def _tag_regimes(d):
+        d["Regime Bucket"], d["Action Bias"] = _calc_bkt(d, "Brd Tac %", "Brd Str %")
+        if "Tac Stocks%" in d and "Str Stocks%" in d: d["Regime (%Stk)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%")
+        if "Tac MCap%" in d and "Str MCap%" in d: d["Regime (%MCap)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%")
         vc, vp = f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"
         hi = (d[vc] > 20) & (d[vp] >= 55) & ((d["Deliv %"] >= 45) if (is_nse and "Deliv %" in d) else True)
         nr = (d[vc] > 25) & (d[vp] < 35)
@@ -708,7 +703,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
     with t5:
         all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnaround","🟠 3. Exhausting / Topping","🔴 4. Aggressive Laggard","🟡 5. Early Breakdown","⚪ 6. Neutral / Range"]
         sel_b = st.multiselect("Filter by Regime Bucket", all_b, default=all_b, key="rg_filter_pills")
-        rg_cols = [c for c in ["Name","Stocks","Regime Bucket","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Tac","Broad M-Str","Broad SE-Tac","Broad SE-Str","Peer M-Tac","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
+        rg_cols = [c for c in ["Name","Stocks","Regime Bucket","Regime (%Stk)","Regime (%MCap)","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Tac","Broad M-Str","Broad SE-Tac","Broad SE-Str","Peer M-Tac","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
         df_t5 = res_df[res_df["Regime Bucket"].isin(sel_b)][rg_cols].sort_values(["Regime Bucket","RASI"], ascending=[True,False])
         st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=440)
         exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
