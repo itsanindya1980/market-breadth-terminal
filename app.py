@@ -604,7 +604,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
 
 @st.fragment
 @st.fragment
-def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, ___all_tf_fn=None):
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, __all_tf_fn=None):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
@@ -613,7 +613,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, __
     if "breadth_mode_choice" not in st.session_state:
         st.session_state["breadth_mode_choice"] = "% Stocks"
     bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], key="breadth_mode_choice", horizontal=True)
-    export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if _all_tf_fn else False
+    export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if all_tf_fn else False
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
     rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
     t3_pairs = [("Brd Tac %", f"Tac {bm_k}%"), ("Brd Tac Chg", f"Tac {bm_k} Chg"), ("Brd Str %", f"Str {bm_k}%"), ("Brd Str Chg", f"Str {bm_k} Chg")]
@@ -629,10 +629,10 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, __
 
     exp_df = res_df.copy()
     tf_tag = tf
-    if export_all_tf and _all_tf_fn:
+    if export_all_tf and all_tf_fn:
         frames = []
         for _t in ("Daily", "Weekly", "Monthly"):
-            _r = _all_tf_fn(_t)
+            _r = all_tf_fn(_t)
             if _r:
                 _d = pd.DataFrame(_r).sort_values("RASI", ascending=False)
                 _d.insert(1, "Timeframe", _t)
