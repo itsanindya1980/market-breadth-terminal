@@ -1141,6 +1141,7 @@ def main():
             for px, mp in [("Eq", eq_m.get(nm, r)), ("MCap", mc_m.get(nm, r))]:
                 for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): r[f"{px} {k}"] = mp.get(k, r.get(k, 0.0))
         return base_l
+    rows_data = build_rows_for_tf(tf)
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf)
     res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
     render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta_df, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
