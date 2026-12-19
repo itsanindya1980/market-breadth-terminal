@@ -364,6 +364,8 @@ def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode
 
 def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None, selected_rs_sets=None):
     full_rs_broad = full_rs_parent = rs_norm = rs_p_norm = pd.Series(dtype=float)
+    sm_ps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
+    rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
     m_broad = m_parent = se_broad = se_parent = rasi_map = {}
     sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
     if sub.empty:
