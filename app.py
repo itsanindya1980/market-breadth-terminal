@@ -490,7 +490,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         for yv, clr in [(50, "#16a34a"), (-50, "#dc2626")]:
             fig.add_hline(y=yv, line_dash="dot", line_color=clr, row=5, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=5, col=1)
-        bc_d = locals().get("breadth_curves", {})
+    bc_d = locals().get("breadth_curves", {})
     if all(k in bc_d for k in ("RSI>50%", f"SMA{sm_ps[0]}%", rs_lbl)):
         bc_d["Tactical (5P)"] = ((bc_d["RSI>50%"] + bc_d[f"SMA{sm_ps[0]}%"] + bc_d[rs_lbl]) / 3.0).ewm(span=5, adjust=False).mean()
     if all(k in bc_d for k in (f"SMA{sm_ps[1]}%", f"SMA{sm_ps[2]}%", f"SMA{sm_ps[3]}%")):
