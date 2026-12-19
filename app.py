@@ -604,7 +604,7 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
 
 @st.fragment
 @st.fragment
-def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, __all_tf_fn=None):
+def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None):
     if not rows_data:
         return
     m_short, m_mid, m_long = m_trio
