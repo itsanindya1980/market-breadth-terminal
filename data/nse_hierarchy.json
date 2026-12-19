@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-18",
+  "updated_date": "2026-12-19",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -11719,11 +11719,11 @@
       "shares": 1.0
     },
     "ATOMBERG": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Consumer Discretionary",
+      "sector": "Consumer Durables",
+      "industry": "Consumer Durables",
+      "basic_industry": "Household Appliances",
+      "shares": 1.0
     },
     "ATUL": {
       "macro_sector": "Commodities",
@@ -25012,11 +25012,11 @@
       "shares": 18000000.0
     },
     "PRISMOYO": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Consumer Discretionary",
+      "sector": "Consumer Services",
+      "industry": "Leisure Services",
+      "basic_industry": "Tour Travel Related Services",
+      "shares": 1.0
     },
     "PRISMX": {
       "macro_sector": "Services",
