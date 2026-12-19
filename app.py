@@ -662,7 +662,8 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         pr_reg, _ = _calc_bkt(d, "Brd Tac %", "Brd Str %", "Peer M-Str", "Peer SE-Tac")
         bo = d["Regime Bucket"].str[:1].isin(["🟢","🔵","🌱"]); bu = d["Regime Bucket"].str[:1].isin(["🟠","🟡","🔴"])
         po = pd.Series(pr_reg, index=d.index).str[:1].isin(["🟢","🔵","🌱"]); pu = pd.Series(pr_reg, index=d.index).str[:1].isin(["🟠","🟡","🔴"])
-        d["Cross-Tier Setup"] = np.select([bo&po, bu&po, bo&pu, bu&pu], ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer"], default="⚖️ Neutral / Mixed")
+        _no_par = ((d["Peer M-Str"] - d["Broad M-Str"]).abs().max() < 1e-5) and ((d["Peer SE-Tac"] - d["Broad SE-Tac"]).abs().max() < 1e-5)
+        d["Cross-Tier Setup"] = np.select([bo, bu], ["🚀 Outperformer", "🔻 Underperformer"], default="⚖️ Neutral") if _no_par else np.select([bo&po, bu&po, bo&pu, bu&pu], ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer"], default="⚖️ Neutral / Mixed")
         s20 = d["SMA 20%"] if "SMA 20%" in d else d["SMA 12%"]
         s50 = d["SMA 50%"] if "SMA 50%" in d else d["SMA 24%"]
         d["Abs Price State"] = np.select([(s20>=50)&(s50>=50), (s20>=45)|(d["Brd Tac Chg"]>5)], ["✅ Above SMAs (>20 & >50)", "🌱 Base / Turnup (>20 or Rising)"], default="🔻 Below SMAs (<20 & <50)")
@@ -711,11 +712,12 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t5:
         all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
-        all_ct = ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","⚖️ Neutral / Mixed"]
+        all_ct = [x for x in ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral","🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","⚖️ Neutral / Mixed"] if x in res_df["Cross-Tier Setup"].values]
         c_f1, c_f2 = st.columns(2)
         sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
         sel_ct = c_f2.multiselect("Filter by Cross-Tier Setup", all_ct, default=all_ct, key="ct_filter_pills_v7")
-        rg_cols = [c for c in ["Name","Stocks","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier Setup","Abs Price State","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
+        _hide_p = set(res_df["Cross-Tier Setup"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
+        rg_cols = [c for c in ["Name","Stocks","Broad (Eq-All)","Broad (MCap-All)",*([] if _hide_p else ["Parent (Eq-All)","Parent (MCap-All)"]),"Cross-Tier Setup","Abs Price State","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
         m_f = res_df["Regime Bucket"].isin(sel_b) & res_df["Cross-Tier Setup"].isin(sel_ct)
         df_t5 = res_df[m_f][rg_cols].sort_values(["Broad (Eq-All)","RASI"], ascending=[True,False])
         st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=450)
