@@ -851,6 +851,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         final_chart_name = chart_target_name
         final_chart_syms = chart_target_syms
 
+    if 'p_px' not in locals(): p_px, p_nm = parent_px_for_chart, parent_name_for_chart
     stitched_res = get_stitched_index_series(idx_raw, final_chart_name, tf, df_tf, final_chart_syms, synth_wt_mode) if (use_official_idx and final_chart_name in indices_map) else (None, None)
     render_four_pane_chart(
         df_tf=df_tf,
