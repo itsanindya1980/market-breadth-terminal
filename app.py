@@ -747,7 +747,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                 for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0)
                             _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
                     if _srows:
-                        _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf = _tag_regimes(_sdf)
+                        _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf["Brd Tac Chg"] = _sdf["Tac Stocks Chg"]; _sdf["Brd Str Chg"] = _sdf["Str Stocks Chg"]; _sdf = _tag_regimes(_sdf)
                         _scols = [c for c in ["Name","Company","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier Setup","Abs Price State","Action Bias","Flow Conviction","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%","Deliv %"] if c in _sdf.columns]
                         _sdf_v = _sdf[_sdf["Regime Bucket"].isin(sel_b) & _sdf["Cross-Tier Setup"].isin(sel_ct)][_scols].sort_values(["Broad (Eq-All)","Broad SE-Tac"], ascending=[True,False])
                         st.dataframe(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
