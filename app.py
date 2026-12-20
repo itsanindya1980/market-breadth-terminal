@@ -853,29 +853,30 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
     st.subheader("📈 Graphical Analysis (Price, Dual RS, RASI & Nested Volume/Delivery)")
 
     with st.form("chart_controls_form"):
-        g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
-        with g1:
-            table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
-            picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
-        with g2:
-            all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
-            picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
-        with g3:
-            selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
-            rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
-            selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
-            show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
-            breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], index=0 if st.session_state.get("breadth_mode_choice", "% Stocks") == "% Stocks" else 1, horizontal=True)
-            breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
-            rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
-            sm_lbls = [f"SMA{x}%" for x in ([12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200])]
-            b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%"] + sm_lbls
-            sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
-            sel_rs_sets = st.multiselect("Pane 3 & 4 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs", "Individual SE (13/21/55)"], default=["Broad RS", "Parent RS"])
-            if st.session_state.get("breadth_mode_choice") != breadth_plot_choice:
-                st.session_state["breadth_mode_choice"] = breadth_plot_choice
-                st.rerun()
+        with st.form("chart_ctrl_form"):
+            g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
+            with g1:
+                table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
+                picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
+            with g2:
+                all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
+                picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
+            with g3:
+                selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
+                rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
+                selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
+                show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
+                breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], index=0 if st.session_state.get("breadth_mode_choice", "% Stocks") == "% Stocks" else 1, horizontal=True)
+                breadth_mode = "MCap" if breadth_plot_choice == "% MCap" else "Stocks"
+                rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
+                sm_lbls = [f"SMA{x}%" for x in ([12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200])]
+                b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%"] + sm_lbls
+                sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
+                sel_rs_sets = st.multiselect("Pane 3 & 4 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs", "Individual SE (13/21/55)"], default=["Broad RS", "Parent RS"])
+                if st.session_state.get("breadth_mode_choice") != breadth_plot_choice:
+                    st.session_state["breadth_mode_choice"] = breadth_plot_choice
 
+            st.form_submit_button("📊 Update Chart", type="primary")
     if picked_stock != "None (Use Group Above)":
         final_chart_name = picked_stock
         final_chart_syms = [picked_stock]
