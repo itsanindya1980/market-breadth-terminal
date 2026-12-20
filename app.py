@@ -610,7 +610,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
     m_short, m_mid, m_long = m_trio
     se_short, se_mid, se_long = se_trio
     res_df = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
-    bm_sel = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], index=0, horizontal=True, key="bm_radio_v2")
+    bm_sel = st.session_state.get("bm_form_val", "% Stocks")
     export_all_tf = st.checkbox("Include All 3 Timeframes in CSV Exports (Daily + Weekly + Monthly)", value=False, key="exp_all_tf") if all_tf_fn else False
     bm_k = "Stocks" if bm_sel == "% Stocks" else "MCap"
     rs_p = 21 if tf == "Weekly" else (13 if tf == "Monthly" else 55)
@@ -773,6 +773,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         alt_wt = "MCap" if synth_wt_mode == "Equal" else "Equal"
         _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, alt_wt)
         alt_rows = []
+        st.form_submit_button("🚀 Apply View & Filters", type="primary")
         if view_mode == "All Indices Overview":
             _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "Equal")
             _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "MCap")
@@ -1017,13 +1018,16 @@ def main():
     broad_bench_short_name = custom_bench_label.split("] ", 1)[-1]
 
     st.subheader("🧭 Interactive Hierarchy Drill-Down")
-    d1, d2, d3 = st.columns(3)
+    with st.form("ctrl_batch_form"):
+        d1, d2, d3 = st.columns(3)
     with d1:
         view_mode = st.radio("View Level", ["All Indices Overview", "All Basic Industries", "Drill-Down Hierarchy"], horizontal=True)
     with d2:
         index_list = ["All Universe"] + sorted(indices_map.keys())
         def_i = index_list.index("Nifty 500") if (is_nse and "Nifty 500" in index_list) else (index_list.index("S&P 500") if "S&P 500" in index_list else 0)
         sel_index = st.selectbox("1. Select Index Scope", index_list, index=def_i)
+    with d3:
+        bm_form_val = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], index=0, horizontal=True, key="bm_form_val")
 
     scoped_syms = set(meta_df["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     scoped_meta = meta_df[meta_df["symbol"].isin(scoped_syms)].copy()
