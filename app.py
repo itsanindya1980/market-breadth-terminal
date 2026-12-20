@@ -1086,9 +1086,8 @@ def main():
         parent_px_for_chart = broad_bench_px
         parent_name_for_chart = broad_bench_short_name
     else:
-        with d3:
-            macro_opts = ["All Macro Sectors"] + sorted(scoped_meta["macro_sector"].dropna().unique().tolist())
-            sel_macro = st.selectbox("2. Macro Sector", macro_opts)
+        macro_opts = ["All Macro Sectors"] + sorted(scoped_meta["macro_sector"].dropna().unique().tolist())
+        sel_macro = st.selectbox("2. Macro Sector", macro_opts)
 
         d4, d5, d6 = st.columns(3)
         sub_m1 = scoped_meta if sel_macro == "All Macro Sectors" else scoped_meta[scoped_meta["macro_sector"] == sel_macro]
