@@ -715,7 +715,8 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         all_ct = [x for x in ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral","🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","⚖️ Neutral / Mixed"] if x in res_df["Cross-Tier Setup"].values]
         c_f1, c_f2 = st.columns(2)
         sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
-        sel_ct = c_f2.multiselect("Filter by Cross-Tier Setup", all_ct, default=all_ct, key="ct_filter_pills_v7")
+        _hide_p = set(res_df["Cross-Tier Setup"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
+        sel_ct = c_f2.multiselect("Filter by Cross-Tier Setup", all_ct, default=all_ct, key=f"ct_filter_pills_v7_{_hide_p}")
         _hide_p = set(res_df["Cross-Tier Setup"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         rg_cols = [c for c in ["Name","Stocks","Broad (Eq-All)","Broad (MCap-All)",*([] if _hide_p else ["Parent (Eq-All)","Parent (MCap-All)"]),"Cross-Tier Setup","Abs Price State","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
         m_f = res_df["Regime Bucket"].isin(sel_b) & res_df["Cross-Tier Setup"].isin(sel_ct)
