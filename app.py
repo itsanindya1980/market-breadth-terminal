@@ -773,7 +773,6 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
         alt_wt = "MCap" if synth_wt_mode == "Equal" else "Equal"
         _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, alt_wt)
         alt_rows = []
-        st.form_submit_button("🚀 Apply View & Filters", type="primary")
         if view_mode == "All Indices Overview":
             _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "Equal")
             _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "MCap")
@@ -873,7 +872,6 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             b_opts = ["Tactical (5P)", "Structural (10P)", rs_lbl, "RSI>50%"] + sm_lbls
             sel_b_curves = st.multiselect("Pane 6 Breadth Curves", b_opts, default=["Tactical (5P)", "Structural (10P)"])
             sel_rs_sets = st.multiselect("Pane 3 & 4 RS Sets", ["Broad RS", "Parent RS", "Raw Ratio & EMAs", "Individual SE (13/21/55)"], default=["Broad RS", "Parent RS"])
-        if st.form_submit_button("🔄 Update Chart", use_container_width=True):
             if st.session_state.get("breadth_mode_choice") != breadth_plot_choice:
                 st.session_state["breadth_mode_choice"] = breadth_plot_choice
                 st.rerun()
@@ -947,7 +945,6 @@ def main():
         with c_dt:
             as_of_date = st.date_input("As-Of Date", value=None, help="Blank = latest date; pick a past date for historical snapshot")
 
-        st.form_submit_button("Apply Settings")
     status_all = load_status()
     mkt_key = "NSE" if is_nse else "US"
     mkt_status = status_all.get(mkt_key, {})
@@ -1010,7 +1007,6 @@ def main():
             se_short = s_c1.selectbox("StockEdge Short", se_opts, index=1)
             se_mid = s_c2.selectbox("StockEdge Mid", se_opts, index=2)
             se_long = s_c3.selectbox("StockEdge Long", se_opts, index=4)
-            st.form_submit_button("✅ Apply RS & Benchmark Settings", use_container_width=True)
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
@@ -1029,6 +1025,7 @@ def main():
     with d3:
         bm_form_val = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], index=0, horizontal=True, key="bm_form_val")
 
+        st.form_submit_button("🚀 Apply View & Filters", type="primary")
     scoped_syms = set(meta_df["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     scoped_meta = meta_df[meta_df["symbol"].isin(scoped_syms)].copy()
 
