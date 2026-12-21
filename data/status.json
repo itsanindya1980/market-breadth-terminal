@@ -6,13 +6,13 @@
     "latest_delivery_date": "2026-12-21",
     "expected_date": "2026-12-21",
     "message": "NSE price & delivery data up to date (2026-12-21).",
-    "checked_at_utc": "2026-12-21 18:31 UTC"
+    "checked_at_utc": "2026-12-21 22:07 UTC"
   },
   "US": {
     "is_latest": true,
-    "latest_data_date": "2026-12-18",
-    "expected_date": "2026-12-18",
-    "message": "US market data is up to date (2026-12-18).",
-    "checked_at_utc": "2026-12-21 18:31 UTC"
+    "latest_data_date": "2026-12-21",
+    "expected_date": "2026-12-21",
+    "message": "US Official Market Data (NYSE/NASDAQ/AMEX Price & Volume) updated for 2026-12-21. Next scheduled check: Today at 6:00 PM EST.",
+    "checked_at_utc": "2026-12-21 22:10 UTC"
   }
 }
