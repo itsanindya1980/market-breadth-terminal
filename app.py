@@ -1029,6 +1029,8 @@ def main():
 
         st.form_submit_button("🚀 Apply View & Filters", type="primary")
     scoped_syms = set(meta_df["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
+    for _hc in ["macro_sector","sector","industry","basic_industry"]:
+        if _hc in meta_df.columns: meta_df[_hc] = meta_df[_hc].astype(str).str.strip().str.title()
     scoped_meta = meta_df[meta_df["symbol"].isin(scoped_syms)].copy()
 
     rows_data = list()
