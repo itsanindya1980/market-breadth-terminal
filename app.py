@@ -903,7 +903,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
     if picked_stock != "None (Use Group Above)":
         final_chart_name = picked_stock
         final_chart_syms = [picked_stock]
-        _sm_r = scoped_meta[scoped_meta["symbol"] == picked_stock]
+        _sym_only = picked_stock.split(" - ")[0].strip()
+        _sm_r = scoped_meta[scoped_meta["symbol"] == _sym_only]
         if not _sm_r.empty and "basic_industry" in _sm_r.columns:
             _p_bi = str(_sm_r["basic_industry"].iloc[0])
             _p_sy = scoped_meta[scoped_meta["basic_industry"] == _p_bi]["symbol"].tolist()
