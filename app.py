@@ -803,6 +803,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
                 if sn: alt_rows.append({"Name": nm, **sn})
         else:
             ppx = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(parent_syms)], alt_wt) if parent_name != broad_bench_short_name else _b_alt
+            psn = evaluate_group_snapshot(_dft, parent_syms, _bpx, _bpx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, _wt) if parent_syms else None
             for nm, gdf in active_df.groupby(group_col):
                 sn = evaluate_group_snapshot(df_tf, gdf["symbol"].tolist(), _b_alt, ppx, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, alt_wt)
                 if sn: alt_rows.append({"Name": nm, **sn})
