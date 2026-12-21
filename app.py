@@ -909,8 +909,8 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             _p_bi = str(_sm_r["basic_industry"].iloc[0])
             _p_sy = scoped_meta[scoped_meta["basic_industry"] == _p_bi]["symbol"].tolist()
             if _p_sy:
-                parent_px_for_chart = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(_p_sy)], synth_wt_mode)
-                parent_name_for_chart = _p_bi
+                p_px = build_synthetic_index_series(df_tf[df_tf["symbol"].isin(_p_sy)], synth_wt_mode)
+                p_nm = _p_bi
     elif picked_chart_item.startswith("[Row] "):
         row_name = picked_chart_item.replace("[Row] ", "", 1)
         final_chart_name = row_name
