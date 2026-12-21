@@ -747,6 +747,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 if _vm == "All Indices Overview": _gsyms = _imap.get(_sel_g, [])
                 elif _vm == "All Basic Industries": _gsyms = _sm[_sm["basic_industry"] == _sel_g]["symbol"].tolist()
                 else: _gsyms = _adf[_adf[_gc] == _sel_g]["symbol"].tolist() if _gc in _adf.columns else []
+                _gsyms = sorted(set(_gsyms))
                 if _gsyms and st.checkbox(f"Load Stock-Level 7-Regime Scanner for {_sel_g} ({len(_gsyms)} stocks)", value=False, key="run_t5_stks"):
                     _be = resolve_benchmark_px(_cbl, _imap, _mdf, _dft, _iraw, tf, _uoi, "Equal")
                     _bm = resolve_benchmark_px(_cbl, _imap, _mdf, _dft, _iraw, tf, _uoi, "MCap")
