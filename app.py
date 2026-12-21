@@ -1161,6 +1161,7 @@ def main():
         _dft = resample_stock_df(df_raw, _tf)
         _bpx = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, _dft, idx_raw, _tf, use_official_idx, _wt)
         out = []
+        psn = None
         if view_mode == "All Indices Overview":
             for nm, syms in sorted(indices_map.items()):
                 ov = get_stitched_index_series(idx_raw, nm, _tf, _dft, syms, "MCap")[0] if (use_official_idx and _wt=="MCap") else None
