@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-19",
+  "updated_date": "2026-12-21",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -10148,7 +10148,7 @@
       "sector": "Services",
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Trading & Distributors",
-      "shares": 9408000.0
+      "shares": 1.0
     },
     "ABMKNO": {
       "macro_sector": "Information Technology",
@@ -10960,7 +10960,7 @@
       "sector": "Capital Goods",
       "industry": "Industrial Products",
       "basic_industry": "Packaging",
-      "shares": 19166749.0
+      "shares": 1.0
     },
     "AMJLAND": {
       "macro_sector": "Consumer Discretionary",
@@ -11044,7 +11044,7 @@
       "sector": "Oil Gas & Consumable Fuels",
       "industry": "Consumable Fuels",
       "basic_industry": "Trading - Coal",
-      "shares": 56914150.0
+      "shares": 1.0
     },
     "ANNAPURNA": {
       "macro_sector": "Fast Moving Consumer Goods",
@@ -13515,7 +13515,7 @@
       "sector": "Services",
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Trading & Distributors",
-      "shares": 25020000.0
+      "shares": 1.0
     },
     "CGCL": {
       "macro_sector": "Financial Services",
@@ -14404,7 +14404,7 @@
       "sector": "Chemicals",
       "industry": "Chemicals & Petrochemicals",
       "basic_industry": "Specialty Chemicals",
-      "shares": 24180000.0
+      "shares": 1.0
     },
     "DEEPA": {
       "macro_sector": "Consumer Discretionary",
@@ -16812,7 +16812,7 @@
       "sector": "Media Entertainment & Publication",
       "industry": "Entertainment",
       "basic_industry": "Media & Entertainment",
-      "shares": 332400000.0
+      "shares": 1.0
     },
     "GRANDOAK": {
       "macro_sector": "Financial Services",
@@ -16854,7 +16854,7 @@
       "sector": "Consumer Services",
       "industry": "Leisure Services",
       "basic_industry": "Hotels & Resorts",
-      "shares": 70519135.0
+      "shares": 1.0
     },
     "GRAVITA": {
       "macro_sector": "Commodities",
@@ -20438,7 +20438,7 @@
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Footwear",
-      "shares": 18378382.0
+      "shares": 1.0
     },
     "KTKBANK": {
       "macro_sector": "Financial Services",
@@ -20473,7 +20473,7 @@
       "sector": "Financial Services",
       "industry": "Finance",
       "basic_industry": "Non Banking Financial Company (NBFC)",
-      "shares": 10602477.0
+      "shares": 1.0
     },
     "LAGNAM": {
       "macro_sector": "Consumer Discretionary",
@@ -21733,7 +21733,7 @@
       "sector": "Healthcare",
       "industry": "Pharmaceuticals & Biotechnology",
       "basic_industry": "Pharmaceuticals",
-      "shares": 14062815.0
+      "shares": 1.0
     },
     "MEDICAPQ": {
       "macro_sector": "Healthcare",
@@ -22811,7 +22811,7 @@
       "sector": "Fast Moving Consumer Goods",
       "industry": "Food Products",
       "basic_industry": "Animal Feed",
-      "shares": 300000000.0
+      "shares": 1.0
     },
     "MUKTAARTS": {
       "macro_sector": "Consumer Discretionary",
@@ -25331,7 +25331,7 @@
       "sector": "Consumer Durables",
       "industry": "Consumer Durables",
       "basic_industry": "Gems Jewellery and Watches",
-      "shares": 118126508.0
+      "shares": 1.0
     },
     "RADIANTCMS": {
       "macro_sector": "Services",
@@ -27144,7 +27144,7 @@
       "sector": "Textiles",
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
-      "shares": 34470000.0
+      "shares": 1.0
     },
     "SHEMAROO": {
       "macro_sector": "Consumer Discretionary",
@@ -27480,7 +27480,7 @@
       "sector": "Chemicals",
       "industry": "Fertilizers & Agrochemicals",
       "basic_industry": "Pesticides & Agrochemicals",
-      "shares": 436800000.0
+      "shares": 1.0
     },
     "SIL": {
       "macro_sector": "Consumer Discretionary",
