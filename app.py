@@ -1184,7 +1184,9 @@ def main():
             psn = evaluate_group_snapshot(_dft, parent_syms, _bpx, _bpx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, _wt) if (parent_syms and parent_name != broad_bench_short_name) else None
             for nm, gdf in active_df.groupby(group_col):
                 sn = evaluate_group_snapshot(_dft, gdf["symbol"].tolist(), _bpx, ppx, _tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, _wt)
-                if sn: out.append({"Name": nm, **sn})
+                if sn:
+                    if psn: sn.update({"Par Tac %":psn["Tac Stocks%"],"Par Str %":psn["Str Stocks%"],"Par Tac Chg":psn["Tac Stocks Chg"],"Par Broad M-Str":psn["Broad M-Str"],"Par Broad SE-Tac":psn["Broad SE-Tac"]})
+                    out.append({"Name": nm, **sn})
         return out
     def build_rows_for_tf(_tf):
         eq_l, mc_l = _build_wt(_tf, "Equal"), _build_wt(_tf, "MCap")
