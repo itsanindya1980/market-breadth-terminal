@@ -760,8 +760,10 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _sm2 = evaluate_group_snapshot(_dft, [_sy], _bm, _pm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
                         if _se and _sm2:
                             _psn_e = evaluate_group_snapshot(_dft, _gsyms, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
-                        _psn_m = evaluate_group_snapshot(_dft, _gsyms, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
-                        _rb = (_se if _swt == "Equal" else _sm2).copy()
+                        _se = _se[0] if isinstance(_se, tuple) else _se
+                        _sm2 = _sm2[0] if isinstance(_sm2, tuple) else _sm2
+                        if isinstance(_se, dict) and isinstance(_sm2, dict):
+                            _rb = dict(_se if _swt == "Equal" else _sm2)
                         for _px, _pmp, _bk in [("Eq", _psn_e, "Stocks"), ("MCap", _psn_m, "MCap")]:
                             if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
                         for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
