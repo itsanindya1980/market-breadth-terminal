@@ -744,7 +744,8 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _g_opts = df_t5["Name"].tolist() if not df_t5.empty else res_df["Name"].tolist()
             if _g_opts:
                 _sel_g = st.selectbox("Select Group / Index / Industry to Scan Stocks", _g_opts, index=0, key="t5_stk_grp")
-                if _vm == "All Indices Overview": _gsyms = _imap.get(_sel_g, [])
+                if _sel_g == "🌐 All Scoped Stocks": _gsyms = _sm["symbol"].dropna().unique().tolist()
+                elif _vm == "All Indices Overview": _gsyms = _imap.get(_sel_g, [])
                 elif _vm == "All Basic Industries": _gsyms = _sm[_sm["basic_industry"] == _sel_g]["symbol"].tolist()
                 else: _gsyms = _adf[_adf[_gc] == _sel_g]["symbol"].tolist() if _gc in _adf.columns else []
                 _gsyms = sorted(set(_gsyms))
@@ -755,7 +756,15 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                     _srows = []
+                    _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
+                    _bi_cache = {}
                     for _sy in sorted(_gsyms):
+                        if _sel_g == "🌐 All Scoped Stocks" and _sy in _bi_map:
+                            _sbi = _bi_map[_sy]
+                            if _sbi not in _bi_cache:
+                                _bsy = _sm[_sm["basic_industry"] == _sbi]["symbol"].tolist() or [_sy]
+                                _bi_cache[_sbi] = (build_synthetic_index_series(_dft[_dft["symbol"].isin(_bsy)], "Equal"), build_synthetic_index_series(_dft[_dft["symbol"].isin(_bsy)], "MCap"), evaluate_group_snapshot(_dft, _bsy, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal"), evaluate_group_snapshot(_dft, _bsy, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap"))
+                            _pe, _pm, _psn_e, _psn_m = _bi_cache[_sbi]
                         _se = evaluate_group_snapshot(_dft, [_sy], _be, _pe, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
                         _sm2 = evaluate_group_snapshot(_dft, [_sy], _bm, _pm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
                         if _se and _sm2:
@@ -916,6 +925,11 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             _idxs = sorted([k for k, v in indices_map.items() if _sym_only in v])
             _idx_s = f"  |  🏛️ Indices: **{", ".join(_idxs)}**" if _idxs else ""
             st.info(f"🧭 **{_sym_only}** Classification: **{_trail}**{_idx_s}")
+            if "basic_industry" in _r0 and pd.notna(_r0["basic_industry"]) and st.button(f"⬆️ Jump Hierarchy to {_r0['basic_industry']}", key="jump_hier_btn"):
+                st.session_state["vm_radio"] = "Drill-Down Hierarchy"
+                for _sk, _sc in [("sel_macro_box","macro_sector"),("sel_sec_box","sector"),("sel_ind_box","industry"),("sel_basic_box","basic_industry")]:
+                    if _sc in _r0 and pd.notna(_r0[_sc]): st.session_state[_sk] = str(_r0[_sc])
+                st.rerun()
         if not _sm_r.empty and "basic_industry" in _sm_r.columns:
             _p_bi = str(_sm_r["basic_industry"].iloc[0])
             _p_sy = scoped_meta[scoped_meta["basic_industry"] == _p_bi]["symbol"].tolist()
@@ -1060,7 +1074,7 @@ def main():
     with st.form("ctrl_batch_form"):
         d1, d2, d3 = st.columns(3)
     with d1:
-        view_mode = st.radio("View Level", ["All Indices Overview", "All Basic Industries", "Drill-Down Hierarchy"], horizontal=True)
+        view_mode = st.radio("View Level", ["All Indices Overview", "All Basic Industries", "Drill-Down Hierarchy"], horizontal=True, key="vm_radio")
     with d2:
         index_list = ["All Universe"] + sorted(indices_map.keys())
         def_i = index_list.index("Nifty 500") if (is_nse and "Nifty 500" in index_list) else (index_list.index("S&P 500") if "S&P 500" in index_list else 0)
@@ -1132,23 +1146,23 @@ def main():
         parent_name_for_chart = broad_bench_short_name
     else:
         macro_opts = ["All Macro Sectors"] + sorted(scoped_meta["macro_sector"].dropna().unique().tolist())
-        sel_macro = st.selectbox("2. Macro Sector", macro_opts)
+        sel_macro = st.selectbox("2. Macro Sector", macro_opts, key="sel_macro_box")
 
         d4, d5, d6 = st.columns(3)
         sub_m1 = scoped_meta if sel_macro == "All Macro Sectors" else scoped_meta[scoped_meta["macro_sector"] == sel_macro]
         with d4:
             sec_opts = ["All Sectors"] + sorted(sub_m1["sector"].dropna().unique().tolist())
-            sel_sec = st.selectbox("3. Sector", sec_opts)
+            sel_sec = st.selectbox("3. Sector", sec_opts, key="sel_sec_box")
 
         sub_m2 = sub_m1 if sel_sec == "All Sectors" else sub_m1[sub_m1["sector"] == sel_sec]
         with d5:
             ind_opts = ["All Industries"] + sorted(sub_m2["industry"].dropna().unique().tolist())
-            sel_ind = st.selectbox("4. Industry", ind_opts)
+            sel_ind = st.selectbox("4. Industry", ind_opts, key="sel_ind_box")
 
         sub_m3 = sub_m2 if sel_ind == "All Industries" else sub_m2[sub_m2["industry"] == sel_ind]
         with d6:
             basic_opts = ["All Basic Industries"] + sorted(sub_m3["basic_industry"].dropna().unique().tolist())
-            sel_basic = st.selectbox("5. Basic Industry", basic_opts)
+            sel_basic = st.selectbox("5. Basic Industry", basic_opts, key="sel_basic_box")
 
         if sel_macro == "All Macro Sectors":
             group_col = "macro_sector"
