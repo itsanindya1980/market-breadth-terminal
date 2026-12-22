@@ -905,6 +905,12 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         final_chart_syms = [picked_stock]
         _sym_only = picked_stock.split(" - ")[0].strip()
         _sm_r = scoped_meta[scoped_meta["symbol"] == _sym_only]
+        if not _sm_r.empty:
+            _r0 = _sm_r.iloc[0]
+            _trail = " → ".join([str(_r0[c]) for c in ["macro_sector","sector","industry","basic_industry"] if c in _r0 and pd.notna(_r0[c])])
+            _idxs = sorted([k for k, v in indices_map.items() if _sym_only in v])
+            _idx_s = f"  |  🏛️ Indices: **{", ".join(_idxs)}**" if _idxs else ""
+            st.info(f"🧭 **{_sym_only}** Classification: **{_trail}**{_idx_s}")
         if not _sm_r.empty and "basic_industry" in _sm_r.columns:
             _p_bi = str(_sm_r["basic_industry"].iloc[0])
             _p_sy = scoped_meta[scoped_meta["basic_industry"] == _p_bi]["symbol"].tolist()
