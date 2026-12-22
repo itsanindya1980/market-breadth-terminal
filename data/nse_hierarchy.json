@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-21",
+  "updated_date": "2026-12-22",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -8797,7 +8797,6 @@
       "NORBTEAEXP",
       "NORTHARC",
       "NOVAAGRI",
-      "NOVARTIND",
       "NPBET",
       "NPST",
       "NRAIL",
@@ -9057,6 +9056,7 @@
       "RAJRILTD",
       "RAJSREESUG",
       "RAJTV",
+      "RAJVIR",
       "RALLIS",
       "RAMANEWS",
       "RAMAPHO",
@@ -9792,7 +9792,6 @@
       "VIPCLOTHNG",
       "VIPIND",
       "VIPULLTD",
-      "VIRAT",
       "VIRINCHI",
       "VIRTUALG",
       "VISACHROME",
@@ -21593,7 +21592,7 @@
       "sector": "Automobile and Auto Components",
       "industry": "Auto Components",
       "basic_industry": "Tyres & Rubber Products",
-      "shares": 28617281.0
+      "shares": 1.0
     },
     "MATRIMONY": {
       "macro_sector": "Consumer Discretionary",
@@ -23618,13 +23617,6 @@
       "basic_industry": "Fertilizers",
       "shares": 1.0
     },
-    "NOVARTIND": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 24690797.0
-    },
     "NPBET": {
       "macro_sector": "Other",
       "sector": "Other",
@@ -25437,6 +25429,13 @@
       "industry": "Entertainment",
       "basic_industry": "TV Broadcasting & Software Production",
       "shares": 51913344.0
+    },
+    "RAJVIR": {
+      "macro_sector": "Consumer Discretionary",
+      "sector": "Textiles",
+      "industry": "Textiles & Apparels",
+      "basic_industry": "Other Textile Products",
+      "shares": 0.0
     },
     "RALLIS": {
       "macro_sector": "Commodities",
@@ -30582,13 +30581,6 @@
       "industry": "Realty",
       "basic_industry": "Residential Commercial Projects",
       "shares": 1.0
-    },
-    "VIRAT": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 14523339.0
     },
     "VIRINCHI": {
       "macro_sector": "Information Technology",
