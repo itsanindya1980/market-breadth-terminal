@@ -761,7 +761,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         if _se and _sm2:
                             _psn_e = evaluate_group_snapshot(_dft, _gsyms, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
                         _psn_m = evaluate_group_snapshot(_dft, _gsyms, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
-                        _rb = dict(_se if _swt == "Equal" else _sm2)
+                        _rb = (_se if _swt == "Equal" else _sm2).copy()
                         for _px, _pmp, _bk in [("Eq", _psn_e, "Stocks"), ("MCap", _psn_m, "MCap")]:
                             if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
                         for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
