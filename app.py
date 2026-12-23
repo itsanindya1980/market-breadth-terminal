@@ -786,6 +786,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _sm2 = evaluate_group_snapshot(_dft, [_sy], _bm, _pm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
                         if _se and _sm2:
                             _psn_e = evaluate_group_snapshot(_dft, _gsyms, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
+                            _psn_m = evaluate_group_snapshot(_dft, _gsyms, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
                         _se = _se[0] if isinstance(_se, tuple) else _se
                         _sm2 = _sm2[0] if isinstance(_sm2, tuple) else _sm2
                         if isinstance(_se, dict) and isinstance(_sm2, dict):
