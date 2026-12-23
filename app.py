@@ -788,14 +788,14 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _sm2 = _sm2[0] if isinstance(_sm2, tuple) else _sm2
                         if isinstance(_se, dict) and isinstance(_sm2, dict):
                             _rb = dict(_se if _swt == "Equal" else _sm2)
-                        _pe_raw = locals().get("_psn_e"); _pm_raw = locals().get("_psn_m")
-                        _pe2 = _pe_raw[0] if isinstance(_pe_raw, tuple) else _pe_raw
-                        _pm2 = _pm_raw[0] if isinstance(_pm_raw, tuple) else _pm_raw
-                        for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
-                            if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
-                        for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
-                            for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
-                            _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
+                            _pe_raw = _psn_e; _pm_raw = _psn_m
+                            _pe2 = _pe_raw[0] if isinstance(_pe_raw, tuple) else _pe_raw
+                            _pm2 = _pm_raw[0] if isinstance(_pm_raw, tuple) else _pm_raw
+                            for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
+                                if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
+                            for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
+                                for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
+                                _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
                         return _srows
                     _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _psn_e, _psn_m, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                     if _srows:
