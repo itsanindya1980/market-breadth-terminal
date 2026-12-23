@@ -769,6 +769,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                     @st.cache_data(ttl=1800, show_spinner=False)
                     def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _pe_in, _pm_in, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+                        _srows = []
                         _psn_e, _psn_m = _pe_in, _pm_in
                         _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                         _srows = []
