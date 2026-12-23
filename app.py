@@ -797,7 +797,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                     if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
                                 for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
                                     for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
-                                    _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
+                            _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
                             return _srows
                     _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, None, None, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                     if _srows:
