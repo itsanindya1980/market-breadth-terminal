@@ -772,36 +772,33 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                         _srows = []
                         _psn_e, _psn_m = _pe_in, _pm_in
-                        _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
-                        _srows = []
-                        _psn_e, _psn_m = _pe_in, _pm_in
                         _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
-                    _bi_cache = {}
-                    if _sel_g not in ("🌐 All Scoped Stocks", "All NSE Listed (EQ)") and len(_gsyms_t) <= 600:
-                        _psn_e = evaluate_group_snapshot(_dft, _gsyms_t, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
-                        _psn_m = evaluate_group_snapshot(_dft, _gsyms_t, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
-                    for _sy in sorted(_gsyms_t):
-                        if _sel_g == "🌐 All Scoped Stocks" and _sy in _bi_map:
-                            _sbi = _bi_map[_sy]
-                            if _sbi not in _bi_cache:
-                                _bsy = _sm[_sm["basic_industry"] == _sbi]["symbol"].tolist() or [_sy]
-                                _bi_cache[_sbi] = (build_synthetic_index_series(_dft[_dft["symbol"].isin(_bsy)], "Equal"), build_synthetic_index_series(_dft[_dft["symbol"].isin(_bsy)], "MCap"), evaluate_group_snapshot(_dft, _bsy, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal"), evaluate_group_snapshot(_dft, _bsy, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap"))
-                            _pe, _pm, _psn_e, _psn_m = _bi_cache[_sbi]
-                        _se = evaluate_group_snapshot(_dft, [_sy], _be, _pe, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
-                        _sm2 = evaluate_group_snapshot(_dft, [_sy], _bm, _pm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
-                        _se = _se[0] if isinstance(_se, tuple) else _se
-                        _sm2 = _sm2[0] if isinstance(_sm2, tuple) else _sm2
-                        if isinstance(_se, dict) and isinstance(_sm2, dict):
-                            _rb = dict(_se if _swt == "Equal" else _sm2)
-                            _pe_raw = _psn_e; _pm_raw = _psn_m
-                            _pe2 = _pe_raw[0] if isinstance(_pe_raw, tuple) else _pe_raw
-                            _pm2 = _pm_raw[0] if isinstance(_pm_raw, tuple) else _pm_raw
-                            for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
-                                if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
-                            for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
-                                for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
-                                _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
-                        return _srows
+                        _bi_cache = {}
+                        if _sel_g not in ("🌐 All Scoped Stocks", "All NSE Listed (EQ)") and len(_gsyms_t) <= 600:
+                            _psn_e = evaluate_group_snapshot(_dft, _gsyms_t, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
+                            _psn_m = evaluate_group_snapshot(_dft, _gsyms_t, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
+                        for _sy in sorted(_gsyms_t):
+                            if _sel_g == "🌐 All Scoped Stocks" and _sy in _bi_map:
+                                _sbi = _bi_map[_sy]
+                                if _sbi not in _bi_cache:
+                                    _bsy = _sm[_sm["basic_industry"] == _sbi]["symbol"].tolist() or [_sy]
+                                    _bi_cache[_sbi] = (build_synthetic_index_series(_dft[_dft["symbol"].isin(_bsy)], "Equal"), build_synthetic_index_series(_dft[_dft["symbol"].isin(_bsy)], "MCap"), evaluate_group_snapshot(_dft, _bsy, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal"), evaluate_group_snapshot(_dft, _bsy, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap"))
+                                _pe, _pm, _psn_e, _psn_m = _bi_cache[_sbi]
+                            _se = evaluate_group_snapshot(_dft, [_sy], _be, _pe, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
+                            _sm2 = evaluate_group_snapshot(_dft, [_sy], _bm, _pm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
+                            _se = _se[0] if isinstance(_se, tuple) else _se
+                            _sm2 = _sm2[0] if isinstance(_sm2, tuple) else _sm2
+                            if isinstance(_se, dict) and isinstance(_sm2, dict):
+                                _rb = dict(_se if _swt == "Equal" else _sm2)
+                                _pe_raw = _psn_e; _pm_raw = _psn_m
+                                _pe2 = _pe_raw[0] if isinstance(_pe_raw, tuple) else _pe_raw
+                                _pm2 = _pm_raw[0] if isinstance(_pm_raw, tuple) else _pm_raw
+                                for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
+                                    if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
+                                for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
+                                    for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
+                                    _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
+                            return _srows
                     _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, None, None, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                     if _srows:
                         _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf["Brd Tac Chg"] = _sdf["Tac Stocks Chg"]; _sdf["Brd Str Chg"] = _sdf["Str Stocks Chg"]; _sdf = _tag_regimes(_sdf)
