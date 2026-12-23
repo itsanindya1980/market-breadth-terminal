@@ -768,9 +768,10 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                     @st.cache_data(ttl=1800, show_spinner=False)
-                    def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _psn_e, _psn_m, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+                    def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _pe_in, _pm_in, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
                         _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                         _srows = []
+                        _psn_e, _psn_m = _pe_in, _pm_in
                         _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
                     _bi_cache = {}
                     for _sy in sorted(_gsyms):
