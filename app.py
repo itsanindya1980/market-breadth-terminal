@@ -809,7 +809,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _sdf_v = _sdf[_stk_m][_scols].sort_values(["Broad (Eq-All)","Broad SE-Tac"], ascending=[True,False])
                         if _sdf_v.empty: st.info("No constituent stocks match the active filter pills.")
                         else:
-                            try: st.dataframe(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
+                            try: st.dataframe((style_heatmap(_sdf_v, pct_cols, signed_cols) if len(_sdf_v) <= 400 else _sdf_v.set_index("Name")), use_container_width=True, height=380)
                             except Exception: st.dataframe(_sdf_v.set_index("Name"), use_container_width=True, height=380)
                         st.download_button("📥 Export Stock-Level 7-Regime Scanner (CSV)", _sdf_v.to_csv(index=False).encode("utf-8"), f"stock_regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_t5_stk")
 
