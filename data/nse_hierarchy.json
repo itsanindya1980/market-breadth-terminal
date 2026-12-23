@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-22",
+  "updated_date": "2026-12-23",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -7382,7 +7382,6 @@
       "CLEANMAX",
       "CLEDUCATE",
       "CLSEL",
-      "CMICABLES",
       "CMLL",
       "CMPDI",
       "CMRGREEN",
@@ -9056,7 +9055,6 @@
       "RAJRILTD",
       "RAJSREESUG",
       "RAJTV",
-      "RAJVIR",
       "RALLIS",
       "RAMANEWS",
       "RAMAPHO",
@@ -9352,6 +9350,7 @@
       "SIL",
       "SILGO",
       "SILINV",
+      "SILLVERTON",
       "SILVER",
       "SILVER001",
       "SILVER1",
@@ -9518,6 +9517,7 @@
       "SUVIDHAA",
       "SUYOG",
       "SUZLON",
+      "SVATANTRA",
       "SVGLOBAL",
       "SVLL",
       "SVPGLOB",
@@ -11302,7 +11302,7 @@
       "sector": "Metals",
       "industry": "Non - Ferrous Metals",
       "basic_industry": "Copper & Copper Products",
-      "shares": 0.0
+      "shares": 1.0
     },
     "ARDEE": {
       "macro_sector": "Commodities",
@@ -13711,13 +13711,6 @@
       "industry": "Agricultural Food & Other Products",
       "basic_industry": "Other Agricultural Products",
       "shares": 1.0
-    },
-    "CMICABLES": {
-      "macro_sector": "Industrials",
-      "sector": "Capital Goods",
-      "industry": "Industrial Products",
-      "basic_industry": "Cables - Electricals",
-      "shares": 16027457.0
     },
     "CMLL": {
       "macro_sector": "Energy",
@@ -22502,7 +22495,7 @@
       "sector": "Services",
       "industry": "Commercial Services & Supplies",
       "basic_industry": "Diversified Commercial Services",
-      "shares": 96041200.0
+      "shares": 1.0
     },
     "MONQ50": {
       "macro_sector": "Other",
@@ -25430,13 +25423,6 @@
       "basic_industry": "TV Broadcasting & Software Production",
       "shares": 51913344.0
     },
-    "RAJVIR": {
-      "macro_sector": "Consumer Discretionary",
-      "sector": "Textiles",
-      "industry": "Textiles & Apparels",
-      "basic_industry": "Other Textile Products",
-      "shares": 0.0
-    },
     "RALLIS": {
       "macro_sector": "Commodities",
       "sector": "Chemicals",
@@ -27502,6 +27488,13 @@
       "basic_industry": "Investment Company",
       "shares": 1.0
     },
+    "SILLVERTON": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SILVER": {
       "macro_sector": "Other",
       "sector": "Other",
@@ -28663,6 +28656,13 @@
       "industry": "Electrical Equipment",
       "basic_industry": "Heavy Electrical Equipment",
       "shares": 1.0
+    },
+    "SVATANTRA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "SVGLOBAL": {
       "macro_sector": "Consumer Discretionary",
