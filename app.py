@@ -743,7 +743,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx
             _g_opts = df_t5["Name"].tolist() if not df_t5.empty else res_df["Name"].tolist()
             if _g_opts:
-                _sel_g = st.selectbox("Select Group / Index / Industry to Scan Stocks", _g_opts, index=0, key="t5_stk_grp")
+                _sel_g = st.selectbox("Select Group / Index / Industry to Scan Stocks", ["🌐 All Scoped Stocks"] + _g_opts, index=0, key="t5_stk_grp")
                 if _sel_g == "🌐 All Scoped Stocks": _gsyms = _sm["symbol"].dropna().unique().tolist()
                 elif _vm == "All Indices Overview": _gsyms = _imap.get(_sel_g, [])
                 elif _vm == "All Basic Industries": _gsyms = _sm[_sm["basic_industry"] == _sel_g]["symbol"].tolist()
