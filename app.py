@@ -150,9 +150,21 @@ def calc_rs_metrics(asset_px, bench_px, m_periods, se_periods):
             d[f"{k}_chg"] = float(sr.iloc[-1]-sr.iloc[-2]) if len(sr)>=2 and pd.notna(sr.iloc[-2]) else 0.0
     return m_res, se_res, raw_rs
 
+_SYM_GRP_CACHE = {}
+def _get_sub_df(df_tf, symbols):
+    k = id(df_tf)
+    m = _SYM_GRP_CACHE.get(k)
+    if m is None:
+        if len(_SYM_GRP_CACHE) > 8: _SYM_GRP_CACHE.clear()
+        m = dict(tuple(df_tf.groupby("symbol", sort=False)))
+        _SYM_GRP_CACHE[k] = m
+    if len(symbols) == 1: return m.get(symbols[0], df_tf.iloc[0:0])
+    parts = [m[s] for s in symbols if s in m]
+    return pd.concat(parts, ignore_index=True) if parts else df_tf.iloc[0:0]
+
 @st.cache_data(show_spinner=False, max_entries=500)
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
-    sub = df_tf[df_tf["symbol"].isin(symbols)].copy()
+    sub = _get_sub_df(df_tf, list(symbols))
     if sub.empty:
         return None
 
@@ -755,8 +767,11 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _pe = build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "Equal")
                     _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
-                    _srows = []
-                    _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
+                    @st.cache_data(ttl=1800, show_spinner=False)
+                    def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _psn_e, _psn_m, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+                        _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
+                        _srows = []
+                        _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
                     _bi_cache = {}
                     for _sy in sorted(_gsyms):
                         if _sel_g == "🌐 All Scoped Stocks" and _sy in _bi_map:
@@ -781,6 +796,8 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
                             for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
                         _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
+                        return _srows
+                    _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _psn_e, _psn_m, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                     if _srows:
                         _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf["Brd Tac Chg"] = _sdf["Tac Stocks Chg"]; _sdf["Brd Str Chg"] = _sdf["Str Stocks Chg"]; _sdf = _tag_regimes(_sdf)
                         _scols = [c for c in ["Name","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)","Abs Price State","Action Bias","Flow Conviction","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%","Deliv %"] if c in _sdf.columns]
@@ -1234,7 +1251,12 @@ def main():
                     if psn: sn.update({"Par Tac %":psn["Tac Stocks%"],"Par Str %":psn["Str Stocks%"],"Par Tac Chg":psn["Tac Stocks Chg"],"Par Broad M-Str":psn["Broad M-Str"],"Par Broad SE-Tac":psn["Broad SE-Tac"]})
                     out.append({"Name": nm, **sn})
         return out
+    @st.cache_data(ttl=1800, show_spinner=False)
+    def _cached_rows_impl(_tf, _vm, _sc, _ma, _se, _in, _ba, _vl, _mt, _st, _rw, _ns, _sw, _bb):
+        return _build_rows_uncached(_tf)
     def build_rows_for_tf(_tf):
+        return _cached_rows_impl(_tf, view_mode, sel_index_scope, sel_macro, sel_sec, sel_ind, sel_basic, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, broad_bench_choice)
+    def _build_rows_uncached(_tf):
         eq_l, mc_l = _build_wt(_tf, "Equal"), _build_wt(_tf, "MCap")
         base_l = eq_l if synth_wt_mode == "Equal" else mc_l
         eq_m, mc_m = {r["Name"]: r for r in eq_l}, {r["Name"]: r for r in mc_l}
