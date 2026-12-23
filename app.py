@@ -1255,7 +1255,7 @@ def main():
     def _cached_rows_impl(_tf, _vm, _sc, _ma, _se, _in, _ba, _vl, _mt, _st, _rw, _ns, _sw, _bb):
         return _build_rows_uncached(_tf)
     def build_rows_for_tf(_tf):
-        return _cached_rows_impl(_tf, view_mode, locals().get("sel_index_scope",""), sel_macro, sel_sec, sel_ind, sel_basic, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, locals().get("broad_bench_choice",""))
+        return _cached_rows_impl(_tf, view_mode, len(scoped_syms), broad_bench_short_name, parent_name, len(active_df), vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, 0, 0)
     def _build_rows_uncached(_tf):
         eq_l, mc_l = _build_wt(_tf, "Equal"), _build_wt(_tf, "MCap")
         base_l = eq_l if synth_wt_mode == "Equal" else mc_l
