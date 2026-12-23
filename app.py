@@ -684,7 +684,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             return np.select([_bo, _bu], ["🚀 Outperformer", "🔻 Underperformer"], default="⚖️ Neutral")
         d["Cross-Tier (Eq-All)"] = _mk_ct(d["Broad (Eq-All)"], d["Parent (Eq-All)"], "Eq")
         d["Cross-Tier (MCap-All)"] = _mk_ct(d["Broad (MCap-All)"], d["Parent (MCap-All)"], "MCap")
-        d["Cross-Tier Setup"] = d["Cross-Tier (Eq-All)"]
+        d["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"] = d["Cross-Tier (Eq-All)"]
         s20 = d["SMA 20%"] if "SMA 20%" in d else d["SMA 12%"]
         s50 = d["SMA 50%"] if "SMA 50%" in d else d["SMA 24%"]
         d["Abs Price State"] = np.select([(s20>=50)&(s50>=50), (s20>=45)|(d["Brd Tac Chg"]>5)], ["✅ Above SMAs (>20 & >50)", "🌱 Base / Turnup (>20 or Rising)"], default="🔻 Below SMAs (<20 & <50)")
@@ -733,21 +733,21 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t5:
         all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
-        _hide_p = set(res_df["Cross-Tier Setup"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
+        _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         all_ct = ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"] if _hide_p else ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]
         f_basis = st.radio("Scanner Filter Basis (Independent of Global Weightings)", ["Either (Any Match)", "Equal-All", "MCap-All"], index=0, horizontal=True, key="t5_f_basis")
         c_f1, c_f2 = st.columns(2)
         sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
-        _hide_p = set(res_df["Cross-Tier Setup"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
+        _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         sel_ct = c_f2.multiselect("Filter by Cross-Tier Setup", all_ct, default=all_ct, key=f"ct_filter_pills_v8_{_hide_p}")
-        _hide_p = set(res_df["Cross-Tier Setup"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
+        _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         rg_cols = [c for c in ["Name","Stocks","Broad (Eq-All)","Broad (MCap-All)",*([] if _hide_p else ["Parent (Eq-All)","Parent (MCap-All)"]),"Cross-Tier (Eq-All)","Cross-Tier (MCap-All)","Abs Price State","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
         _mb = res_df["Broad (Eq-All)"].isin(sel_b) if f_basis=="Equal-All" else (res_df["Broad (MCap-All)"].isin(sel_b) if f_basis=="MCap-All" else (res_df["Broad (Eq-All)"].isin(sel_b)|res_df["Broad (MCap-All)"].isin(sel_b)))
         _mc = res_df["Cross-Tier (Eq-All)"].isin(sel_ct) if f_basis=="Equal-All" else (res_df["Cross-Tier (MCap-All)"].isin(sel_ct) if f_basis=="MCap-All" else (res_df["Cross-Tier (Eq-All)"].isin(sel_ct)|res_df["Cross-Tier (MCap-All)"].isin(sel_ct)))
         m_f = _mb & _mc
         df_t5 = res_df[m_f][rg_cols].sort_values(["Broad (Eq-All)","RASI"], ascending=[True,False])
         st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=450)
-        exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b) & exp_df["Cross-Tier Setup"].isin(sel_ct)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
+        exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b) & exp_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].isin(sel_ct)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
         st.download_button("📥 Export 7-Regime Multi-Tier Scanner (CSV)", exp_t5.to_csv(index=False).encode("utf-8"), f"regime_scanner_7state_{tf_tag}.csv", "text/csv", key="dl_tab5_v7")
         if _sctx is not None:
             st.divider()
@@ -778,7 +778,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                             _psn_e = evaluate_group_snapshot(_dft, _gsyms_t, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
                             _psn_m = evaluate_group_snapshot(_dft, _gsyms_t, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
                         for _sy in sorted(_gsyms_t):
-                            if _sel_g == "🌐 All Scoped Stocks" and _sy in _bi_map:
+                            if _sy in _bi_map:
                                 _sbi = _bi_map[_sy]
                                 if _sbi not in _bi_cache:
                                     _bsy = _sm[_sm["basic_industry"] == _sbi]["symbol"].tolist() or [_sy]
