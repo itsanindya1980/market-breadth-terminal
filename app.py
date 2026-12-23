@@ -802,7 +802,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                 for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
                                 _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
                         return _srows
-                    _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _psn_e, _psn_m, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                    _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, None, None, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                     if _srows:
                         _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf["Brd Tac Chg"] = _sdf["Tac Stocks Chg"]; _sdf["Brd Str Chg"] = _sdf["Str Stocks Chg"]; _sdf = _tag_regimes(_sdf)
                         _scols = [c for c in ["Name","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)","Abs Price State","Action Bias","Flow Conviction","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%","Deliv %"] if c in _sdf.columns]
