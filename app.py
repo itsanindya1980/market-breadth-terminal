@@ -777,7 +777,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _psn_e, _psn_m = _pe_in, _pm_in
                         _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
                     _bi_cache = {}
-                    if _sel_g != "🌐 All Scoped Stocks":
+                    if _sel_g not in ("🌐 All Scoped Stocks", "All NSE Listed (EQ)") and len(_gsyms_t) <= 600:
                         _psn_e = evaluate_group_snapshot(_dft, _gsyms_t, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
                         _psn_m = evaluate_group_snapshot(_dft, _gsyms_t, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
                     for _sy in sorted(_gsyms_t):
