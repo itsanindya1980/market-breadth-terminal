@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-23",
+  "updated_date": "2026-12-24",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -7030,6 +7030,7 @@
       "APOLLOTYRE",
       "APOLSINHOT",
       "APOORVA",
+      "APPLCONTNR",
       "APTECHT",
       "APTUS",
       "AQYLON",
@@ -7326,6 +7327,7 @@
       "CAPTRUST",
       "CARBORUNIV",
       "CARERATING",
+      "CARLINDIA",
       "CARRARO",
       "CARTRADE",
       "CARYSIL",
@@ -8004,6 +8006,7 @@
       "HONAUT",
       "HONDAPOWER",
       "HORIZONIND",
+      "HOTELPOLO",
       "HPAL",
       "HPIL",
       "HPL",
@@ -9695,6 +9698,7 @@
       "UFO",
       "UGARSUGAR",
       "UGROCAP",
+      "UJINPHARMA",
       "UJJIVANSFB",
       "ULTRACEMCO",
       "ULTRAMAR",
@@ -11248,6 +11252,13 @@
       "basic_industry": "Other Financial Services",
       "shares": 1.0
     },
+    "APPLCONTNR": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "APTECHT": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Consumer Services",
@@ -12702,7 +12713,7 @@
       "sector": "Financial Services",
       "industry": "Finance",
       "basic_industry": "Holding Company",
-      "shares": 31366175.0
+      "shares": 1.0
     },
     "BIMETAL": {
       "macro_sector": "Consumer Discretionary",
@@ -13319,6 +13330,13 @@
       "industry": "Capital Markets",
       "basic_industry": "Ratings",
       "shares": 1.0
+    },
+    "CARLINDIA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "CARRARO": {
       "macro_sector": "Consumer Discretionary",
@@ -18065,6 +18083,13 @@
       "industry": "Realty",
       "basic_industry": "Residential Commercial Projects",
       "shares": 1.0
+    },
+    "HOTELPOLO": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "HPAL": {
       "macro_sector": "Commodities",
@@ -27489,11 +27514,11 @@
       "shares": 1.0
     },
     "SILLVERTON": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Commodities",
+      "sector": "Forest Materials",
+      "industry": "Paper Forest & Jute Products",
+      "basic_industry": "Paper & Paper Products",
+      "shares": 1.0
     },
     "SILVER": {
       "macro_sector": "Other",
@@ -28658,11 +28683,11 @@
       "shares": 1.0
     },
     "SVATANTRA": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Financial Services",
+      "sector": "Financial Services",
+      "industry": "Finance",
+      "basic_industry": "Microfinance Institutions",
+      "shares": 1.0
     },
     "SVGLOBAL": {
       "macro_sector": "Consumer Discretionary",
@@ -29902,6 +29927,13 @@
       "industry": "Finance",
       "basic_industry": "Non Banking Financial Company (NBFC)",
       "shares": 1.0
+    },
+    "UJINPHARMA": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "UJJIVANSFB": {
       "macro_sector": "Financial Services",
