@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-24",
+  "updated_date": "2026-12-25",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -7486,6 +7486,7 @@
       "DEEPAKFERT",
       "DEEPAKNTR",
       "DEEPINDS",
+      "DEFENCBEES",
       "DEFENCE",
       "DELHIVERY",
       "DELPHIFX",
@@ -11253,11 +11254,11 @@
       "shares": 1.0
     },
     "APPLCONTNR": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Industrials",
+      "sector": "Capital Goods",
+      "industry": "Industrial Products",
+      "basic_industry": "Other Industrial Products",
+      "shares": 1.0
     },
     "APTECHT": {
       "macro_sector": "Consumer Discretionary",
@@ -13332,11 +13333,11 @@
       "shares": 1.0
     },
     "CARLINDIA": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Fast Moving Consumer Goods",
+      "sector": "Fast Moving Consumer Goods",
+      "industry": "Beverages",
+      "basic_industry": "Breweries & Distilleries",
+      "shares": 1.0
     },
     "CARRARO": {
       "macro_sector": "Consumer Discretionary",
@@ -14443,6 +14444,13 @@
       "industry": "Oil",
       "basic_industry": "Oil Equipment & Services",
       "shares": 1.0
+    },
+    "DEFENCBEES": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "DEFENCE": {
       "macro_sector": "Other",
@@ -18085,11 +18093,11 @@
       "shares": 1.0
     },
     "HOTELPOLO": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Consumer Discretionary",
+      "sector": "Consumer Services",
+      "industry": "Leisure Services",
+      "basic_industry": "Hotels & Resorts",
+      "shares": 1.0
     },
     "HPAL": {
       "macro_sector": "Commodities",
@@ -29929,11 +29937,11 @@
       "shares": 1.0
     },
     "UJINPHARMA": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Commodities",
+      "sector": "Chemicals",
+      "industry": "Chemicals & Petrochemicals",
+      "basic_industry": "Trading - Chemicals",
+      "shares": 1.0
     },
     "UJJIVANSFB": {
       "macro_sector": "Financial Services",
