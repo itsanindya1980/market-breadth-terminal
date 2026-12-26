@@ -738,8 +738,9 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         f_basis = st.radio("Scanner Filter Basis (Independent of Global Weightings)", ["Either (Any Match)", "Equal-All", "MCap-All"], index=0, horizontal=True, key="t5_f_basis")
         c_f1, c_f2 = st.columns(2)
         sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
+        _ct9 = sorted(set(res_df["Cross-Tier (Eq-All)"]).union(res_df["Cross-Tier (MCap-All)"]).union(["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]))
         _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
-        sel_ct = c_f2.multiselect("Filter by Cross-Tier Setup", all_ct, default=all_ct, key=f"ct_filter_pills_v8_{_hide_p}")
+        sel_ct = st.pills("Filter by Cross-Tier Setup", _ct9, default=_ct9, selection_mode="multi", key="t5_f_ct")
         _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         rg_cols = [c for c in ["Name","Stocks","Broad (Eq-All)","Broad (MCap-All)",*([] if _hide_p else ["Parent (Eq-All)","Parent (MCap-All)"]),"Cross-Tier (Eq-All)","Cross-Tier (MCap-All)","Abs Price State","Action Bias","Flow Conviction","Brd Tac %","Brd Tac Chg","Brd Str %","Brd Str Chg","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%",f"Vol>{vol_lookback}P %","Deliv %","RASI","RASI Chg"] if c in res_df.columns]
         _mb = res_df["Broad (Eq-All)"].isin(sel_b) if f_basis=="Equal-All" else (res_df["Broad (MCap-All)"].isin(sel_b) if f_basis=="MCap-All" else (res_df["Broad (Eq-All)"].isin(sel_b)|res_df["Broad (MCap-All)"].isin(sel_b)))
@@ -807,6 +808,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _smc = (_sdf["Cross-Tier (Eq-All)"].isin(sel_ct) if f_basis=="Equal-All" else (_sdf["Cross-Tier (MCap-All)"].isin(sel_ct) if f_basis=="MCap-All" else (_sdf["Cross-Tier (Eq-All)"].isin(sel_ct)|_sdf["Cross-Tier (MCap-All)"].isin(sel_ct)))) if not _hide_p else True
                         _stk_m = _smb & _smc
                         _sdf_v = _sdf[_stk_m][_scols].sort_values(["Broad (Eq-All)","Broad SE-Tac"], ascending=[True,False])
+                        st.caption(f"Showing **{len(_sdf_v)}** of **{len(_sdf)}** evaluated stocks ({len(_gsyms) - len(_sdf)} skipped — insufficient bars for **{tf}**).")
                         if _sdf_v.empty: st.info("No constituent stocks match the active filter pills.")
                         else:
                             try: st.dataframe(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
