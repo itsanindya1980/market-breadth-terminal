@@ -163,23 +163,23 @@ def _get_sub_df(df_tf, symbols):
     return pd.concat(parts, ignore_index=True) if parts else df_tf.iloc[0:0]
 
 @st.cache_data(show_spinner=False, max_entries=500)
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(ttl=21600, show_spinner=False)
 def fetch_nse_fno_symbols(valid_syms_t):
-    import os, json, requests
+    import os, io, json, zipfile, datetime, pandas as pd, requests
     valid_set = set(valid_syms_t); syms = set()
-    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "application/json, text/plain, */*", "Referer": "https://www." + "nseindia" + ".com/market-data/equity-derivatives-watch"}
-    try:
-        ses = requests.Session()
-        ses.get("https://www." + "nseindia" + ".com", headers=hdrs, timeout=8)
-        for path in ("/api/underlying-information", "/api/equity-stockIndices?index=SECURITIES%20IN%20F%26O"):
-            r = ses.get("https://www." + "nseindia" + ".com" + path, headers=hdrs, timeout=10)
-            if r.status_code == 200:
-                js = r.json()
-                rows = js.get("data", {}).get("UnderlyingList", []) if isinstance(js.get("data"), dict) else js.get("data", [])
-                for item in rows:
-                    sym = str(item.get("symbol") or item.get("underlying") or "").strip().upper()
-                    if sym in valid_set: syms.add(sym)
-    except Exception: pass
+    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "*/*"}
+    base = "https://nsearchives." + "nseindia" + ".com/content/fo/BhavCopy_NSE_FO_0_0_0_"
+    for d_off in range(0, 8):
+        ds = (datetime.date.today() - datetime.timedelta(days=d_off)).strftime("%Y%m%d")
+        try:
+            r = requests.get(f"{base}{ds}_F_0000.csv.zip", headers=hdrs, timeout=12)
+            if r.status_code == 200 and len(r.content) > 5000:
+                with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
+                    df_fo = pd.read_csv(zf.open(zf.namelist()[0]), usecols=["FinInstrmTp", "TckrSymb"])
+                    stf = set(df_fo[df_fo["FinInstrmTp"] == "STF"]["TckrSymb"].dropna().astype(str).str.strip().str.upper())
+                    syms = stf & valid_set
+                    if len(syms) >= 150: break
+        except Exception: pass
     cache_f = "fno_symbols_cache.json"
     if 150 <= len(syms) <= 300:
         try: json.dump(sorted(syms), open(cache_f, "w"))
