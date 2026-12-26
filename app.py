@@ -804,7 +804,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=True):
             _t5_sh_syms = tuple(sorted(_sctx[1]["symbol"].dropna().unique()))
             if len(_t5_sh_syms) <= 600:
-                _sh_top = compute_t1_shifts(_sctx[0], _sctx[10], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), _t5_sh_syms, tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
+                _sh_top = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), _t5_sh_syms, tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
                 if not _sh_top.empty:
                     _st5_top = st.pills("Shift Category", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="t5_top_stype")
                     _wl5_top = st.text_input("Watchlist Filter (comma-separated tickers, optional)", "", key="t5_top_wl")
