@@ -664,7 +664,7 @@ def get_official_index_series(idx_raw, index_name, tf):
     rule = "W-FRI" if tf == "Weekly" else "ME"
     return ser.resample(rule).last().dropna()
 
-def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, tf="Daily", use_official_idx=True, synth_wt_mode="Equal"):
+def resolve_benchmark_px(label_str, indices_map, meta, df_tf, idx_raw=None, tf="Daily", use_official_idx=True, synth_wt_mode="Equal"):
     if label_str.startswith("[Index] "):
         name = label_str.replace("[Index] ", "", 1)
         if use_official_idx and idx_raw is not None and not idx_raw.empty:
@@ -674,16 +674,16 @@ def resolve_benchmark_px(label_str, indices_map, meta_df, df_tf, idx_raw=None, t
         syms = indices_map.get(name, list())
     elif label_str.startswith("[Macro] "):
         name = label_str.replace("[Macro] ", "", 1)
-        syms = meta_df[meta_df["macro_sector"] == name]["symbol"].tolist()
+        syms = meta[meta["macro_sector"] == name]["symbol"].tolist()
     elif label_str.startswith("[Sector] "):
         name = label_str.replace("[Sector] ", "", 1)
-        syms = meta_df[meta_df["sector"] == name]["symbol"].tolist()
+        syms = meta[meta["sector"] == name]["symbol"].tolist()
     elif label_str.startswith("[Industry] "):
         name = label_str.replace("[Industry] ", "", 1)
-        syms = meta_df[meta_df["industry"] == name]["symbol"].tolist()
+        syms = meta[meta["industry"] == name]["symbol"].tolist()
     else:
         name = label_str.replace("[Basic Ind] ", "", 1)
-        syms = meta_df[meta_df["basic_industry"] == name]["symbol"].tolist()
+        syms = meta[meta["basic_industry"] == name]["symbol"].tolist()
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
 @st.fragment
@@ -916,7 +916,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t6:
         st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
-        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(meta_df["symbol"].dropna().unique())))
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(meta["symbol"].dropna().unique())))
         if not _fno_syms:
             st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
         else:
@@ -927,7 +927,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _fno_dir = st.pills("Direction Filter", ["All", "Bullish (Leader / Turnup / Bottoming / Outperformer)", "Bearish (Topping / Turndown / Laggard / Underperformer)"], default="All", key="fno_dir_pill")
             _fno_wl = st.text_input("Watchlist Filter (comma-separated F&O tickers, optional)", "", key="fno_wl_inp")
             with st.spinner("Detecting 7-Regime & Cross-Tier shifts across NSE F&O universe..."):
-                _fno_df = compute_t1_shifts(df_tf, meta_df, meta_df, broad_bench_px, build_synthetic_index_series(df_tf, "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
+                _fno_df = compute_t1_shifts(df_tf, meta, meta, broad_bench_px, build_synthetic_index_series(df_tf, "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
             if not _fno_df.empty:
                 _fv = _fno_df.copy()
                 if _fno_only_chg: _fv = _fv[_fv["Changed"]]
@@ -952,17 +952,17 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
     )
 
 @st.fragment
-def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, meta_df, scoped_meta, active_df, view_mode, group_col, peer_col, peer_groups, parent_name, parent_syms, broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse):
+def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, meta, scoped_meta, active_df, view_mode, group_col, peer_col, peer_groups, parent_name, parent_syms, broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse):
     with st.expander("⚖️ Side-by-Side Weighting Comparison (Equal vs. MCap vs. Flow)", expanded=False):
         if not st.checkbox("Load / Show Comparison Tables", value=False, key="show_wt_cmp"):
             st.caption("Check above to compare Equal vs. MCap RS, % Stocks vs. % MCap Breadth, and All RASI Flows side by side.")
             return
         alt_wt = "MCap" if synth_wt_mode == "Equal" else "Equal"
-        _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, alt_wt)
+        _b_alt = resolve_benchmark_px(custom_bench_label, indices_map, meta, df_tf, idx_raw, tf, use_official_idx, alt_wt)
         alt_rows = []
         if view_mode == "All Indices Overview":
-            _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "Equal")
-            _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, "MCap")
+            _ew_b = resolve_benchmark_px(custom_bench_label, indices_map, meta, df_tf, idx_raw, tf, use_official_idx, "Equal")
+            _mc_b = resolve_benchmark_px(custom_bench_label, indices_map, meta, df_tf, idx_raw, tf, use_official_idx, "MCap")
             _eq_r, _mc_r = [], []
             for nm, syms in sorted(indices_map.items()):
                 ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if use_official_idx else None
@@ -1177,9 +1177,9 @@ def main():
     df_tf = resample_stock_df(df_raw, tf)
     indices_map = hier.get("indices", {})
     stocks_meta = hier.get("stocks", {})
-    meta_df = pd.DataFrame.from_dict(stocks_meta, orient="index")
-    meta_df.index.name = "symbol"
-    meta_df = meta_df.reset_index()
+    meta = pd.DataFrame.from_dict(stocks_meta, orient="index")
+    meta.index.name = "symbol"
+    meta = meta.reset_index()
 
     with st.expander("⚙️ Relative Strength (RS) & Benchmark Settings", expanded=False):
         with st.form("rs_bench_form"):
@@ -1187,8 +1187,8 @@ def main():
             default_bench = "Nifty 500" if is_nse else "S&P 500"
             all_bench_options = [f"[Index] {k}" for k in indices_map.keys()]
             for tier_col, prefix in [("macro_sector", "[Macro]"), ("sector", "[Sector]"), ("industry", "[Industry]"), ("basic_industry", "[Basic Ind]")]:
-                if tier_col in meta_df.columns:
-                    for val in sorted(meta_df[tier_col].dropna().unique()):
+                if tier_col in meta.columns:
+                    for val in sorted(meta[tier_col].dropna().unique()):
                         all_bench_options.append(f"{prefix} {val}")
 
             def_idx = next((i for i, x in enumerate(all_bench_options) if default_bench in x), 0)
@@ -1216,7 +1216,7 @@ def main():
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
-    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, df_tf, idx_raw, tf, use_official_idx, synth_wt_mode)
+    broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta, df_tf, idx_raw, tf, use_official_idx, synth_wt_mode)
     broad_bench_short_name = custom_bench_label.split("] ", 1)[-1]
 
     st.subheader("🧭 Interactive Hierarchy Drill-Down")
@@ -1232,10 +1232,10 @@ def main():
         bm_form_val = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], index=0, horizontal=True, key="bm_form_val")
 
         st.form_submit_button("🚀 Apply View & Filters", type="primary")
-    scoped_syms = set(meta_df["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
+    scoped_syms = set(meta["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     for _hc in ["macro_sector","sector","industry","basic_industry"]:
-        if _hc in meta_df.columns: meta_df[_hc] = meta_df[_hc].astype(str).str.strip().str.title()
-    scoped_meta = meta_df[meta_df["symbol"].isin(scoped_syms)].copy()
+        if _hc in meta.columns: meta[_hc] = meta[_hc].astype(str).str.strip().str.title()
+    scoped_meta = meta[meta["symbol"].isin(scoped_syms)].copy()
 
     rows_data = list()
     active_df = scoped_meta
@@ -1354,7 +1354,7 @@ def main():
 
     def _build_wt(_tf, _wt):
         _dft = resample_stock_df(df_raw, _tf)
-        _bpx = resolve_benchmark_px(custom_bench_label, indices_map, meta_df, _dft, idx_raw, _tf, use_official_idx, _wt)
+        _bpx = resolve_benchmark_px(custom_bench_label, indices_map, meta, _dft, idx_raw, _tf, use_official_idx, _wt)
         out = []
         psn = None
         if view_mode == "All Indices Overview":
@@ -1399,9 +1399,9 @@ def main():
                     if k in mp: r[f"{px} {k}"] = mp[k]
         return base_l
     rows_data = build_rows_for_tf(tf)
-    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf, _sctx=(df_tf, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), indices_map, idx_raw, custom_bench_label, use_official_idx, synth_wt_mode, rasi_weight, meta_df))
+    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf, _sctx=(df_tf, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), indices_map, idx_raw, custom_bench_label, use_official_idx, synth_wt_mode, rasi_weight, meta))
     res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
-    render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta_df, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
+    render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
         broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx, synth_wt_mode
