@@ -166,24 +166,18 @@ def _get_sub_df(df_tf, symbols):
 @st.cache_data(ttl=86400, show_spinner=False)
 def fetch_nse_fno_symbols(valid_syms_t):
     import os, json, requests
-    valid_set = set(valid_syms_t)
-    syms = set()
-    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "application/json, text/plain, */*", "Referer": "https://nseindia.com"}
+    valid_set = set(valid_syms_t); syms = set()
+    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "*/*"}
     try:
-        ses = requests.Session()
-        ses.get("https://nseindia.com", headers=hdrs, timeout=8)
-        for url in ("https://nseindia.com", "https://nseindia.com"):
-            r = ses.get(url, headers=hdrs, timeout=10)
-            if r.status_code == 200:
-                js = r.json()
-                rows = js.get("data", {}).get("UnderlyingList", []) if isinstance(js.get("data"), dict) else js.get("data", [])
-                for item in rows:
-                    sym = str(item.get("symbol") or item.get("underlying") or "").strip().upper()
-                    if sym in valid_set: syms.add(sym)
-    except Exception:
-        pass
+        u_csv = "https://nsearchives." + "nseindia" + ".com/content/fo/fo_mktlots.csv"
+        r = requests.get(u_csv, headers=hdrs, timeout=12)
+        if r.status_code == 200:
+            for ln in r.text.splitlines():
+                parts = [x.strip().upper() for x in ln.split(",")]
+                if len(parts) >= 2 and parts[1] in valid_set: syms.add(parts[1])
+    except Exception: pass
     cache_f = "fno_symbols_cache.json"
-    if len(syms) >= 120:
+    if len(syms) >= 100:
         try: json.dump(sorted(syms), open(cache_f, "w"))
         except Exception: pass
     elif os.path.exists(cache_f):
@@ -804,6 +798,23 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
 
     with t5:
+        with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=True):
+            _t5_sh_syms = tuple(sorted(_sm["symbol"].dropna().unique()))
+            if len(_t5_sh_syms) <= 600:
+                _sh_top = compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _t5_sh_syms, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                if not _sh_top.empty:
+                    _st5_top = st.pills("Shift Category", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="t5_top_stype")
+                    _wl5_top = st.text_input("Watchlist Filter (comma-separated tickers, optional)", "", key="t5_top_wl")
+                    _sv_top = _sh_top[_sh_top["Changed"]].copy()
+                    if _st5_top != "All Shifts": _sv_top = _sv_top[_sv_top["Shift Type"] == _st5_top]
+                    if _wl5_top.strip():
+                        _ws_top = {x.strip().upper() for x in _wl5_top.split(",") if x.strip()}
+                        _sv_top = _sh_top[_sh_top["Name"].isin(_ws_top)].copy()
+                    _sc_top = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction"] if c in _sv_top.columns]
+                    st.caption(f"**{len(_sv_top)}** fresh 7-Regime / Cross-Tier transitions on the latest **{tf}** bar (Active Scope: **{len(_t5_sh_syms)}** stocks).")
+                    if not _sv_top.empty: st.dataframe(_sv_top[_sc_top].set_index("Name"), use_container_width=True, height=300)
+            else:
+                st.info(f"Active scope has {len(_t5_sh_syms)} stocks (>600). Narrow Index Scope (e.g., Nifty 500) or use Tab 6 (F&O) / Stock-Level Scanner below.")
         all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
         _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         all_ct = ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"] if _hide_p else ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]
