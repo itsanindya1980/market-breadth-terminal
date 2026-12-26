@@ -1045,7 +1045,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
             picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
         with g2:
-            all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_df_tf["symbol"].tolist())
+            all_stock_choices = ["None (Use Group Above)"] + sorted((scoped_meta["symbol"] if "scoped_meta" in locals() else active_df["symbol"]).tolist())
             picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
         with g3:
             selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
