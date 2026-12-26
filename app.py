@@ -165,7 +165,7 @@ def _get_sub_df(df_tf, symbols):
 @st.cache_data(show_spinner=False, max_entries=500)
 @st.cache_data(ttl=86400, show_spinner=False)
 def fetch_nse_fno_symbols(valid_syms_t):
-    import json, requests
+    import os, json, requests
     valid_set = set(valid_syms_t)
     syms = set()
     hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "application/json, text/plain, */*", "Referer": "https://nseindia.com"}
