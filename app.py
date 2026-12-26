@@ -193,6 +193,7 @@ def _calc_bkt(d, bt_c, bs_c, ms_c="Broad M-Str", st_c="Broad SE-Tac"):
     a = ["Long: Aggressive","Long: Early Entry","Long: Accumulate Base","Take Profit / Watch Short","Avoid / Prep Short","Short: Aggressive"]
     return np.select(c, b, default="⚪ 7. Neutral"), np.select(c, a, default="Range / Non-Directional")
 def _tag_regimes(d, vol_lookback=5, is_nse=True):
+    if "Brd Tac %" not in d.columns and "Tac Stocks%" in d.columns: d["Brd Tac %"] = d["Tac Stocks%"]; d["Brd Str %"] = d["Str Stocks%"]
     d["Regime Bucket"], d["Action Bias"] = _calc_bkt(d, "Brd Tac %", "Brd Str %")
     d["Broad (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Broad M-Str", "Eq Broad SE-Tac")
     d["Broad (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Broad M-Str", "MCap Broad SE-Tac")
