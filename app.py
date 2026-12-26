@@ -63,7 +63,9 @@ def load_market_data(market, tf="Daily"):
     return df, hier, idx_df
 
 @st.cache_data(show_spinner=False, max_entries=4)
-def resample_stock_df(df, tf):
+def resample_stock_df(_df, tf):
+    return _df
+def _unused_resample(df, tf):
     if tf == "Daily":
         return df.sort_values(["symbol", "date"]).copy()
 
@@ -270,7 +272,15 @@ def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_tr
     m["Changed"] = has_7r | has_ct
     return m
 
+@st.cache_data(max_entries=600, show_spinner=False)
+def _eval_grp_cached(_df_tf, symbols_t, _broad_bench_px, _parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, _official_px_override, dt_sig):
+    return _eval_grp_impl(_df_tf, list(symbols_t), _broad_bench_px, _parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, _official_px_override)
+
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
+    dt_sig = (str(df_tf["date"].max()), len(df_tf), float(broad_bench_px.iloc[-1]) if broad_bench_px is not None and not broad_bench_px.empty else 0.0, float(parent_bench_px.iloc[-1]) if parent_bench_px is not None and not parent_bench_px.empty else 0.0)
+    return _eval_grp_cached(df_tf, tuple(symbols), broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, official_px_override, dt_sig)
+
+def _eval_grp_impl(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
     sub = _get_sub_df(df_tf, list(symbols))
     if sub.empty:
         return None
