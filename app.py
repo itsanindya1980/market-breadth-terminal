@@ -245,7 +245,7 @@ def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _gsyms_t, tf, vol_lookback, m_t
                 for px, mp in [("Eq", se), ("MCap", sm2)]:
                     for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): rb[f"{px} {k}"] = mp.get(k, 0.0)
                 for px, pmp in [("Eq", ps_e), ("MCap", ps_m)]:
-                    for k in ("Broad M-Str","Broad SE-Tac"): rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0
+                    for k in ("Broad M-Str","Broad SE-Tac"): rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0; rb[f"{px} Par Tac %"] = pmp.get("Tac Stocks%", 50.0) if isinstance(pmp, dict) else 50.0; rb[f"{px} Par Str %"] = pmp.get("Str Stocks%", 50.0) if isinstance(pmp, dict) else 50.0
                 out[sy] = rb
         if not out: return pd.DataFrame()
         df_o = pd.DataFrame.from_dict(out, orient="index").reset_index().rename(columns={"index": "Name"})
