@@ -226,7 +226,7 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
     nr = (d[vc] > 25) & (d[vp] < 35)
     d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
     return d
-@st.cache_data(ttl=1800, max_entries=2, show_spinner=False)
+@st.cache_data(ttl=1800, max_entries=12, show_spinner=False)
 def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, aod_p=""):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5: return pd.DataFrame()
@@ -841,7 +841,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _pe = build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "Equal")
                     _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
-                    @st.cache_data(ttl=1800, max_entries=2, show_spinner=False)
+                    @st.cache_data(ttl=1800, max_entries=12, show_spinner=False)
                     def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _pe_in, _pm_in, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
                         _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                         _srows = []
@@ -933,7 +933,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 _fno_st = _fc2.pills("F&O Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
                 _fno_dir = st.pills("F&O Direction", ["All", "Bullish", "Bearish"], default="All", key="fno_dir_pill")
                 with st.spinner("Scanning NSE F&O universe for T-1 → T shifts..."):
-                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(_sctx[0]["date"].max()))
+                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], None, None, tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(_sctx[0]["date"].max()))
                 if not _fdf.empty:
                     _fv = _fdf[_fdf["Changed"]].copy() if _fno_chg else _fdf.copy()
                     if _fno_st != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_st]
@@ -966,7 +966,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _n_st = _nc2.pills("Normal Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="norm_stype_pill")
             _n_dir = st.pills("Normal Direction", ["All", "Bullish", "Bearish"], default="All", key="norm_dir_pill")
             with st.spinner(f"Scanning {len(_scan_n)} stocks in {_sel_ng} for T-1 → T shifts..."):
-                _ndf = compute_t1_shifts(_dft, _mdf, _mdf, build_synthetic_index_series(_dft, "Equal"), build_synthetic_index_series(_dft, "MCap"), _scan_n, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                _ndf = compute_t1_shifts(_dft, _mdf, _mdf, None, None, _scan_n, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
             if not _ndf.empty:
                 _nv = _ndf[_ndf["Changed"]].copy() if _n_chg else _ndf.copy()
                 if _n_st != "All Shifts": _nv = _nv[_nv["Shift Type"] == _n_st]
@@ -1419,7 +1419,7 @@ def main():
                     if psn: sn.update({"Par Tac %":psn["Tac Stocks%"],"Par Str %":psn["Str Stocks%"],"Par Tac Chg":psn["Tac Stocks Chg"],"Par Broad M-Str":psn["Broad M-Str"],"Par Broad SE-Tac":psn["Broad SE-Tac"]})
                     out.append({"Name": nm, **sn})
         return out
-    @st.cache_data(ttl=1800, max_entries=2, show_spinner=False)
+    @st.cache_data(ttl=1800, max_entries=12, show_spinner=False)
     def _cached_rows_impl(tf_p, vm_p, sc_p, ma_p, se_p, in_p, ba_p, vl_p, mt_p, st_p, rw_p, ns_p, sw_p, bb_p, aod_p=""):
         return _build_rows_uncached(tf_p)
     def build_rows_for_tf(_tf):
