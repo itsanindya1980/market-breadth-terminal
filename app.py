@@ -62,7 +62,7 @@ def load_market_data(market, tf="Daily"):
         idx_df["date"] = pd.to_datetime(idx_df["date"])
     return df, hier, idx_df
 
-@st.cache_data(show_spinner=False, max_entries=12)
+@st.cache_data(show_spinner=False, max_entries=4)
 def resample_stock_df(df, tf):
     if tf == "Daily":
         return df.sort_values(["symbol", "date"]).copy()
@@ -226,7 +226,7 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
     nr = (d[vc] > 25) & (d[vp] < 35)
     d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
     return d
-@st.cache_data(ttl=1800, max_entries=12, show_spinner=False)
+@st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
 def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, aod_p=""):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5: return pd.DataFrame()
@@ -841,7 +841,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _pe = build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "Equal")
                     _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
-                    @st.cache_data(ttl=1800, max_entries=12, show_spinner=False)
+                    @st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
                     def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _pe_in, _pm_in, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
                         _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                         _srows = []
@@ -1419,7 +1419,7 @@ def main():
                     if psn: sn.update({"Par Tac %":psn["Tac Stocks%"],"Par Str %":psn["Str Stocks%"],"Par Tac Chg":psn["Tac Stocks Chg"],"Par Broad M-Str":psn["Broad M-Str"],"Par Broad SE-Tac":psn["Broad SE-Tac"]})
                     out.append({"Name": nm, **sn})
         return out
-    @st.cache_data(ttl=1800, max_entries=12, show_spinner=False)
+    @st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
     def _cached_rows_impl(tf_p, vm_p, sc_p, ma_p, se_p, in_p, ba_p, vl_p, mt_p, st_p, rw_p, ns_p, sw_p, bb_p, aod_p=""):
         return _build_rows_uncached(tf_p)
     def build_rows_for_tf(_tf):
