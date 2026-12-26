@@ -1102,7 +1102,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         final_chart_name = picked_stock
         final_chart_syms = [picked_stock]
         _sym_only = picked_stock.split(" - ")[0].strip()
-        _sm_r = scoped_meta[scoped_df_tf["symbol"] == _sym_only]
+        _sm_r = scoped_meta[scoped_meta["symbol"] == _sym_only]
         if not _sm_r.empty:
             _r0 = _sm_r.iloc[0]
             _trail = " → ".join([str(_r0[c]) for c in ["macro_sector","sector","industry","basic_industry"] if c in _r0 and pd.notna(_r0[c])])
