@@ -163,6 +163,77 @@ def _get_sub_df(df_tf, symbols):
     return pd.concat(parts, ignore_index=True) if parts else df_tf.iloc[0:0]
 
 @st.cache_data(show_spinner=False, max_entries=500)
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_nse_fno_symbols(valid_syms_t):
+    import json, requests
+    valid_set = set(valid_syms_t)
+    syms = set()
+    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "application/json, text/plain, */*", "Referer": "https://nseindia.com"}
+    try:
+        ses = requests.Session()
+        ses.get("https://nseindia.com", headers=hdrs, timeout=8)
+        for url in ("https://nseindia.com", "https://nseindia.com"):
+            r = ses.get(url, headers=hdrs, timeout=10)
+            if r.status_code == 200:
+                js = r.json()
+                rows = js.get("data", {}).get("UnderlyingList", []) if isinstance(js.get("data"), dict) else js.get("data", [])
+                for item in rows:
+                    sym = str(item.get("symbol") or item.get("underlying") or "").strip().upper()
+                    if sym in valid_set: syms.add(sym)
+    except Exception:
+        pass
+    cache_f = "fno_symbols_cache.json"
+    if len(syms) >= 120:
+        try: json.dump(sorted(syms), open(cache_f, "w"))
+        except Exception: pass
+    elif os.path.exists(cache_f):
+        try: syms = set(json.load(open(cache_f))) & valid_set
+        except Exception: pass
+    return sorted(syms)
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _gsyms_t, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+    dates = sorted(_dft["date"].unique())
+    if len(dates) < 5: return pd.DataFrame()
+    _dft_prev = _dft[_dft["date"] <= dates[-2]]
+    _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
+    def _snap_map(df_slice):
+        be_s = build_synthetic_index_series(df_slice, "Equal")
+        bm_s = build_synthetic_index_series(df_slice, "MCap")
+        bi_c, out = {}, {}
+        for sy in _gsyms_t:
+            sbi = _bi_map.get(sy)
+            if sbi and sbi not in bi_c:
+                bsy = _sm[_sm["basic_industry"] == sbi]["symbol"].tolist() or [sy]
+                sub_b = _get_sub_df(df_slice, bsy)
+                bi_c[sbi] = (build_synthetic_index_series(sub_b, "Equal"), build_synthetic_index_series(sub_b, "MCap"), evaluate_group_snapshot(df_slice, bsy, be_s, be_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal"), evaluate_group_snapshot(df_slice, bsy, bm_s, bm_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap"))
+            pe_s, pm_s, ps_e, ps_m = bi_c.get(sbi, (be_s, bm_s, None, None))
+            se = evaluate_group_snapshot(df_slice, [sy], be_s, pe_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
+            sm2 = evaluate_group_snapshot(df_slice, [sy], bm_s, pm_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
+            if isinstance(se, dict) and isinstance(sm2, dict):
+                rb = dict(se)
+                for px, mp in [("Eq", se), ("MCap", sm2)]:
+                    for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): rb[f"{px} {k}"] = mp.get(k, 0.0)
+                for px, pmp in [("Eq", ps_e), ("MCap", ps_m)]:
+                    for k in ("Broad M-Str","Broad SE-Tac"): rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0
+                out[sy] = rb
+        if not out: return pd.DataFrame()
+        df_o = pd.DataFrame.from_dict(out, orient="index").reset_index().rename(columns={"index": "Name"})
+        df_o["Basic Industry"] = df_o["Name"].map(_bi_map).fillna("-")
+        return _tag_regimes(df_o)
+    df_c, df_p = _snap_map(_dft), _snap_map(_dft_prev)
+    if df_c.empty or df_p.empty: return pd.DataFrame()
+    m = df_c.merge(df_p[["Name", "Broad (Eq-All)", "Broad (MCap-All)", "Cross-Tier (Eq-All)", "Cross-Tier (MCap-All)"]], on="Name", suffixes=("", " (T-1)"))
+    m["7-Regime Shift (Eq)"] = np.where(m["Broad (Eq-All)"] != m["Broad (Eq-All) (T-1)"], m["Broad (Eq-All) (T-1)"] + " → " + m["Broad (Eq-All)"], "Unchanged")
+    m["7-Regime Shift (MCap)"] = np.where(m["Broad (MCap-All)"] != m["Broad (MCap-All) (T-1)"], m["Broad (MCap-All) (T-1)"] + " → " + m["Broad (MCap-All)"], "Unchanged")
+    m["Cross-Tier Shift (Eq)"] = np.where(m["Cross-Tier (Eq-All)"] != m["Cross-Tier (Eq-All) (T-1)"], m["Cross-Tier (Eq-All) (T-1)"] + " → " + m["Cross-Tier (Eq-All)"], "Unchanged")
+    m["Cross-Tier Shift (MCap)"] = np.where(m["Cross-Tier (MCap-All)"] != m["Cross-Tier (MCap-All) (T-1)"], m["Cross-Tier (MCap-All) (T-1)"] + " → " + m["Cross-Tier (MCap-All)"], "Unchanged")
+    has_7r = (m["7-Regime Shift (Eq)"] != "Unchanged") | (m["7-Regime Shift (MCap)"] != "Unchanged")
+    has_ct = (m["Cross-Tier Shift (Eq)"] != "Unchanged") | (m["Cross-Tier Shift (MCap)"] != "Unchanged")
+    m["Shift Type"] = np.select([has_7r & has_ct, has_7r, has_ct], ["🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="Unchanged")
+    m["Changed"] = has_7r | has_ct
+    return m
+
 def evaluate_group_snapshot(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode="Equal", official_px_override=None):
     sub = _get_sub_df(df_tf, list(symbols))
     if sub.empty:
@@ -695,7 +766,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         return d
     res_df = _tag_regimes(res_df)
     exp_df = _tag_regimes(exp_df)
-    t1, t2, t3, t4, t5 = st.tabs([
+    t1, t2, t3, t4, t5, t6 = st.tabs([
         "1️⃣ Master Scorecard",
         "2️⃣ Dual RS Matrix (Mansfield & StockEdge)",
         "3️⃣ Technical Breadth (SMAs & RSI)",
@@ -809,6 +880,19 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _stk_m = _smb & _smc
                         _sdf_v = _sdf[_stk_m][_scols].sort_values(["Broad (Eq-All)","Broad SE-Tac"], ascending=[True,False])
                         st.caption(f"Showing **{len(_sdf_v)}** of **{len(_sdf)}** evaluated stocks ({len(_gsyms) - len(_sdf)} skipped — insufficient bars for **{tf}**).")
+                        with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=False):
+                            _sh_df = compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, tuple(sorted(_gsyms)), tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                            if not _sh_df.empty:
+                                _st5 = st.pills("Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="t5_sh_type")
+                                _wl_t5 = st.text_input("Filter Watchlist Tickers (comma-separated, optional)", "", key="t5_sh_wl")
+                                _sh_v = _sh_df[_sh_df["Changed"]].copy()
+                                if _st5 != "All Shifts": _sh_v = _sh_v[_sh_v["Shift Type"] == _st5]
+                                if _wl_t5.strip():
+                                    _ws5 = {x.strip().upper() for x in _wl_t5.split(",") if x.strip()}
+                                    _sh_v = _sh_df[_sh_df["Name"].isin(_ws5)].copy()
+                                _sc5 = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction"] if c in _sh_v.columns]
+                                st.caption(f"**{len(_sh_v)}** fresh 7-Regime / Cross-Tier transitions detected on the latest **{tf}** bar.")
+                                if not _sh_v.empty: st.dataframe(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
                         st.download_button("📥 Download Full Stock Scanner CSV", _sdf_v.to_csv(index=False).encode("utf-8-sig"), f"stock_7regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_stk_7r_csv")
                         if _sdf_v.empty: st.info("No constituent stocks match the active filter pills.")
                         else:
@@ -1275,6 +1359,35 @@ def main():
     render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf, _sctx=(df_tf, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), indices_map, idx_raw, custom_bench_label, use_official_idx, synth_wt_mode, rasi_weight, meta_df))
     res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
     render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta_df, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
+    with t6:
+        st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(meta_df["symbol"].dropna().unique())))
+        if not _fno_syms:
+            st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
+        else:
+            st.caption(f"Live NSE F&O Universe: **{len(_fno_syms)}** underlying stocks | Timeframe: **{tf}**")
+            _f_c1, _f_c2 = st.columns([1.1, 2.2])
+            _fno_only_chg = _f_c1.checkbox("Show Only Fresh T-1 → T Shifts", value=True, key="fno_only_chg")
+            _fno_stype = _f_c2.pills("Shift Category", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
+            _fno_dir = st.pills("Direction Filter", ["All", "Bullish (Leader / Turnup / Bottoming / Outperformer)", "Bearish (Topping / Turndown / Laggard / Underperformer)"], default="All", key="fno_dir_pill")
+            _fno_wl = st.text_input("Watchlist Filter (comma-separated F&O tickers, optional)", "", key="fno_wl_inp")
+            with st.spinner("Detecting 7-Regime & Cross-Tier shifts across NSE F&O universe..."):
+                _fno_df = compute_t1_shifts(df_tf, meta_df, meta_df, broad_bench_px, build_synthetic_index_series(df_tf, "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
+            if not _fno_df.empty:
+                _fv = _fno_df.copy()
+                if _fno_only_chg: _fv = _fv[_fv["Changed"]]
+                if _fno_stype != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_stype]
+                if _fno_dir.startswith("Bullish"): _fv = _fv[_fv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                elif _fno_dir.startswith("Bearish"): _fv = _fv[_fv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                if _fno_wl.strip():
+                    _wset = {x.strip().upper() for x in _fno_wl.split(",") if x.strip()}
+                    _fv = _fv[_fv["Name"].isin(_wset)]
+                _fcols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _fv.columns]
+                st.caption(f"Displaying **{len(_fv)}** F&O stocks (out of **{len(_fno_df)}** evaluated).")
+                st.download_button("📥 Download F&O Regime & Cross-Tier Shifts CSV", _fv[_fcols].to_csv(index=False).encode("utf-8-sig"), f"fno_shifts_{tf}.csv", "text/csv", key="dl_fno_csv")
+                if _fv.empty: st.info("No F&O stocks match the selected shift filters on this bar.")
+                else: st.dataframe(_fv[_fcols].set_index("Name"), use_container_width=True, height=440)
+
     render_chart_selector_section(
         df_tf, rows_data, chart_target_name, chart_target_syms, scoped_meta, view_mode, indices_map, active_df, group_col,
         broad_bench_px, broad_bench_short_name, parent_px_for_chart, parent_name_for_chart, tf, vol_lookback, m_trio, se_trio, is_nse, idx_raw, use_official_idx, synth_wt_mode
