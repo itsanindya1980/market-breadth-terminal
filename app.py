@@ -227,17 +227,17 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
     d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
     return d
 @st.cache_data(ttl=1800, max_entries=2, show_spinner=False)
-def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _gsyms_t, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5: return pd.DataFrame()
-    _dft = _dft[_dft["date"] >= dates[-min(len(dates), 260)]]
+    _dft = _dft[_dft["date"] >= dates[-min(len(dates), 260 if tf=="Daily" else (130 if tf=="Weekly" else 60))]]
     _dft_prev = _dft[_dft["date"] <= dates[-2]]
     _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
     def _snap_map(df_slice):
         be_s = build_synthetic_index_series(df_slice, "Equal")
         bm_s = build_synthetic_index_series(df_slice, "MCap")
         bi_c, out = {}, {}
-        for sy in _gsyms_t:
+        for sy in gsyms_t:
             sbi = _bi_map.get(sy)
             if sbi and sbi not in bi_c:
                 bsy = _sm[_sm["basic_industry"] == sbi]["symbol"].tolist() or [sy]
@@ -773,7 +773,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         "3️⃣ Technical Breadth (SMAs & RSI)",
         "4️⃣ Volume & Delivery Flow",
         "5️⃣ 🎯 Regime Scanner",
-        "6⚡ F&O Regime Shifts",
+        "6⚡ Regime Shifts",
     ])
 
     with t1:
@@ -947,31 +947,36 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     else: st.dataframe(_fv[_fcols].set_index("Name"), use_container_width=True, height=380)
 
         st.divider()
-        st.markdown("### 2️⃣ Normal Universe (Active Index Scope) — Regime Shift Scan & Alerts")
-        _norm_syms = tuple(sorted(_sctx[1]["symbol"].dropna().unique()))
-        st.caption(f"Active Normal Universe Scope: **{len(_norm_syms)}** stocks")
-        if st.checkbox("🌐 Run Normal Universe Shift Scan", value=False, key="t6_run_norm"):
-            if len(_norm_syms) > 650 and not _wset:
-                st.warning(f"Active scope has {len(_norm_syms)} stocks. Select a focused Index Scope (e.g., Nifty 500 / Midcap 150) in the sidebar or enter Watchlist tickers above to keep scan fast.")
-            else:
-                _scan_n = tuple(sorted(_wset & set(_norm_syms))) if (len(_norm_syms) > 650 and _wset) else _norm_syms
-                _nc1, _nc2 = st.columns([1.1, 2.2])
-                _n_chg = _nc1.checkbox("Only Fresh T-1 → T Shifts", value=True, key="norm_only_chg")
-                _n_st = _nc2.pills("Normal Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="norm_stype_pill")
-                _n_dir = st.pills("Normal Direction", ["All", "Bullish", "Bearish"], default="All", key="norm_dir_pill")
-                with st.spinner("Scanning Normal Universe for T-1 → T shifts..."):
-                    _ndf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), _scan_n, tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
-                if not _ndf.empty:
-                    _nv = _ndf[_ndf["Changed"]].copy() if _n_chg else _ndf.copy()
-                    if _n_st != "All Shifts": _nv = _nv[_nv["Shift Type"] == _n_st]
-                    if _n_dir == "Bullish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
-                    elif _n_dir == "Bearish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
-                    if _wset: _nv = _nv[_nv["Name"].isin(_wset)]
-                    _ncols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _nv.columns]
-                    st.caption(f"Showing **{len(_nv)}** Normal Universe stocks (of **{len(_ndf)}** evaluated).")
-                    st.download_button("📥 Download Normal Universe Shifts CSV", _nv[_ncols].to_csv(index=False).encode("utf-8-sig"), f"normal_shifts_{tf}.csv", "text/csv", key="dl_norm_csv")
-                    if _nv.empty: st.info("No stocks in the Normal Universe match the selected filters on this bar.")
-                    else: st.dataframe(_nv[_ncols].set_index("Name"), use_container_width=True, height=380)
+        st.markdown("### 2️⃣ Normal Universe — Regime Shift Scan & Alerts")
+        _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx
+        _g_opts = df_t5["Name"].tolist() if ("df_t5" in locals() and not df_t5.empty) else (res_df["Name"].tolist() if not res_df.empty else [])
+        _all_eq = _imap.get("All NSE Listed (EQ)", [])
+        _n_opts = ["🌐 All Scoped Stocks"] + (["All NSE Listed (EQ)"] if _all_eq and "All NSE Listed (EQ)" not in _g_opts else []) + _g_opts
+        _sel_ng = st.selectbox("Select Group / Index / Industry to Scan Shifts", _n_opts, index=0, key="t6_norm_grp")
+        if _sel_ng == "🌐 All Scoped Stocks": _norm_syms = _sm["symbol"].dropna().unique().tolist()
+        elif _sel_ng == "All NSE Listed (EQ)": _norm_syms = _all_eq
+        elif _vm == "All Indices Overview": _norm_syms = _imap.get(_sel_ng, [])
+        elif _vm == "All Basic Industries": _norm_syms = _sm[_sm["basic_industry"] == _sel_ng]["symbol"].tolist()
+        else: _norm_syms = _adf[_adf[_gc] == _sel_ng]["symbol"].tolist() if _gc in _adf.columns else []
+        _norm_syms = tuple(sorted(set(_norm_syms)))
+        if st.checkbox(f"🌐 Run Normal Universe Shift Scan for {_sel_ng} ({len(_norm_syms)} stocks)", value=False, key="t6_run_norm"):
+            _scan_n = tuple(sorted(_wset & set(_norm_syms))) if _wset else _norm_syms
+            _nc1, _nc2 = st.columns([1.1, 2.2])
+            _n_chg = _nc1.checkbox("Only Fresh T-1 → T Shifts", value=True, key="norm_only_chg")
+            _n_st = _nc2.pills("Normal Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="norm_stype_pill")
+            _n_dir = st.pills("Normal Direction", ["All", "Bullish", "Bearish"], default="All", key="norm_dir_pill")
+            with st.spinner(f"Scanning {len(_scan_n)} stocks in {_sel_ng} for T-1 → T shifts..."):
+                _ndf = compute_t1_shifts(_dft, _mdf, _mdf, build_synthetic_index_series(_dft, "Equal"), build_synthetic_index_series(_dft, "MCap"), _scan_n, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+            if not _ndf.empty:
+                _nv = _ndf[_ndf["Changed"]].copy() if _n_chg else _ndf.copy()
+                if _n_st != "All Shifts": _nv = _nv[_nv["Shift Type"] == _n_st]
+                if _n_dir == "Bullish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                elif _n_dir == "Bearish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                _ncols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _nv.columns]
+                st.caption(f"Showing **{len(_nv)}** stocks (of **{len(_ndf)}** evaluated in **{_sel_ng}**).")
+                st.download_button("📥 Download Normal Universe Shifts CSV", _nv[_ncols].to_csv(index=False).encode("utf-8-sig"), f"normal_shifts_{_sel_ng}_{tf}.csv", "text/csv", key="dl_norm_csv")
+                if _nv.empty: st.info("No stocks in this selection match the active shift filters on this bar.")
+                else: st.dataframe(_nv[_ncols].set_index("Name"), use_container_width=True, height=400)
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
