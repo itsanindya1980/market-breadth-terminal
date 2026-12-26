@@ -916,7 +916,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t6:
         st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
-        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(meta["symbol"].dropna().unique())))
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(df_tf["symbol"].dropna().unique())))
         if not _fno_syms:
             st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
         else:
@@ -927,7 +927,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _fno_dir = st.pills("Direction Filter", ["All", "Bullish (Leader / Turnup / Bottoming / Outperformer)", "Bearish (Topping / Turndown / Laggard / Underperformer)"], default="All", key="fno_dir_pill")
             _fno_wl = st.text_input("Watchlist Filter (comma-separated F&O tickers, optional)", "", key="fno_wl_inp")
             with st.spinner("Detecting 7-Regime & Cross-Tier shifts across NSE F&O universe..."):
-                _fno_df = compute_t1_shifts(df_tf, meta, meta, broad_bench_px, build_synthetic_index_series(df_tf, "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
+                _fno_df = compute_t1_shifts(df_tf, (meta if "meta" in locals() else df_tf[["symbol"]].drop_duplicates()), (meta if "meta" in locals() else df_tf[["symbol"]].drop_duplicates()), broad_bench_px, build_synthetic_index_series(df_tf, "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
             if not _fno_df.empty:
                 _fv = _fno_df.copy()
                 if _fno_only_chg: _fv = _fv[_fv["Changed"]]
@@ -1045,7 +1045,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
             picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
         with g2:
-            all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_meta["symbol"].tolist())
+            all_stock_choices = ["None (Use Group Above)"] + sorted(scoped_df_tf["symbol"].tolist())
             picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
         with g3:
             selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
@@ -1067,7 +1067,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         final_chart_name = picked_stock
         final_chart_syms = [picked_stock]
         _sym_only = picked_stock.split(" - ")[0].strip()
-        _sm_r = scoped_meta[scoped_meta["symbol"] == _sym_only]
+        _sm_r = scoped_meta[scoped_df_tf["symbol"] == _sym_only]
         if not _sm_r.empty:
             _r0 = _sm_r.iloc[0]
             _trail = " → ".join([str(_r0[c]) for c in ["macro_sector","sector","industry","basic_industry"] if c in _r0 and pd.notna(_r0[c])])
@@ -1232,10 +1232,10 @@ def main():
         bm_form_val = st.radio("Breadth Weighting Mode", ["% Stocks", "% MCap"], index=0, horizontal=True, key="bm_form_val")
 
         st.form_submit_button("🚀 Apply View & Filters", type="primary")
-    scoped_syms = set(meta["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
+    scoped_syms = set(df_tf["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     for _hc in ["macro_sector","sector","industry","basic_industry"]:
         if _hc in meta.columns: meta[_hc] = meta[_hc].astype(str).str.strip().str.title()
-    scoped_meta = meta[meta["symbol"].isin(scoped_syms)].copy()
+    scoped_meta = meta[df_tf["symbol"].isin(scoped_syms)].copy()
 
     rows_data = list()
     active_df = scoped_meta
