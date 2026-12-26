@@ -809,7 +809,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         _stk_m = _smb & _smc
                         _sdf_v = _sdf[_stk_m][_scols].sort_values(["Broad (Eq-All)","Broad SE-Tac"], ascending=[True,False])
                         st.caption(f"Showing **{len(_sdf_v)}** of **{len(_sdf)}** evaluated stocks ({len(_gsyms) - len(_sdf)} skipped — insufficient bars for **{tf}**).")
-                        st.download_button("📥 Download Full Stock Scanner CSV", _sdf_v.to_csv(index=False).encode("utf-8"), f"stock_7regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_stk_7r_csv")
+                        st.download_button("📥 Download Full Stock Scanner CSV", _sdf_v.to_csv(index=False).encode("utf-8-sig"), f"stock_7regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_stk_7r_csv")
                         if _sdf_v.empty: st.info("No constituent stocks match the active filter pills.")
                         else:
                             try: st.dataframe(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
