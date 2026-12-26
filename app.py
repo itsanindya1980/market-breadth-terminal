@@ -916,7 +916,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t6:
         st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
-        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(df_tf["symbol"].dropna().unique())))
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(_dft["symbol"].dropna().unique())))
         if not _fno_syms:
             st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
         else:
@@ -927,7 +927,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _fno_dir = st.pills("Direction Filter", ["All", "Bullish (Leader / Turnup / Bottoming / Outperformer)", "Bearish (Topping / Turndown / Laggard / Underperformer)"], default="All", key="fno_dir_pill")
             _fno_wl = st.text_input("Watchlist Filter (comma-separated F&O tickers, optional)", "", key="fno_wl_inp")
             with st.spinner("Detecting 7-Regime & Cross-Tier shifts across NSE F&O universe..."):
-                _fno_df = compute_t1_shifts(df_tf, (meta if "meta" in locals() else df_tf[["symbol"]].drop_duplicates()), (meta if "meta" in locals() else df_tf[["symbol"]].drop_duplicates()), broad_bench_px, build_synthetic_index_series(df_tf, "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
+                _fno_df = compute_t1_shifts(_dft, (_mdf if "_mdf" in locals() else _dft[["symbol"]].drop_duplicates()), (_mdf if "_mdf" in locals() else _dft[["symbol"]].drop_duplicates()), _be, _bm, tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
             if not _fno_df.empty:
                 _fv = _fno_df.copy()
                 if _fno_only_chg: _fv = _fv[_fv["Changed"]]
