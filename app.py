@@ -808,23 +808,6 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
         _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         all_ct = ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"] if _hide_p else ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]
-        with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=True):
-            _t5_sh_syms = tuple(sorted(_sctx[1]["symbol"].dropna().unique()))
-            if len(_t5_sh_syms) <= 600:
-                _sh_top = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), _t5_sh_syms, tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
-                if not _sh_top.empty:
-                    _st5_top = st.pills("Shift Category", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="t5_top_stype")
-                    _wl5_top = st.text_input("Watchlist Filter (comma-separated tickers, optional)", "", key="t5_top_wl")
-                    _sv_top = _sh_top[_sh_top["Changed"]].copy()
-                    if _st5_top != "All Shifts": _sv_top = _sv_top[_sv_top["Shift Type"] == _st5_top]
-                    if _wl5_top.strip():
-                        _ws_top = {x.strip().upper() for x in _wl5_top.split(",") if x.strip()}
-                        _sv_top = _sh_top[_sh_top["Name"].isin(_ws_top)].copy()
-                    _sc_top = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction"] if c in _sv_top.columns]
-                    st.caption(f"**{len(_sv_top)}** fresh 7-Regime / Cross-Tier transitions on the latest **{tf}** bar (Active Scope: **{len(_t5_sh_syms)}** stocks).")
-                    if not _sv_top.empty: st.dataframe(_sv_top[_sc_top].set_index("Name"), use_container_width=True, height=300)
-            else:
-                st.info(f"Active scope has {len(_t5_sh_syms)} stocks (>600). Narrow Index Scope (e.g., Nifty 500) or use Tab 6 (F&O) / Stock-Level Scanner below.")
         f_basis = st.radio("Scanner Filter Basis (Independent of Global Weightings)", ["Either (Any Match)", "Equal-All", "MCap-All"], index=0, horizontal=True, key="t5_f_basis")
         c_f1, c_f2 = st.columns(2)
         sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
@@ -933,33 +916,62 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                             if not _sh_v.empty: st.dataframe(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
 
     with t6:
-        st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
-        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(_dft["symbol"].dropna().unique())))
-        if not _fno_syms:
-            st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
-        else:
-            st.caption(f"Live NSE F&O Universe: **{len(_fno_syms)}** underlying stocks | Timeframe: **{tf}**")
-            _f_c1, _f_c2 = st.columns([1.1, 2.2])
-            _fno_only_chg = _f_c1.checkbox("Show Only Fresh T-1 → T Shifts", value=True, key="fno_only_chg")
-            _fno_stype = _f_c2.pills("Shift Category", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
-            _fno_dir = st.pills("Direction Filter", ["All", "Bullish (Leader / Turnup / Bottoming / Outperformer)", "Bearish (Topping / Turndown / Laggard / Underperformer)"], default="All", key="fno_dir_pill")
-            _fno_wl = st.text_input("Watchlist Filter (comma-separated F&O tickers, optional)", "", key="fno_wl_inp")
-            with st.spinner("Detecting 7-Regime & Cross-Tier shifts across NSE F&O universe..."):
-                _fno_df = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
-            if not _fno_df.empty:
-                _fv = _fno_df.copy()
-                if _fno_only_chg: _fv = _fv[_fv["Changed"]]
-                if _fno_stype != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_stype]
-                if _fno_dir.startswith("Bullish"): _fv = _fv[_fv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
-                elif _fno_dir.startswith("Bearish"): _fv = _fv[_fv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
-                if _fno_wl.strip():
-                    _wset = {x.strip().upper() for x in _fno_wl.split(",") if x.strip()}
-                    _fv = _fv[_fv["Name"].isin(_wset)]
-                _fcols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _fv.columns]
-                st.caption(f"Displaying **{len(_fv)}** F&O stocks (out of **{len(_fno_df)}** evaluated).")
-                st.download_button("📥 Download F&O Regime & Cross-Tier Shifts CSV", _fv[_fcols].to_csv(index=False).encode("utf-8-sig"), f"fno_shifts_{tf}.csv", "text/csv", key="dl_fno_csv")
-                if _fv.empty: st.info("No F&O stocks match the selected shift filters on this bar.")
-                else: st.dataframe(_fv[_fcols].set_index("Name"), use_container_width=True, height=440)
+        st.subheader("⚡ 7-Regime & Cross-Tier Shift Alerts (F&O + Normal Universe)")
+        st.caption(f"Timeframe: **{tf}** | Detects fresh **T-1 → T** flips across both **7-Regime** and **Cross-Tier** setups.")
+        _wl_global = st.text_input("🔔 Watchlist Alert Tickers (comma-separated, applies to both scans below)", "", key="t6_wl_all")
+        _wset = {x.strip().upper() for x in _wl_global.split(",") if x.strip()}
+
+        st.markdown("### 1️⃣ NSE F&O Universe — Regime Shift Scan & Alerts")
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(_sctx[1]["symbol"].dropna().unique())))
+        st.caption(f"Official NSE F&O Universe: **{len(_fno_syms)}** stocks")
+        if st.checkbox("⚡ Run NSE F&O Shift Scan", value=False, key="t6_run_fno"):
+            if not _fno_syms:
+                st.warning("Could not load NSE F&O symbol list right now. Try again shortly.")
+            else:
+                _fc1, _fc2 = st.columns([1.1, 2.2])
+                _fno_chg = _fc1.checkbox("Only Fresh T-1 → T Shifts", value=True, key="fno_only_chg")
+                _fno_st = _fc2.pills("F&O Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
+                _fno_dir = st.pills("F&O Direction", ["All", "Bullish", "Bearish"], default="All", key="fno_dir_pill")
+                with st.spinner("Scanning NSE F&O universe for T-1 → T shifts..."):
+                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
+                if not _fdf.empty:
+                    _fv = _fdf[_fdf["Changed"]].copy() if _fno_chg else _fdf.copy()
+                    if _fno_st != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_st]
+                    if _fno_dir == "Bullish": _fv = _fv[_fv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                    elif _fno_dir == "Bearish": _fv = _fv[_fv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                    if _wset: _fv = _fv[_fv["Name"].isin(_wset)]
+                    _fcols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _fv.columns]
+                    st.caption(f"Showing **{len(_fv)}** F&O stocks (of **{len(_fdf)}** evaluated).")
+                    st.download_button("📥 Download F&O Shifts CSV", _fv[_fcols].to_csv(index=False).encode("utf-8-sig"), f"fno_shifts_{tf}.csv", "text/csv", key="dl_fno_csv")
+                    if _fv.empty: st.info("No F&O stocks match the selected filters on this bar.")
+                    else: st.dataframe(_fv[_fcols].set_index("Name"), use_container_width=True, height=380)
+
+        st.divider()
+        st.markdown("### 2️⃣ Normal Universe (Active Index Scope) — Regime Shift Scan & Alerts")
+        _norm_syms = tuple(sorted(_sctx[1]["symbol"].dropna().unique()))
+        st.caption(f"Active Normal Universe Scope: **{len(_norm_syms)}** stocks")
+        if st.checkbox("🌐 Run Normal Universe Shift Scan", value=False, key="t6_run_norm"):
+            if len(_norm_syms) > 650 and not _wset:
+                st.warning(f"Active scope has {len(_norm_syms)} stocks. Select a focused Index Scope (e.g., Nifty 500 / Midcap 150) in the sidebar or enter Watchlist tickers above to keep scan fast.")
+            else:
+                _scan_n = tuple(sorted(_wset & set(_norm_syms))) if (len(_norm_syms) > 650 and _wset) else _norm_syms
+                _nc1, _nc2 = st.columns([1.1, 2.2])
+                _n_chg = _nc1.checkbox("Only Fresh T-1 → T Shifts", value=True, key="norm_only_chg")
+                _n_st = _nc2.pills("Normal Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="norm_stype_pill")
+                _n_dir = st.pills("Normal Direction", ["All", "Bullish", "Bearish"], default="All", key="norm_dir_pill")
+                with st.spinner("Scanning Normal Universe for T-1 → T shifts..."):
+                    _ndf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), _scan_n, tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
+                if not _ndf.empty:
+                    _nv = _ndf[_ndf["Changed"]].copy() if _n_chg else _ndf.copy()
+                    if _n_st != "All Shifts": _nv = _nv[_nv["Shift Type"] == _n_st]
+                    if _n_dir == "Bullish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                    elif _n_dir == "Bearish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                    if _wset: _nv = _nv[_nv["Name"].isin(_wset)]
+                    _ncols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _nv.columns]
+                    st.caption(f"Showing **{len(_nv)}** Normal Universe stocks (of **{len(_ndf)}** evaluated).")
+                    st.download_button("📥 Download Normal Universe Shifts CSV", _nv[_ncols].to_csv(index=False).encode("utf-8-sig"), f"normal_shifts_{tf}.csv", "text/csv", key="dl_norm_csv")
+                    if _nv.empty: st.info("No stocks in the Normal Universe match the selected filters on this bar.")
+                    else: st.dataframe(_nv[_ncols].set_index("Name"), use_container_width=True, height=380)
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
