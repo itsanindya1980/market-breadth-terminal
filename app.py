@@ -192,7 +192,7 @@ def _calc_bkt(d, bt_c, bs_c, ms_c="Broad M-Str", st_c="Broad SE-Tac"):
     b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard"]
     a = ["Long: Aggressive","Long: Early Entry","Long: Accumulate Base","Take Profit / Watch Short","Avoid / Prep Short","Short: Aggressive"]
     return np.select(c, b, default="⚪ 7. Neutral"), np.select(c, a, default="Range / Non-Directional")
-def _tag_regimes(d):
+def _tag_regimes(d, vol_lookback=5):
     d["Regime Bucket"], d["Action Bias"] = _calc_bkt(d, "Brd Tac %", "Brd Str %")
     d["Broad (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Broad M-Str", "Eq Broad SE-Tac")
     d["Broad (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Broad M-Str", "MCap Broad SE-Tac")
@@ -249,7 +249,7 @@ def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _gsyms_t, tf, vol_lookback, m_t
         if not out: return pd.DataFrame()
         df_o = pd.DataFrame.from_dict(out, orient="index").reset_index().rename(columns={"index": "Name"})
         df_o["Basic Industry"] = df_o["Name"].map(_bi_map).fillna("-")
-        return _tag_regimes(df_o)
+        return _tag_regimes(df_o, vol_lookback)
     df_c, df_p = _snap_map(_dft), _snap_map(_dft_prev)
     if df_c.empty or df_p.empty: return pd.DataFrame()
     m = df_c.merge(df_p[["Name", "Broad (Eq-All)", "Broad (MCap-All)", "Cross-Tier (Eq-All)", "Cross-Tier (MCap-All)"]], on="Name", suffixes=("", " (T-1)"))
@@ -758,7 +758,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             exp_df = pd.concat(frames, ignore_index=True)
             tf_tag = "all_timeframes"
     _ec = lambda cols: (["Name","Timeframe"] + [c for c in cols if c != "Name"]) if "Timeframe" in exp_df.columns else cols
-    res_df = _tag_regimes(res_df)
+    res_df = _tag_regimes(res_df, vol_lookback)
     exp_df = _tag_regimes(exp_df)
     t1, t2, t3, t4, t5, t6 = st.tabs([
         "1️⃣ Master Scorecard",
@@ -885,7 +885,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                         return _srows
                     _srows = _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, None, None, tuple(sorted(_gsyms)), _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                     if _srows:
-                        _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf["Brd Tac Chg"] = _sdf["Tac Stocks Chg"]; _sdf["Brd Str Chg"] = _sdf["Str Stocks Chg"]; _sdf = _tag_regimes(_sdf)
+                        _sdf = pd.DataFrame(_srows); _sdf["Brd Tac %"] = _sdf["Tac Stocks%"]; _sdf["Brd Str %"] = _sdf["Str Stocks%"]; _sdf["Brd Tac Chg"] = _sdf["Tac Stocks Chg"]; _sdf["Brd Str Chg"] = _sdf["Str Stocks Chg"]; _sdf = _tag_regimes(_sdf, vol_lookback)
                         _scols = [c for c in ["Name","Broad (Eq-All)","Broad (MCap-All)","Parent (Eq-All)","Parent (MCap-All)","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)","Abs Price State","Action Bias","Flow Conviction","Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac",f"Vol vs {vol_lookback}P%","Deliv %"] if c in _sdf.columns]
                         _smb = _sdf["Broad (Eq-All)"].isin(sel_b) if f_basis=="Equal-All" else (_sdf["Broad (MCap-All)"].isin(sel_b) if f_basis=="MCap-All" else (_sdf["Broad (Eq-All)"].isin(sel_b)|_sdf["Broad (MCap-All)"].isin(sel_b)))
                         _smc = (_sdf["Cross-Tier (Eq-All)"].isin(sel_ct) if f_basis=="Equal-All" else (_sdf["Cross-Tier (MCap-All)"].isin(sel_ct) if f_basis=="MCap-All" else (_sdf["Cross-Tier (Eq-All)"].isin(sel_ct)|_sdf["Cross-Tier (MCap-All)"].isin(sel_ct)))) if not _hide_p else True
