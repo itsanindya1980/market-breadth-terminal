@@ -933,7 +933,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 _fno_st = _fc2.pills("F&O Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
                 _fno_dir = st.pills("F&O Direction", ["All", "Bullish", "Bearish"], default="All", key="fno_dir_pill")
                 with st.spinner("Scanning NSE F&O universe for T-1 → T shifts..."):
-                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(as_of_date))
+                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(_sctx[0]["date"].max()))
                 if not _fdf.empty:
                     _fv = _fdf[_fdf["Changed"]].copy() if _fno_chg else _fdf.copy()
                     if _fno_st != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_st]
