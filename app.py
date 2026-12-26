@@ -185,6 +185,41 @@ def fetch_nse_fno_symbols(valid_syms_t):
         except Exception: pass
     return sorted(syms)
 
+def _calc_bkt(d, bt_c, bs_c, ms_c="Broad M-Str", st_c="Broad SE-Tac"):
+    bt, bs, ms, stc = d[bt_c], d[bs_c], d[ms_c], d[st_c]
+    btc = d["Brd Tac Chg"] if "Brd Tac Chg" in d else 0.0
+    c = [(bs>=60)&(bt>=60)&(ms>0)&(stc>0),(bs<55)&(bt>=45)&(stc>0),(bs<=35)&(bt<45)&((btc>3)|(stc>-0.5)),(bs>=60)&((bt<50)|(stc<0)),(bs>=40)&(bt<45)&(stc<0),(bs<=35)&(bt<=35)&(ms<0)&(stc<0)]
+    b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard"]
+    a = ["Long: Aggressive","Long: Early Entry","Long: Accumulate Base","Take Profit / Watch Short","Avoid / Prep Short","Short: Aggressive"]
+    return np.select(c, b, default="⚪ 7. Neutral"), np.select(c, a, default="Range / Non-Directional")
+def _tag_regimes(d):
+    d["Regime Bucket"], d["Action Bias"] = _calc_bkt(d, "Brd Tac %", "Brd Str %")
+    d["Broad (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Broad M-Str", "Eq Broad SE-Tac")
+    d["Broad (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Broad M-Str", "MCap Broad SE-Tac")
+    d["Parent (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Peer M-Str", "Eq Peer SE-Tac")
+    d["Parent (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Peer M-Str", "MCap Peer SE-Tac")
+    pr_reg, _ = _calc_bkt(d, "Brd Tac %", "Brd Str %", "Peer M-Str", "Peer SE-Tac")
+    def _mk_ct(br_s, pr_s, pfx):
+        _bo = br_s.str[:1].isin(["🟢","🔵","🌱"]); _bu = br_s.str[:1].isin(["🟠","🟡","🔴"])
+        _ch = np.select([pr_s.str[:1].isin(["🟢","🔵","🌱"]), pr_s.str[:1].isin(["🟠","🟡","🔴"])], ["Outperformer","Underperformer"], default="Neutral")
+        if f"{pfx} Par Broad M-Str" in d.columns and d[f"{pfx} Par Broad M-Str"].notna().any():
+            _pd = pd.DataFrame({"bt":d[f"{pfx} Par Tac %"].fillna(50.0),"bs":d[f"{pfx} Par Str %"].fillna(50.0),"Brd Tac Chg":d[f"{pfx} Par Tac Chg"].fillna(0.0),"Broad M-Str":d[f"{pfx} Par Broad M-Str"].fillna(0.0),"Broad SE-Tac":d[f"{pfx} Par Broad SE-Tac"].fillna(0.0)}, index=d.index)
+            _pbr, _ = _calc_bkt(_pd, "bt", "bs")
+            _pa = np.select([pd.Series(_pbr, index=d.index).str[:1].isin(["🟢","🔵","🌱"]), pd.Series(_pbr, index=d.index).str[:1].isin(["🟠","🟡","🔴"])], ["Outperformer","Underperformer"], default="Neutral")
+            _ico = {"Outperformer in Outperformer":"🏆","Outperformer in Underperformer":"💎","Outperformer in Neutral":"🌟","Underperformer in Outperformer":"⚠️","Underperformer in Underperformer":"💀","Underperformer in Neutral":"🔻","Neutral in Outperformer":"⚖️","Neutral in Underperformer":"🧊","Neutral in Neutral":"⚪"}
+            return (pd.Series(_ch, index=d.index) + " in " + pd.Series(_pa, index=d.index)).map(lambda x: f"{_ico.get(x,'⚖️')} {x}")
+        return np.select([_bo, _bu], ["🚀 Outperformer", "🔻 Underperformer"], default="⚖️ Neutral")
+    d["Cross-Tier (Eq-All)"] = _mk_ct(d["Broad (Eq-All)"], d["Parent (Eq-All)"], "Eq")
+    d["Cross-Tier (MCap-All)"] = _mk_ct(d["Broad (MCap-All)"], d["Parent (MCap-All)"], "MCap")
+    d["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"] = d["Cross-Tier (Eq-All)"]
+    s20 = d["SMA 20%"] if "SMA 20%" in d else d["SMA 12%"]
+    s50 = d["SMA 50%"] if "SMA 50%" in d else d["SMA 24%"]
+    d["Abs Price State"] = np.select([(s20>=50)&(s50>=50), (s20>=45)|(d["Brd Tac Chg"]>5)], ["✅ Above SMAs (>20 & >50)", "🌱 Base / Turnup (>20 or Rising)"], default="🔻 Below SMAs (<20 & <50)")
+    vc, vp = f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"
+    hi = (d[vc] > 20) & (d[vp] >= 55) & ((d["Deliv %"] >= 45) if (is_nse and "Deliv %" in d) else True)
+    nr = (d[vc] > 25) & (d[vp] < 35)
+    d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
+    return d
 @st.cache_data(ttl=1800, show_spinner=False)
 def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _gsyms_t, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
     dates = sorted(_dft["date"].unique())
@@ -723,41 +758,6 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             exp_df = pd.concat(frames, ignore_index=True)
             tf_tag = "all_timeframes"
     _ec = lambda cols: (["Name","Timeframe"] + [c for c in cols if c != "Name"]) if "Timeframe" in exp_df.columns else cols
-    def _calc_bkt(d, bt_c, bs_c, ms_c="Broad M-Str", st_c="Broad SE-Tac"):
-        bt, bs, ms, stc = d[bt_c], d[bs_c], d[ms_c], d[st_c]
-        btc = d["Brd Tac Chg"] if "Brd Tac Chg" in d else 0.0
-        c = [(bs>=60)&(bt>=60)&(ms>0)&(stc>0),(bs<55)&(bt>=45)&(stc>0),(bs<=35)&(bt<45)&((btc>3)|(stc>-0.5)),(bs>=60)&((bt<50)|(stc<0)),(bs>=40)&(bt<45)&(stc<0),(bs<=35)&(bt<=35)&(ms<0)&(stc<0)]
-        b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard"]
-        a = ["Long: Aggressive","Long: Early Entry","Long: Accumulate Base","Take Profit / Watch Short","Avoid / Prep Short","Short: Aggressive"]
-        return np.select(c, b, default="⚪ 7. Neutral"), np.select(c, a, default="Range / Non-Directional")
-    def _tag_regimes(d):
-        d["Regime Bucket"], d["Action Bias"] = _calc_bkt(d, "Brd Tac %", "Brd Str %")
-        d["Broad (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Broad M-Str", "Eq Broad SE-Tac")
-        d["Broad (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Broad M-Str", "MCap Broad SE-Tac")
-        d["Parent (Eq-All)"], _ = _calc_bkt(d, "Tac Stocks%", "Str Stocks%", "Eq Peer M-Str", "Eq Peer SE-Tac")
-        d["Parent (MCap-All)"], _ = _calc_bkt(d, "Tac MCap%", "Str MCap%", "MCap Peer M-Str", "MCap Peer SE-Tac")
-        pr_reg, _ = _calc_bkt(d, "Brd Tac %", "Brd Str %", "Peer M-Str", "Peer SE-Tac")
-        def _mk_ct(br_s, pr_s, pfx):
-            _bo = br_s.str[:1].isin(["🟢","🔵","🌱"]); _bu = br_s.str[:1].isin(["🟠","🟡","🔴"])
-            _ch = np.select([pr_s.str[:1].isin(["🟢","🔵","🌱"]), pr_s.str[:1].isin(["🟠","🟡","🔴"])], ["Outperformer","Underperformer"], default="Neutral")
-            if f"{pfx} Par Broad M-Str" in d.columns and d[f"{pfx} Par Broad M-Str"].notna().any():
-                _pd = pd.DataFrame({"bt":d[f"{pfx} Par Tac %"].fillna(50.0),"bs":d[f"{pfx} Par Str %"].fillna(50.0),"Brd Tac Chg":d[f"{pfx} Par Tac Chg"].fillna(0.0),"Broad M-Str":d[f"{pfx} Par Broad M-Str"].fillna(0.0),"Broad SE-Tac":d[f"{pfx} Par Broad SE-Tac"].fillna(0.0)}, index=d.index)
-                _pbr, _ = _calc_bkt(_pd, "bt", "bs")
-                _pa = np.select([pd.Series(_pbr, index=d.index).str[:1].isin(["🟢","🔵","🌱"]), pd.Series(_pbr, index=d.index).str[:1].isin(["🟠","🟡","🔴"])], ["Outperformer","Underperformer"], default="Neutral")
-                _ico = {"Outperformer in Outperformer":"🏆","Outperformer in Underperformer":"💎","Outperformer in Neutral":"🌟","Underperformer in Outperformer":"⚠️","Underperformer in Underperformer":"💀","Underperformer in Neutral":"🔻","Neutral in Outperformer":"⚖️","Neutral in Underperformer":"🧊","Neutral in Neutral":"⚪"}
-                return (pd.Series(_ch, index=d.index) + " in " + pd.Series(_pa, index=d.index)).map(lambda x: f"{_ico.get(x,'⚖️')} {x}")
-            return np.select([_bo, _bu], ["🚀 Outperformer", "🔻 Underperformer"], default="⚖️ Neutral")
-        d["Cross-Tier (Eq-All)"] = _mk_ct(d["Broad (Eq-All)"], d["Parent (Eq-All)"], "Eq")
-        d["Cross-Tier (MCap-All)"] = _mk_ct(d["Broad (MCap-All)"], d["Parent (MCap-All)"], "MCap")
-        d["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"] = d["Cross-Tier (Eq-All)"]
-        s20 = d["SMA 20%"] if "SMA 20%" in d else d["SMA 12%"]
-        s50 = d["SMA 50%"] if "SMA 50%" in d else d["SMA 24%"]
-        d["Abs Price State"] = np.select([(s20>=50)&(s50>=50), (s20>=45)|(d["Brd Tac Chg"]>5)], ["✅ Above SMAs (>20 & >50)", "🌱 Base / Turnup (>20 or Rising)"], default="🔻 Below SMAs (<20 & <50)")
-        vc, vp = f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"
-        hi = (d[vc] > 20) & (d[vp] >= 55) & ((d["Deliv %"] >= 45) if (is_nse and "Deliv %" in d) else True)
-        nr = (d[vc] > 25) & (d[vp] < 35)
-        d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
-        return d
     res_df = _tag_regimes(res_df)
     exp_df = _tag_regimes(exp_df)
     t1, t2, t3, t4, t5, t6 = st.tabs([
