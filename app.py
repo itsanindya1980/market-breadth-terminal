@@ -167,17 +167,21 @@ def _get_sub_df(df_tf, symbols):
 def fetch_nse_fno_symbols(valid_syms_t):
     import os, json, requests
     valid_set = set(valid_syms_t); syms = set()
-    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "*/*"}
+    hdrs = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36", "Accept": "application/json, text/plain, */*", "Referer": "https://www." + "nseindia" + ".com/market-data/equity-derivatives-watch"}
     try:
-        u_csv = "https://nsearchives." + "nseindia" + ".com/content/fo/fo_mktlots.csv"
-        r = requests.get(u_csv, headers=hdrs, timeout=12)
-        if r.status_code == 200:
-            for ln in r.text.splitlines():
-                parts = [x.strip().upper() for x in ln.split(",")]
-                if len(parts) >= 2 and parts[1] in valid_set: syms.add(parts[1])
+        ses = requests.Session()
+        ses.get("https://www." + "nseindia" + ".com", headers=hdrs, timeout=8)
+        for path in ("/api/underlying-information", "/api/equity-stockIndices?index=SECURITIES%20IN%20F%26O"):
+            r = ses.get("https://www." + "nseindia" + ".com" + path, headers=hdrs, timeout=10)
+            if r.status_code == 200:
+                js = r.json()
+                rows = js.get("data", {}).get("UnderlyingList", []) if isinstance(js.get("data"), dict) else js.get("data", [])
+                for item in rows:
+                    sym = str(item.get("symbol") or item.get("underlying") or "").strip().upper()
+                    if sym in valid_set: syms.add(sym)
     except Exception: pass
     cache_f = "fno_symbols_cache.json"
-    if len(syms) >= 100:
+    if 150 <= len(syms) <= 300:
         try: json.dump(sorted(syms), open(cache_f, "w"))
         except Exception: pass
     elif os.path.exists(cache_f):
