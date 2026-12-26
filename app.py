@@ -230,7 +230,7 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
 def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _gsyms_t, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5: return pd.DataFrame()
-    _dft = _dft[_dft["date"] >= dates[-min(len(dates), 120)]]
+    _dft = _dft[_dft["date"] >= dates[-min(len(dates), 260)]]
     _dft_prev = _dft[_dft["date"] <= dates[-2]]
     _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
     def _snap_map(df_slice):
