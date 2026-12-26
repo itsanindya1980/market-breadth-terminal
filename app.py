@@ -916,7 +916,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t6:
         st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
-        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(df_tf["symbol"].dropna().unique())))
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(meta["symbol"].dropna().unique())))
         if not _fno_syms:
             st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
         else:
@@ -1235,7 +1235,7 @@ def main():
     scoped_syms = set(df_tf["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     for _hc in ["macro_sector","sector","industry","basic_industry"]:
         if _hc in meta.columns: meta[_hc] = meta[_hc].astype(str).str.strip().str.title()
-    scoped_meta = meta[df_tf["symbol"].isin(scoped_syms)].copy()
+    scoped_meta = meta[meta["symbol"].isin(scoped_syms)].copy()
 
     rows_data = list()
     active_df = scoped_meta
