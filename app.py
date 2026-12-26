@@ -940,7 +940,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _fno_dir = st.pills("Direction Filter", ["All", "Bullish (Leader / Turnup / Bottoming / Outperformer)", "Bearish (Topping / Turndown / Laggard / Underperformer)"], default="All", key="fno_dir_pill")
             _fno_wl = st.text_input("Watchlist Filter (comma-separated F&O tickers, optional)", "", key="fno_wl_inp")
             with st.spinner("Detecting 7-Regime & Cross-Tier shifts across NSE F&O universe..."):
-                _fno_df = compute_t1_shifts(_dft, (_mdf if "_mdf" in locals() else _dft[["symbol"]].drop_duplicates()), (_mdf if "_mdf" in locals() else _dft[["symbol"]].drop_duplicates()), _be, _bm, tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                _fno_df = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
             if not _fno_df.empty:
                 _fv = _fno_df.copy()
                 if _fno_only_chg: _fv = _fv[_fv["Changed"]]
