@@ -798,6 +798,9 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
 
     with t5:
+        all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
+        _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
+        all_ct = ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"] if _hide_p else ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]
         with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=True):
             _t5_sh_syms = tuple(sorted(_sm["symbol"].dropna().unique()))
             if len(_t5_sh_syms) <= 600:
@@ -815,9 +818,6 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     if not _sv_top.empty: st.dataframe(_sv_top[_sc_top].set_index("Name"), use_container_width=True, height=300)
             else:
                 st.info(f"Active scope has {len(_t5_sh_syms)} stocks (>600). Narrow Index Scope (e.g., Nifty 500) or use Tab 6 (F&O) / Stock-Level Scanner below.")
-        all_b = ["🟢 1. Aggressive Leader","🔵 2. Early Turnup","🌱 3. Bottoming","🟠 4. Topping","🟡 5. Early Turndown","🔴 6. Aggressive Laggard","⚪ 7. Neutral"]
-        _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
-        all_ct = ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"] if _hide_p else ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]
         f_basis = st.radio("Scanner Filter Basis (Independent of Global Weightings)", ["Either (Any Match)", "Equal-All", "MCap-All"], index=0, horizontal=True, key="t5_f_basis")
         c_f1, c_f2 = st.columns(2)
         sel_b = c_f1.multiselect("Filter by 7-Regime State", all_b, default=all_b, key="rg_filter_pills_v7")
