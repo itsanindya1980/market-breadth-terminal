@@ -227,7 +227,7 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
     d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
     return d
 @st.cache_data(ttl=1800, max_entries=2, show_spinner=False)
-def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, aod_p=""):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5: return pd.DataFrame()
     _dft = _dft[_dft["date"] >= dates[-min(len(dates), 260 if tf=="Daily" else (130 if tf=="Weekly" else 60))]]
@@ -242,10 +242,10 @@ def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_tr
             if sbi and sbi not in bi_c:
                 bsy = _sm[_sm["basic_industry"] == sbi]["symbol"].tolist() or [sy]
                 sub_b = _get_sub_df(df_slice, bsy)
-                bi_c[sbi] = (build_synthetic_index_series(sub_b, "Equal"), build_synthetic_index_series(sub_b, "MCap"), evaluate_group_snapshot(df_slice, bsy, be_s, be_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal"), evaluate_group_snapshot(df_slice, bsy, bm_s, bm_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap"))
+                bi_c[sbi] = (build_synthetic_index_series(sub_b, "Equal"), build_synthetic_index_series(sub_b, "MCap"), evaluate_group_snapshot(df_slice, bsy, be_s, be_s, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, "Equal"), evaluate_group_snapshot(df_slice, bsy, bm_s, bm_s, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, "MCap"))
             pe_s, pm_s, ps_e, ps_m = bi_c.get(sbi, (be_s, bm_s, None, None))
-            se = evaluate_group_snapshot(df_slice, [sy], be_s, pe_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
-            sm2 = evaluate_group_snapshot(df_slice, [sy], bm_s, pm_s, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
+            se = evaluate_group_snapshot(df_slice, [sy], be_s, pe_s, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, "Equal")
+            sm2 = evaluate_group_snapshot(df_slice, [sy], bm_s, pm_s, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, "MCap")
             if isinstance(se, dict) and isinstance(sm2, dict):
                 rb = dict(se)
                 for px, mp in [("Eq", se), ("MCap", sm2)]:
@@ -933,7 +933,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 _fno_st = _fc2.pills("F&O Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
                 _fno_dir = st.pills("F&O Direction", ["All", "Bullish", "Bearish"], default="All", key="fno_dir_pill")
                 with st.spinner("Scanning NSE F&O universe for T-1 → T shifts..."):
-                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse)
+                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(as_of_date))
                 if not _fdf.empty:
                     _fv = _fdf[_fdf["Changed"]].copy() if _fno_chg else _fdf.copy()
                     if _fno_st != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_st]
@@ -1420,8 +1420,8 @@ def main():
                     out.append({"Name": nm, **sn})
         return out
     @st.cache_data(ttl=1800, max_entries=2, show_spinner=False)
-    def _cached_rows_impl(_tf, _vm, _sc, _ma, _se, _in, _ba, _vl, _mt, _st, _rw, _ns, _sw, _bb):
-        return _build_rows_uncached(_tf)
+    def _cached_rows_impl(tf_p, vm_p, sc_p, ma_p, se_p, in_p, ba_p, vl_p, mt_p, st_p, rw_p, ns_p, sw_p, bb_p, aod_p=""):
+        return _build_rows_uncached(tf_p)
     def build_rows_for_tf(_tf):
         return _cached_rows_impl(_tf, view_mode, len(scoped_syms), broad_bench_short_name, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, 0, 0, 0, 0)
     def _build_rows_uncached(_tf):
