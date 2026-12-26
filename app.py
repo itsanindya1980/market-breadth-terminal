@@ -916,7 +916,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
     with t6:
         st.subheader("⚡ Dedicated NSE F&O Universe — 7-Regime & Cross-Tier Shifts")
-        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(meta["symbol"].dropna().unique())))
+        _fno_syms = fetch_nse_fno_symbols(tuple(sorted(df_tf["symbol"].dropna().unique())))
         if not _fno_syms:
             st.warning("Could not fetch NSE F&O symbol list right now (NSE API rate-limited). Try refreshing shortly.")
         else:
