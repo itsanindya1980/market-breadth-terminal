@@ -1185,6 +1185,7 @@ def main():
             rasi_weight = st.selectbox("RASI Weighting", rasi_opts, index=0)
         with c_dt:
             as_of_date = st.date_input("As-Of Date", value=None, help="Blank = latest date; pick a past date for historical snapshot")
+        st.form_submit_button("✅ Apply Settings")
 
     status_all = load_status()
     mkt_key = "NSE" if is_nse else "US"
