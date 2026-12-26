@@ -772,6 +772,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         "3️⃣ Technical Breadth (SMAs & RSI)",
         "4️⃣ Volume & Delivery Flow",
         "5️⃣ 🎯 Regime Scanner",
+        "6⚡ F&O Regime Shifts",
     ])
 
     with t1:
