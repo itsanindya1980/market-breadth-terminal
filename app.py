@@ -802,9 +802,9 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         _hide_p = set(res_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].unique()).issubset({"🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"})
         all_ct = ["🚀 Outperformer","🔻 Underperformer","⚖️ Neutral"] if _hide_p else ["🏆 Outperformer in Outperformer","💎 Outperformer in Underperformer","🌟 Outperformer in Neutral","⚠️ Underperformer in Outperformer","💀 Underperformer in Underperformer","🔻 Underperformer in Neutral","⚖️ Neutral in Outperformer","🧊 Neutral in Underperformer","⚪ Neutral in Neutral"]
         with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=True):
-            _t5_sh_syms = tuple(sorted(_sm["symbol"].dropna().unique()))
+            _t5_sh_syms = tuple(sorted(_sctx[1]["symbol"].dropna().unique()))
             if len(_t5_sh_syms) <= 600:
-                _sh_top = compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, _t5_sh_syms, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                _sh_top = compute_t1_shifts(_sctx[0], _sctx[10], _sctx[1], build_synthetic_index_series(_sctx[0], "Equal"), build_synthetic_index_series(_sctx[0], "MCap"), _t5_sh_syms, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
                 if not _sh_top.empty:
                     _st5_top = st.pills("Shift Category", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="t5_top_stype")
                     _wl5_top = st.text_input("Watchlist Filter (comma-separated tickers, optional)", "", key="t5_top_wl")
