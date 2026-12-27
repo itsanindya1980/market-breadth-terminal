@@ -740,28 +740,9 @@ def _render_smart_table(df_or_styler, **kwargs):
     df_obj = df_or_styler.data if hasattr(df_or_styler, "data") else df_or_styler
     if df_obj is None or len(df_obj) == 0:
         return st.info("No rows to display.")
-    df_c = df_obj.copy()
-    cols = list(df_c.columns)
-    css = "<style>.mwt-box{max-height:520px;overflow:auto;border:1px solid #30363d;border-radius:8px;background:#0d1117;font-size:12px;}.mwt-box table{border-collapse:collapse;width:100%;}.mwt-box th{position:sticky;top:0;z-index:3;background:#161b22;color:#e6edf3;font-weight:600;padding:7px 8px;border-bottom:1px solid #30363d;border-right:1px solid #21262d;white-space:normal;min-width:74px;max-width:145px;line-height:1.2;text-align:left;}.mwt-box td{padding:7px 8px;border-bottom:1px solid #21262d;border-right:1px solid #21262d;color:#c9d1d9;vertical-align:top;line-height:1.25;}.mwt-box th:first-child,.mwt-box td:first-child{position:sticky;left:0;z-index:2;background:#161b22;color:#f0f6fc;font-weight:600;min-width:112px;max-width:140px;white-space:normal;word-break:break-word;border-right:2px solid #30363d;}.mwt-box th:first-child{z-index:4;}.mwt-txt{white-space:normal;word-break:break-word;min-width:110px;max-width:150px;}.mwt-num{white-space:nowrap;text-align:right;min-width:64px;}.mwt-bull{background:rgba(46,160,67,0.16);color:#7ee787;}.mwt-bear{background:rgba(248,81,73,0.16);color:#ffa198;}.mwt-warn{background:rgba(210,153,34,0.16);color:#e3b341;}</style>"
-    hdr = "".join(f"<th>{c}</th>" for c in cols)
-    rows_html = []
-    for _, row in df_c.iterrows():
-        tds = []
-        for idx_c, c in enumerate(cols):
-            val = row[c]
-            if isinstance(val, (int, float)) and not isinstance(val, bool) and pd.notna(val):
-                txt = f"{val:.2f}" if isinstance(val, float) else str(val)
-                cls = "" if idx_c == 0 else "mwt-num"
-            else:
-                txt = "" if pd.isna(val) else str(val)
-                cls = "" if idx_c == 0 else "mwt-txt"
-                if idx_c > 0:
-                    if any(k in txt for k in ["🟢","🔵","🌱","🏆","💎","🚀","Strong Buy","Accumulation","Bullish"]): cls += " mwt-bull"
-                    elif any(k in txt for k in ["🔴","🟠","💀","⚠️","🔻","Avoid","Distribution","Bearish"]): cls += " mwt-bear"
-                    elif any(k in txt for k in ["🟡","🌟","⚖️","🧊","Watch","Neutral"]): cls += " mwt-warn"
-            tds.append(f"<td class='{cls.strip()}'>{txt}</td>")
-        rows_html.append("<tr>" + "".join(tds) + "</tr>")
-    st.markdown(css + f"<div class='mwt-box'><table><thead><tr>{hdr}</tr></thead><tbody>{''.join(rows_html)}</tbody></table></div>", unsafe_allow_html=True)
+    html_tbl = df_or_styler.to_html() if hasattr(df_or_styler, "to_html") else df_obj.to_html()
+    css = "<style>.mwt-box{max-height:520px;overflow:auto;border:1px solid #d0d7de;border-radius:8px;background:#ffffff;font-size:12px;}.mwt-box table{border-collapse:collapse;width:100%;}.mwt-box th{position:sticky;top:0;z-index:3;background:#f6f8fa;color:#1f2328;font-weight:600;padding:6px 7px;border-bottom:1px solid #d0d7de;border-right:1px solid #eaeef2;white-space:normal;min-width:56px;max-width:130px;line-height:1.2;text-align:left;}.mwt-box td,.mwt-box tbody th{padding:6px 7px;border-bottom:1px solid #eaeef2;border-right:1px solid #eaeef2;vertical-align:top;line-height:1.25;white-space:normal;word-break:break-word;min-width:56px;max-width:135px;}.mwt-box thead th:first-child,.mwt-box tbody th:first-child,.mwt-box td:first-child{position:sticky;left:0;z-index:2;background:#f6f8fa;color:#1f2328;font-weight:600;min-width:96px;max-width:122px;white-space:normal;word-break:break-word;border-right:2px solid #d0d7de;text-align:left;}.mwt-box thead th:first-child{z-index:4;}</style>"
+    st.markdown(css + f"<div class='mwt-box'>{html_tbl}</div>", unsafe_allow_html=True)
 
 def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None, _sctx=None):
     if not rows_data:
