@@ -1241,7 +1241,7 @@ def main():
             with r1:
                 custom_bench_label = st.selectbox("Primary RS Benchmark (Searchable)", all_bench_options, index=def_idx)
             with r2:
-                synth_wt_choice = st.selectbox("Index & Group Weighting", ["Equal-Weighted (Default)", "MCap"], index=0)
+                synth_wt_choice = st.selectbox("RS Weighting Basis (Applies to Both Target & Primary Benchmark)", ["Equal-Weighted (Default)", "MCap"], index=0, help="Apples-to-Apples RS Rule: Selecting Equal-Weighted builds synthetic equal-weight indices for BOTH the target group/index and Primary Benchmark. Selecting MCap uses official exchange MCap indices (or synthetic MCap weights) for BOTH across all tabs & charts. (Dual Eq-All & MCap-All columns always compute both pairs in parallel.)")
                 synth_wt_mode = "MCap" if synth_wt_choice.startswith("MCap") else "Equal"
                 use_official_idx = (synth_wt_mode == "MCap")
                 auto_parent = st.checkbox("Auto-Benchmark Against Parent Group", value=True)
@@ -1259,7 +1259,8 @@ def main():
             se_short = s_c1.selectbox("StockEdge Short", se_opts, index=1)
             se_mid = s_c2.selectbox("StockEdge Mid", se_opts, index=2)
             se_long = s_c3.selectbox("StockEdge Long", se_opts, index=4)
-            st.form_submit_button("✅ Apply RS & Benchmark Settings")
+            st.caption("⚖️ **Active RS Rule:** **" + ("Equal-Weighted Target ÷ Equal-Weighted Benchmark" if synth_wt_mode=="Equal" else "Official/MCap Target ÷ Official/MCap Benchmark") + "** across all tabs & charts (while **Eq-All** & **MCap-All** columns always track both pairs side-by-side).")
+        st.form_submit_button("✅ Apply RS & Benchmark Settings")
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
