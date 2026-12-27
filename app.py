@@ -1435,7 +1435,7 @@ def main():
     def _cached_rows_impl(tf_p, vm_p, sc_p, ma_p, se_p, in_p, ba_p, vl_p, mt_p, st_p, rw_p, ns_p, sw_p, bb_p, aod_p=""):
         return _build_rows_uncached(tf_p)
     def build_rows_for_tf(_tf):
-        return _cached_rows_impl(_tf, view_mode, len(scoped_syms), broad_bench_short_name, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, 0, 0, 0, 0)
+        return _cached_rows_impl(_tf, view_mode, len(scoped_syms), broad_bench_short_name, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, synth_wt_mode, sel_macro, sel_sec, sel_ind, sel_basic, str(as_of_date))
     def _build_rows_uncached(_tf):
         eq_l, mc_l = _build_wt(_tf, "Equal"), _build_wt(_tf, "MCap")
         base_l = eq_l if synth_wt_mode == "Equal" else mc_l
