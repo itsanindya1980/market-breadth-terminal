@@ -734,6 +734,35 @@ def resolve_benchmark_px(label_str, indices_map, meta, df_tf, idx_raw=None, tf="
     return build_synthetic_index_series(df_tf[df_tf["symbol"].isin(syms)], synth_wt_mode)
 
 @st.fragment
+def _render_smart_table(df_or_styler, **kwargs):
+    if st.session_state.get("tbl_view_mode", "📱 Wrapped Mobile View") != "📱 Wrapped Mobile View":
+        return st.dataframe(df_or_styler, **kwargs)
+    df_obj = df_or_styler.data if hasattr(df_or_styler, "data") else df_or_styler
+    if df_obj is None or len(df_obj) == 0:
+        return st.info("No rows to display.")
+    df_c = df_obj.copy()
+    cols = list(df_c.columns)
+    css = "<style>.mwt-box{max-height:520px;overflow:auto;border:1px solid #30363d;border-radius:8px;background:#0d1117;font-size:12px;}.mwt-box table{border-collapse:collapse;width:100%;}.mwt-box th{position:sticky;top:0;z-index:3;background:#161b22;color:#e6edf3;font-weight:600;padding:7px 8px;border-bottom:1px solid #30363d;border-right:1px solid #21262d;white-space:normal;min-width:74px;max-width:145px;line-height:1.2;text-align:left;}.mwt-box td{padding:7px 8px;border-bottom:1px solid #21262d;border-right:1px solid #21262d;color:#c9d1d9;vertical-align:top;line-height:1.25;}.mwt-box th:first-child,.mwt-box td:first-child{position:sticky;left:0;z-index:2;background:#161b22;color:#f0f6fc;font-weight:600;min-width:112px;max-width:140px;white-space:normal;word-break:break-word;border-right:2px solid #30363d;}.mwt-box th:first-child{z-index:4;}.mwt-txt{white-space:normal;word-break:break-word;min-width:110px;max-width:150px;}.mwt-num{white-space:nowrap;text-align:right;min-width:64px;}.mwt-bull{background:rgba(46,160,67,0.16);color:#7ee787;}.mwt-bear{background:rgba(248,81,73,0.16);color:#ffa198;}.mwt-warn{background:rgba(210,153,34,0.16);color:#e3b341;}</style>"
+    hdr = "".join(f"<th>{c}</th>" for c in cols)
+    rows_html = []
+    for _, row in df_c.iterrows():
+        tds = []
+        for idx_c, c in enumerate(cols):
+            val = row[c]
+            if isinstance(val, (int, float)) and not isinstance(val, bool) and pd.notna(val):
+                txt = f"{val:.2f}" if isinstance(val, float) else str(val)
+                cls = "" if idx_c == 0 else "mwt-num"
+            else:
+                txt = "" if pd.isna(val) else str(val)
+                cls = "" if idx_c == 0 else "mwt-txt"
+                if idx_c > 0:
+                    if any(k in txt for k in ["🟢","🔵","🌱","🏆","💎","🚀","Strong Buy","Accumulation","Bullish"]): cls += " mwt-bull"
+                    elif any(k in txt for k in ["🔴","🟠","💀","⚠️","🔻","Avoid","Distribution","Bearish"]): cls += " mwt-bear"
+                    elif any(k in txt for k in ["🟡","🌟","⚖️","🧊","Watch","Neutral"]): cls += " mwt-warn"
+            tds.append(f"<td class='{cls.strip()}'>{txt}</td>")
+        rows_html.append("<tr>" + "".join(tds) + "</tr>")
+    st.markdown(css + f"<div class='mwt-box'><table><thead><tr>{hdr}</tr></thead><tbody>{''.join(rows_html)}</tbody></table></div>", unsafe_allow_html=True)
+
 def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, all_tf_fn=None, _sctx=None):
     if not rows_data:
         return
@@ -790,7 +819,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
     with t1:
         cols_t1 = ["Name", "Stocks", "Adv/Dec", "Net %", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", "Broad M-Tac", "Broad M-Tac Chg", "Broad M-Str", "Broad M-Str Chg", "Broad SE-Tac", "Broad SE-Tac Chg", "Broad SE-Str", "Broad SE-Str Chg", f"Vol vs {vol_lookback}P%", "Deliv %"]
         df_t1 = res_df[[c for c in cols_t1 if c in res_df.columns]]
-        st.dataframe(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
+        _render_smart_table(style_heatmap(df_t1, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Master Scorecard (CSV)", exp_df[[c for c in _ec(cols_t1 + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"]) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"master_scorecard_{tf_tag}.csv", "text/csv", key="dl_tab1")
 
     with t2:
@@ -798,13 +827,13 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         for mp, sep in [(m_short, se_short), (m_mid, se_mid), (m_long, se_long)]:
             rs_cols.extend([f"Broad M-{mp}", f"Peer M-{mp}", f"Broad SE-{sep}", f"Peer SE-{sep}"])
         df_t2 = res_df[[c for c in rs_cols if c in res_df.columns]]
-        st.dataframe(style_heatmap(df_t2, pct_cols, signed_cols), use_container_width=True, height=420)
+        _render_smart_table(style_heatmap(df_t2, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Dual RS Matrix (CSV)", exp_df[[c for c in _ec(rs_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"dual_rs_matrix_{tf_tag}.csv", "text/csv", key="dl_tab2")
 
     with t3:
         tech_cols = ["Name", "Stocks", "RASI", "RASI Chg", "Brd Tac %", "Brd Tac Chg", "Brd Str %", "Brd Str Chg", f"RS{rs_p}>0%", f"RS{rs_p}>0% Chg", "RSI>50 %", "RSI>50 % Chg", ] + [x for sp in sm_ps for x in (f"SMA {sp}%", f"SMA {sp}% Chg")]
         df_t3 = res_df[[c for c in tech_cols if c in res_df.columns]]
-        st.dataframe(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
+        _render_smart_table(style_heatmap(df_t3, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Technical Breadth (CSV)", exp_df[[c for c in _ec(tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"]) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf_tag}.csv", "text/csv", key="dl_tab3")
 
     with t4:
@@ -812,7 +841,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         if is_nse:
             vol_cols.extend(["Deliv Val", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
         df_t4 = res_df[[c for c in vol_cols if c in res_df.columns]]
-        st.dataframe(style_heatmap(df_t4, pct_cols, signed_cols), use_container_width=True, height=420)
+        _render_smart_table(style_heatmap(df_t4, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
 
     with t5:
@@ -831,7 +860,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         _mc = res_df["Cross-Tier (Eq-All)"].isin(sel_ct) if f_basis=="Equal-All" else (res_df["Cross-Tier (MCap-All)"].isin(sel_ct) if f_basis=="MCap-All" else (res_df["Cross-Tier (Eq-All)"].isin(sel_ct)|res_df["Cross-Tier (MCap-All)"].isin(sel_ct)))
         m_f = _mb & _mc
         df_t5 = res_df[m_f][rg_cols].sort_values(["Broad (Eq-All)","RASI"], ascending=[True,False])
-        st.dataframe(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=450)
+        _render_smart_table(style_heatmap(df_t5, pct_cols, signed_cols), use_container_width=True, height=450)
         exp_t5 = exp_df[exp_df["Regime Bucket"].isin(sel_b) & exp_df["Cross-Tier Setup","Cross-Tier (Eq-All)","Cross-Tier (MCap-All)"].isin(sel_ct)][[c for c in _ec(rg_cols) if c in exp_df.columns]]
         st.download_button("📥 Export 7-Regime Multi-Tier Scanner (CSV)", exp_t5.to_csv(index=False).encode("utf-8"), f"regime_scanner_7state_{tf_tag}.csv", "text/csv", key="dl_tab5_v7")
         if _sctx is not None:
@@ -905,12 +934,12 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                     _sh_v = _sh_df[_sh_df["Name"].isin(_ws5)].copy()
                                 _sc5 = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction"] if c in _sh_v.columns]
                                 st.caption(f"**{len(_sh_v)}** fresh 7-Regime / Cross-Tier transitions detected on the latest **{tf}** bar.")
-                                if not _sh_v.empty: st.dataframe(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
+                                if not _sh_v.empty: _render_smart_table(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
                         st.download_button("📥 Download Full Stock Scanner CSV", _sdf_v.to_csv(index=False).encode("utf-8-sig"), f"stock_7regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_stk_7r_csv")
                         if _sdf_v.empty: st.info("No constituent stocks match the active filter pills.")
                         else:
-                            try: st.dataframe(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
-                            except Exception: st.dataframe(_sdf_v.set_index("Name"), use_container_width=True, height=380)
+                            try: _render_smart_table(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
+                            except Exception: _render_smart_table(_sdf_v.set_index("Name"), use_container_width=True, height=380)
                         st.download_button("📥 Export Stock-Level 7-Regime Scanner (CSV)", _sdf_v.to_csv(index=False).encode("utf-8"), f"stock_regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_t5_stk")
                     with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=False):
                         _sh_df = compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, tuple(sorted(_gsyms)), tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
@@ -924,7 +953,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                 _sh_v = _sh_df[_sh_df["Name"].isin(_ws5)].copy()
                             _sc5 = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction"] if c in _sh_v.columns]
                             st.caption(f"**{len(_sh_v)}** fresh 7-Regime / Cross-Tier transitions detected on the latest **{tf}** bar.")
-                            if not _sh_v.empty: st.dataframe(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
+                            if not _sh_v.empty: _render_smart_table(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
 
     with t6:
         st.subheader("⚡ 7-Regime & Cross-Tier Shift Alerts (F&O + Normal Universe)")
@@ -955,7 +984,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     st.caption(f"Showing **{len(_fv)}** F&O stocks (of **{len(_fdf)}** evaluated).")
                     st.download_button("📥 Download F&O Shifts CSV", _fv[_fcols].to_csv(index=False).encode("utf-8-sig"), f"fno_shifts_{tf}.csv", "text/csv", key="dl_fno_csv")
                     if _fv.empty: st.info("No F&O stocks match the selected filters on this bar.")
-                    else: st.dataframe(_fv[_fcols].set_index("Name"), use_container_width=True, height=380)
+                    else: _render_smart_table(_fv[_fcols].set_index("Name"), use_container_width=True, height=380)
 
         st.divider()
         st.markdown("### 2️⃣ Normal Universe — Regime Shift Scan & Alerts")
@@ -987,7 +1016,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 st.caption(f"Showing **{len(_nv)}** stocks (of **{len(_ndf)}** evaluated in **{_sel_ng}**).")
                 st.download_button("📥 Download Normal Universe Shifts CSV", _nv[_ncols].to_csv(index=False).encode("utf-8-sig"), f"normal_shifts_{_sel_ng}_{tf}.csv", "text/csv", key="dl_norm_csv")
                 if _nv.empty: st.info("No stocks in this selection match the active shift filters on this bar.")
-                else: st.dataframe(_nv[_ncols].set_index("Name"), use_container_width=True, height=400)
+                else: _render_smart_table(_nv[_ncols].set_index("Name"), use_container_width=True, height=400)
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
@@ -1045,7 +1074,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
                         rp_df[f"{l} Spread"] = (mc_df[m] - eq_df[m]).round(2)
                         sgn_p += [f"Eq {l}", f"MCap {l}"]; sp_p.append(f"{l} Spread")
                 dfp = rp_df.reset_index()
-                st.dataframe(style_heatmap(dfp, [], sgn_p, sp_p), use_container_width=True, height=380)
+                _render_smart_table(style_heatmap(dfp, [], sgn_p, sp_p), use_container_width=True, height=380)
                 st.download_button("📥 Export Parent RS Comparison (CSV)", dfp.to_csv(index=False).encode("utf-8"), f"parent_rs_cmp_{tf}.csv", "text/csv", key="dl_cmp_p")
         with ta:
             if not eq_df.empty and not mc_df.empty:
@@ -1057,7 +1086,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
                         ra[f"{l} Spread"] = (mc_df[m] - eq_df[m]).round(2)
                         sgn_a += [f"Eq {l}", f"MCap {l}"]; sp_a.append(f"{l} Spread")
                 dfa = ra.reset_index()
-                st.dataframe(style_heatmap(dfa, [], sgn_a, sp_a), use_container_width=True, height=380)
+                _render_smart_table(style_heatmap(dfa, [], sgn_a, sp_a), use_container_width=True, height=380)
                 st.download_button("📥 Export RS Weighting Comparison (CSV)", dfa.to_csv(index=False).encode("utf-8"), f"rs_weighting_cmp_{tf}.csv", "text/csv", key="dl_cmp_a")
         with tb:
             rb = pd.DataFrame({"Stocks": base["Stocks"]}, index=base.index)
@@ -1071,12 +1100,12 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
                     rb[f"{lb} Spread"] = (base[cm] - base[cs]).round(1)
                     pct_b += [f"{lb} %Stk", f"{lb} %MCap"]; sp_b.append(f"{lb} Spread")
             dfb = rb.reset_index()
-            st.dataframe(style_heatmap(dfb, pct_b, [], sp_b), use_container_width=True, height=380)
+            _render_smart_table(style_heatmap(dfb, pct_b, [], sp_b), use_container_width=True, height=380)
             st.download_button("📥 Export Breadth Comparison (CSV)", dfb.to_csv(index=False).encode("utf-8"), f"breadth_wt_cmp_{tf}.csv", "text/csv", key="dl_cmp_b")
         with tc:
             rc_cols = [c for c in ["Name","Stocks","RASI Eq","RASI Eq Chg","RASI MCap","RASI MCap Chg","RASI Vol","RASI Vol Chg","RASI Del","RASI Del Chg"] if c in res_df.columns]
             dfc = res_df[rc_cols].copy()
-            st.dataframe(style_heatmap(dfc, [], [c for c in rc_cols if c not in ("Name","Stocks")]), use_container_width=True, height=380)
+            _render_smart_table(style_heatmap(dfc, [], [c for c in rc_cols if c not in ("Name","Stocks")]), use_container_width=True, height=380)
             st.download_button("📥 Export RASI Flow Comparison (CSV)", dfc.to_csv(index=False).encode("utf-8"), f"rasi_flow_cmp_{tf}.csv", "text/csv", key="dl_cmp_c")
 
 @st.fragment
