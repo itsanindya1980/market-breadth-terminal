@@ -1260,7 +1260,7 @@ def main():
             se_mid = s_c2.selectbox("StockEdge Mid", se_opts, index=2)
             se_long = s_c3.selectbox("StockEdge Long", se_opts, index=4)
             st.caption("⚖️ **Active RS Rule:** **" + ("Equal-Weighted Target ÷ Equal-Weighted Benchmark" if synth_wt_mode=="Equal" else "Official/MCap Target ÷ Official/MCap Benchmark") + "** across all tabs & charts (while **Eq-All** & **MCap-All** columns always track both pairs side-by-side).")
-        st.form_submit_button("✅ Apply RS & Benchmark Settings")
+            st.form_submit_button("✅ Apply RS & Benchmark Settings")
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
