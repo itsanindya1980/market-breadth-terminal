@@ -836,7 +836,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         if _sctx is not None:
             st.divider()
             st.markdown("#### 🔍 Stock-Level 7-Regime Drill-Down (Constituent Stocks)")
-            _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx
+            _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx[:12]
             _g_opts = df_t5["Name"].tolist() if not df_t5.empty else res_df["Name"].tolist()
             if _g_opts:
                 _sel_g = st.selectbox("Select Group / Index / Industry to Scan Stocks", ["🌐 All Scoped Stocks"] + _g_opts, index=0, key="t5_stk_grp")
@@ -958,7 +958,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
 
         st.divider()
         st.markdown("### 2️⃣ Normal Universe — Regime Shift Scan & Alerts")
-        _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx
+        _dft, _sm, _adf, _vm, _gc, _imap, _iraw, _cbl, _uoi, _swt, _rw, _mdf = _sctx[:12]
         _g_opts = df_t5["Name"].tolist() if ("df_t5" in locals() and not df_t5.empty) else (res_df["Name"].tolist() if not res_df.empty else [])
         _all_eq = _imap.get("All NSE Listed (EQ)", [])
         _n_opts = ["🌐 All Scoped Stocks"] + (["All NSE Listed (EQ)"] if _all_eq and "All NSE Listed (EQ)" not in _g_opts else []) + _g_opts
