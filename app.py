@@ -711,7 +711,8 @@ def get_official_index_series(idx_raw, index_name, tf):
     return ser.resample(rule).last().dropna()
 
 def resolve_benchmark_px(label_str, indices_map, meta, df_tf, idx_raw=None, tf="Daily", use_official_idx=True, synth_wt_mode="Equal"):
-    if label_str.startswith("[Index] "):
+    label_str = str(label_str).strip()
+    if label_str.startswith("[Index] ") or label_str in indices_map:
         name = label_str.replace("[Index] ", "", 1)
         if use_official_idx and idx_raw is not None and not idx_raw.empty:
             off_s, _ = get_stitched_index_series(idx_raw, name, tf, df_tf, indices_map.get(name, list()), synth_wt_mode)
