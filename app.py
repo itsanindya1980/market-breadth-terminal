@@ -1300,7 +1300,7 @@ def main():
             )
             if snap:
                 rows_data.append({"Name": idx_name, **snap})
-        chart_target_name = sel_index if sel_index != "All Universe" else broad_bench_short_name
+        chart_target_name = sel_index
         chart_target_syms = list(scoped_syms)
         parent_px_for_chart = broad_bench_px
         parent_name_for_chart = broad_bench_short_name
@@ -1339,7 +1339,7 @@ def main():
             )
             if snap:
                 rows_data.append({"Name": grp_name, **snap})
-        chart_target_name = sel_index if sel_index != "All Universe" else broad_bench_short_name
+        chart_target_name = sel_index
         chart_target_syms = list(scoped_syms)
         parent_px_for_chart = broad_bench_px
         parent_name_for_chart = broad_bench_short_name
