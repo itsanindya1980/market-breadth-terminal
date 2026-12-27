@@ -1264,6 +1264,7 @@ def main():
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
+    use_official_idx = (synth_wt_mode == "MCap")
     broad_bench_px = resolve_benchmark_px(custom_bench_label, indices_map, meta, df_tf, idx_raw, tf, use_official_idx, synth_wt_mode)
     broad_bench_short_name = custom_bench_label.split("] ", 1)[-1]
 
