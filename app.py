@@ -943,7 +943,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 _fno_st = _fc2.pills("F&O Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="fno_stype_pill")
                 _fno_dir = st.pills("F&O Direction", ["All", "Bullish", "Bearish"], default="All", key="fno_dir_pill")
                 with st.spinner("Scanning NSE F&O universe for T-1 → T shifts..."):
-                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], None, None, tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(_sctx[0]["date"].max()))
+                    _fdf = compute_t1_shifts(_sctx[0], _sctx[1], _sctx[1], _sctx[-1], _sctx[-1], tuple(_fno_syms), tf, vol_lookback, m_trio, se_trio, _sctx[9], is_nse, str(_sctx[0]["date"].max()))
                 if not _fdf.empty:
                     _fv = _fdf[_fdf["Changed"]].copy() if _fno_chg else _fdf.copy()
                     if _fno_st != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_st]
@@ -976,7 +976,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _n_st = _nc2.pills("Normal Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="norm_stype_pill")
             _n_dir = st.pills("Normal Direction", ["All", "Bullish", "Bearish"], default="All", key="norm_dir_pill")
             with st.spinner(f"Scanning {len(_scan_n)} stocks in {_sel_ng} for T-1 → T shifts..."):
-                _ndf = compute_t1_shifts(_dft, _mdf, _mdf, None, None, _scan_n, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
+                _ndf = compute_t1_shifts(_dft, _mdf, _mdf, _sctx[-1], _sctx[-1], _scan_n, tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
             if not _ndf.empty:
                 _nv = _ndf[_ndf["Changed"]].copy() if _n_chg else _ndf.copy()
                 if _n_st != "All Shifts": _nv = _nv[_nv["Shift Type"] == _n_st]
@@ -1445,7 +1445,7 @@ def main():
                     if k in mp: r[f"{px} {k}"] = mp[k]
         return base_l
     rows_data = build_rows_for_tf(tf)
-    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf, _sctx=(df_tf, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), indices_map, idx_raw, custom_bench_label, use_official_idx, synth_wt_mode, rasi_weight, meta))
+    render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, build_rows_for_tf, _sctx=(df_tf, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), indices_map, idx_raw, custom_bench_label, use_official_idx, synth_wt_mode, rasi_weight, meta, broad_bench_px))
     res_df_main = pd.DataFrame(rows_data).sort_values("RASI", ascending=False)
     render_weighting_comparison_section(res_df_main, df_tf, idx_raw, indices_map, meta, scoped_meta, locals().get("active_df",scoped_meta), view_mode, locals().get("group_col","sector"), locals().get("peer_col","industry"), locals().get("peer_groups",{}), locals().get("parent_name",broad_bench_short_name), locals().get("parent_syms",[]), broad_bench_short_name, custom_bench_label, use_official_idx, auto_parent, synth_wt_mode, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse)
     render_chart_selector_section(
