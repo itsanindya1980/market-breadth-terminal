@@ -1259,6 +1259,7 @@ def main():
             se_short = s_c1.selectbox("StockEdge Short", se_opts, index=1)
             se_mid = s_c2.selectbox("StockEdge Mid", se_opts, index=2)
             se_long = s_c3.selectbox("StockEdge Long", se_opts, index=4)
+            st.form_submit_button("✅ Apply RS & Benchmark Settings")
 
     m_trio = [m_short, m_mid, m_long]
     se_trio = [se_short, se_mid, se_long]
