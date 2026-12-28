@@ -1443,7 +1443,6 @@ def main():
                     if psn: sn.update({"Par Tac %":psn["Tac Stocks%"],"Par Str %":psn["Str Stocks%"],"Par Tac Chg":psn["Tac Stocks Chg"],"Par Broad M-Str":psn["Broad M-Str"],"Par Broad SE-Tac":psn["Broad SE-Tac"]})
                     out.append({"Name": nm, **sn})
         return out
-    @st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
     def _cached_rows_impl(tf_p, vm_p, sc_p, ma_p, se_p, in_p, ba_p, vl_p, mt_p, st_p, rw_p, ns_p, sw_p, bb_p, aod_p=""):
         return _build_rows_uncached(tf_p)
     def build_rows_for_tf(_tf):
