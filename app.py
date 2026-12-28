@@ -320,11 +320,13 @@ def _eval_grp_impl(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_look
         _rall[f"RASI {_rk}"] = round(float(_rs.iloc[-1]), 1)
         _rall[f"RASI {_rk} Chg"] = round(float(_rs.iloc[-1]-_rs.iloc[-2]), 1) if len(_rs)>=2 else 0.0
 
-    latest_dt = piv_c.index[-1]
-    prev_dt = piv_c.index[-2]
-    n_stocks = int(valid_mask.loc[latest_dt].sum())
-    if n_stocks == 0:
+    _vd = valid_mask.sum(axis=1)
+    _vidx = _vd[_vd > 0].index
+    if len(_vidx) < 2:
         return None
+    latest_dt = _vidx[-1]
+    prev_dt = _vidx[-2]
+    n_stocks = int(valid_mask.loc[latest_dt].sum())
 
     adv_cnt = int(adv_mask.loc[latest_dt].sum())
     dec_cnt = int(dec_mask.loc[latest_dt].sum())
@@ -1295,6 +1297,8 @@ def main():
     scoped_syms = set(df_tf["symbol"]) if sel_index == "All Universe" else set(indices_map.get(sel_index, list()))
     for _hc in ["macro_sector","sector","industry","basic_industry"]:
         if _hc in meta.columns: meta[_hc] = meta[_hc].astype(str).str.strip().str.title()
+    for _hc in ["symbol","macro_sector","sector","industry","basic_industry"]:
+        if _hc in meta.columns: meta[_hc] = meta[_hc].fillna("").astype(str).str.strip()
     scoped_meta = meta[meta["symbol"].isin(scoped_syms)].copy()
 
     rows_data = list()
