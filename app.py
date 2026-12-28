@@ -720,7 +720,7 @@ def resolve_benchmark_px(label_str, indices_map, meta, df_tf, idx_raw=None, tf="
             off_s, _ = get_stitched_index_series(idx_raw, name, tf, df_tf, indices_map.get(name, list()), synth_wt_mode)
             if len(off_s) >= 5:
                 return off_s
-        syms = indices_map.get(name, list())
+        _act = set(df_tf["symbol"].unique()); syms = [s for s in indices_map.get(name, list()) if s in _act]
     elif label_str.startswith("[Macro] "):
         name = label_str.replace("[Macro] ", "", 1)
         syms = meta[meta["macro_sector"] == name]["symbol"].tolist()
@@ -1101,6 +1101,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
         with g1:
             table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
+            chart_options = [o for o in dict.fromkeys(chart_options) if not (o.startswith("[Row] ") and o[6:] == chart_target_name)]
             picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
         with g2:
             all_stock_choices = ["None (Use Group Above)"] + sorted((scoped_meta["symbol"] if "scoped_meta" in locals() else active_df["symbol"]).tolist())
