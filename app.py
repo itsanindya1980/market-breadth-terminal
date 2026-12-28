@@ -250,9 +250,9 @@ def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_tr
             sm2 = evaluate_group_snapshot(df_slice, [sy], bm_s, pm_s, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, "MCap")
             if isinstance(se, dict) and isinstance(sm2, dict):
                 rb = dict(se)
-                for px, mp in [("Eq", se), ("MCap (Cr)", sm2)]:
+                for px, mp in [("Eq", se), ("MCap", sm2)]:
                     for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): rb[f"{px} {k}"] = mp.get(k, 0.0)
-                for px, pmp in [("Eq", ps_e), ("MCap (Cr)", ps_m)]:
+                for px, pmp in [("Eq", ps_e), ("MCap", ps_m)]:
                     for k in ("Broad M-Str","Broad SE-Tac"): rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0; rb[f"{px} Par Tac %"] = pmp.get("Tac Stocks%", 50.0) if isinstance(pmp, dict) else 50.0; rb[f"{px} Par Str %"] = pmp.get("Str Stocks%", 50.0) if isinstance(pmp, dict) else 50.0; rb[f"{px} Par Tac Chg"] = pmp.get("Tac Chg", 0.0) if isinstance(pmp, dict) else 0.0
                 out[sy] = rb
         if not out: return pd.DataFrame()
@@ -892,7 +892,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                 _pm2 = _pm_raw[0] if isinstance(_pm_raw, tuple) else _pm_raw
                                 for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap (Cr)", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
                                     if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
-                                for _px, _mp in [("Eq", _se), ("MCap (Cr)", _sm2)]:
+                                for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
                                     for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
                             _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
                         return _srows
@@ -1463,7 +1463,7 @@ def main():
         eq_m, mc_m = {r["Name"]: r for r in eq_l}, {r["Name"]: r for r in mc_l}
         for r in base_l:
             nm = r["Name"]
-            for px, mp in [("Eq", eq_m.get(nm, r)), ("MCap (Cr)", mc_m.get(nm, r))]:
+            for px, mp in [("Eq", eq_m.get(nm, r)), ("MCap", mc_m.get(nm, r))]:
                 for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac","Par Tac %","Par Str %","Par Tac Chg","Par Broad M-Str","Par Broad SE-Tac"):
                     if k in mp: r[f"{px} {k}"] = mp[k]
         return base_l
