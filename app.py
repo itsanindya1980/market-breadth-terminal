@@ -1321,7 +1321,7 @@ def main():
             if snap:
                 rows_data.append({"Name": idx_name, **snap})
         chart_target_name = sel_index
-        chart_target_syms = list(scoped_syms)
+        _act_s = set(df_tf["symbol"].unique()); chart_target_syms = [s for s in indices_map.get(sel_index, list(scoped_syms)) if s in _act_s] if sel_index in indices_map else list(scoped_syms)
         parent_px_for_chart = broad_bench_px
         parent_name_for_chart = broad_bench_short_name
     elif view_mode == "All Basic Industries":
