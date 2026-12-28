@@ -1101,7 +1101,6 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         g1, g2, g3 = st.columns([2.0, 1.5, 1.0])
         with g1:
             table_choices = [f"[Group] {chart_target_name}"] + [f"[Row] {r['Name']}" for r in rows_data]
-            chart_options = [o for o in dict.fromkeys(chart_options) if not (o.startswith("[Row] ") and o[6:] == chart_target_name)]
             picked_chart_item = st.selectbox("Select Group / Row to Plot", table_choices)
         with g2:
             all_stock_choices = ["None (Use Group Above)"] + sorted((scoped_meta["symbol"] if "scoped_meta" in locals() else active_df["symbol"]).tolist())
