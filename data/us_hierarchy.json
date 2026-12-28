@@ -14833,7 +14833,6 @@
       "MED",
       "MEDP",
       "MF",
-      "MGN",
       "MH",
       "MHH",
       "MMS",
@@ -15795,7 +15794,6 @@
       "MOB",
       "MOBX",
       "MOG-A",
-      "MOG-B",
       "MPTI",
       "MPWR",
       "MRAM",
@@ -16083,7 +16081,6 @@
       "AACI",
       "AACIU",
       "AACO",
-      "AACOU",
       "AACP",
       "AACPU",
       "AAME",
@@ -16421,7 +16418,6 @@
       "CGCFU",
       "CHAD",
       "CHAR",
-      "CHARU",
       "CHCO",
       "CHCT",
       "CHEC",
@@ -16474,7 +16470,6 @@
       "CRAC",
       "CRAN",
       "CRAQ",
-      "CRAQU",
       "CRBG",
       "CRD-A",
       "CRD-B",
@@ -16507,7 +16502,6 @@
       "DAVE",
       "DB",
       "DBCA",
-      "DBCAU",
       "DCOM",
       "DDT",
       "DEA",
@@ -16586,7 +16580,6 @@
       "EXR",
       "EZPW",
       "FAC",
-      "FACT",
       "FACTU",
       "FAF",
       "FBIZ",
@@ -17053,7 +17046,6 @@
       "MTAK",
       "MTAKU",
       "MTAL",
-      "MTAL-U",
       "MTB",
       "MTG",
       "MTNE",
@@ -17099,7 +17091,6 @@
       "NOAH",
       "NODK",
       "NOEM",
-      "NOEMU",
       "NP",
       "NPAC",
       "NPACU",
@@ -21035,10 +21026,10 @@
       "shares": 31439447.22222222
     },
     "AACOU": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 31377190.89108911
     },
     "AACOW": {
@@ -26726,10 +26717,10 @@
       "shares": 0.0
     },
     "CHARU": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 5262852.090909091
     },
     "CHCI": {
@@ -27713,10 +27704,10 @@
       "shares": 0.0
     },
     "CRAQU": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 31236905.01893939
     },
     "CRBP": {
@@ -28511,10 +28502,10 @@
       "shares": 43271428.1773399
     },
     "DBCAU": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 43399703.162055336
     },
     "DBCAW": {
@@ -30373,10 +30364,10 @@
       "shares": 107472342.78728607
     },
     "FACT": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 12373015.777262181
     },
     "FACTU": {
@@ -38045,10 +38036,10 @@
       "shares": 11250000.0
     },
     "MGN": {
-      "macro_sector": "Commercial Services",
-      "sector": "Commercial Services",
-      "industry": "Miscellaneous Commercial Services",
-      "basic_industry": "Miscellaneous Commercial Services",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 16233367.112810707
     },
     "MGNI": {
@@ -39802,10 +39793,10 @@
       "shares": 0.0
     },
     "NOEMU": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 3739062.7689429377
     },
     "NOEMW": {
@@ -61901,10 +61892,10 @@
       "shares": 31539665.741772745
     },
     "MOG-B": {
-      "macro_sector": "Electronic Technology",
-      "sector": "Electronic Technology",
-      "industry": "Aerospace & Defense",
-      "basic_industry": "Aerospace & Defense",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 31756692.472165618
     },
     "MOGU": {
@@ -62146,10 +62137,10 @@
       "shares": 30712166.46884273
     },
     "MTAL-U": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 29827089.62536023
     },
     "MTAL-W": {
