@@ -960,8 +960,8 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 if not _fdf.empty:
                     _fv = _fdf[_fdf["Changed"]].copy() if _fno_chg else _fdf.copy()
                     if _fno_st != "All Shifts": _fv = _fv[_fv["Shift Type"] == _fno_st]
-                    if _fno_dir == "Bullish": _fv = _fv[_fv["Broad (Eq-All)"].str.contains(r"1\.|2\.|3\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
-                    elif _fno_dir == "Bearish": _fv = _fv[_fv["Broad (Eq-All)"].str.contains(r"4\.|5\.|6\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                    if _fno_dir == "Bullish": _fv = _fv[_fv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                    elif _fno_dir == "Bearish": _fv = _fv[_fv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _fv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
                     if _wset: _fv = _fv[_fv["Name"].isin(_wset)]
                     _fcols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _fv.columns]
                     st.caption(f"Showing **{len(_fv)}** F&O stocks (of **{len(_fdf)}** evaluated).")
@@ -993,8 +993,8 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             if not _ndf.empty:
                 _nv = _ndf[_ndf["Changed"]].copy() if _n_chg else _ndf.copy()
                 if _n_st != "All Shifts": _nv = _nv[_nv["Shift Type"] == _n_st]
-                if _n_dir == "Bullish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains(r"1\.|2\.|3\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
-                elif _n_dir == "Bearish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains(r"4\.|5\.|6\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                if _n_dir == "Bullish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("1\.|2\.|3\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                elif _n_dir == "Bearish": _nv = _nv[_nv["Broad (Eq-All)"].str.contains("4\.|5\.|6\.") | _nv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
                 _ncols = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "Peer SE-Tac", "Vol vs 5P%", "Deliv %"] if c in _nv.columns]
                 st.caption(f"Showing **{len(_nv)}** stocks (of **{len(_ndf)}** evaluated in **{_sel_ng}**).")
                 st.download_button("📥 Download Normal Universe Shifts CSV", _nv[_ncols].to_csv(index=False).encode("utf-8-sig"), f"normal_shifts_{_sel_ng}_{tf}.csv", "text/csv", key="dl_norm_csv")
@@ -1147,7 +1147,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         row_name = picked_chart_item.replace("[Row] ", "", 1)
         final_chart_name = row_name
         if view_mode == "All Indices Overview":
-            _act = set(df_tf["symbol"].unique()); final_chart_syms = [s for s in indices_map.get(row_name, list()) if s in _act]
+            final_chart_syms = indices_map.get(row_name, list())
         else:
             row_sub = active_df[active_df[group_col] == row_name]
             final_chart_syms = row_sub["symbol"].tolist()
