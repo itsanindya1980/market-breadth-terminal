@@ -1147,7 +1147,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         row_name = picked_chart_item.replace("[Row] ", "", 1)
         final_chart_name = row_name
         if view_mode == "All Indices Overview":
-            final_chart_syms = indices_map.get(row_name, list())
+            _act = set(df_tf["symbol"].unique()); final_chart_syms = [s for s in indices_map.get(row_name, list()) if s in _act]
         else:
             row_sub = active_df[active_df[group_col] == row_name]
             final_chart_syms = row_sub["symbol"].tolist()
