@@ -1299,8 +1299,10 @@ def main():
         if _hc in meta.columns: meta[_hc] = meta[_hc].astype(str).str.strip().str.title()
     for _hc in ["symbol","macro_sector","sector","industry","basic_industry"]:
         if _hc in meta.columns: meta[_hc] = meta[_hc].fillna("").astype(str).str.strip()
-    _sym_cnt = df_tf.dropna(subset=["close"]).groupby("symbol")["date"].nunique()
-    _live_syms = set(_sym_cnt[_sym_cnt >= 2].index)
+    _vdf = df_tf[df_tf["close"] > 0]
+    _max_dt = _vdf["date"].max()
+    _grp_dt = _vdf.groupby("symbol")["date"].agg(["nunique", "max"])
+    _live_syms = set(_grp_dt[(_grp_dt["nunique"] >= 2) & (_grp_dt["max"] >= _max_dt - pd.Timedelta(days=60))].index)
     meta = meta[meta["symbol"].isin(_live_syms)].copy()
     scoped_syms = [x for x in scoped_syms if x in _live_syms]
     scoped_meta = meta[meta["symbol"].isin(scoped_syms)].copy()
