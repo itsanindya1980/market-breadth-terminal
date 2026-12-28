@@ -250,9 +250,9 @@ def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_tr
             sm2 = evaluate_group_snapshot(df_slice, [sy], bm_s, pm_s, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, "MCap")
             if isinstance(se, dict) and isinstance(sm2, dict):
                 rb = dict(se)
-                for px, mp in [("Eq", se), ("MCap", sm2)]:
+                for px, mp in [("Eq", se), ("MCap (Cr)", sm2)]:
                     for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): rb[f"{px} {k}"] = mp.get(k, 0.0)
-                for px, pmp in [("Eq", ps_e), ("MCap", ps_m)]:
+                for px, pmp in [("Eq", ps_e), ("MCap (Cr)", ps_m)]:
                     for k in ("Broad M-Str","Broad SE-Tac"): rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0; rb[f"{px} Par Tac %"] = pmp.get("Tac Stocks%", 50.0) if isinstance(pmp, dict) else 50.0; rb[f"{px} Par Str %"] = pmp.get("Str Stocks%", 50.0) if isinstance(pmp, dict) else 50.0; rb[f"{px} Par Tac Chg"] = pmp.get("Tac Chg", 0.0) if isinstance(pmp, dict) else 0.0
                 out[sy] = rb
         if not out: return pd.DataFrame()
@@ -373,7 +373,7 @@ def _eval_grp_impl(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_look
     sm_m = {sp: (piv_c > piv_c.rolling(sp, min_periods=max(2, sp // 2)).mean()).astype(float) for sp in sm_ps}
 
     ts_d = {}
-    for lbl, wm in [("Stocks", piv_c.notna().astype(float)), ("MCap", piv_m.where(piv_c.notna(), 0.0))]:
+    for lbl, wm in [("Stocks", piv_c.notna().astype(float)), ("MCap (Cr)", piv_m.where(piv_c.notna(), 0.0))]:
         wt = wm.sum(axis=1).replace(0, np.nan)
         tac = (((rsi_m * wm).sum(axis=1) + (sm_m[sm_ps[0]] * wm).sum(axis=1) + (se55_m * wm).sum(axis=1)) / (3.0 * wt) * 100.0).fillna(0.0).ewm(span=5, adjust=False).mean()
         st_ = (((sm_m[sm_ps[1]] * wm).sum(axis=1) + (sm_m[sm_ps[2]] * wm).sum(axis=1) + (sm_m[sm_ps[3]] * wm).sum(axis=1)) / (3.0 * wt) * 100.0).fillna(0.0).ewm(span=10, adjust=False).mean()
@@ -395,11 +395,11 @@ def _eval_grp_impl(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_look
         "RSI>50 %": round(rsi_above_50, 1),
         f"Vol>{vol_lookback}P %": round(vol_above_pct, 1),
         f"Del>{vol_lookback}P %": round(del_above_pct, 1),
-        "MCap": round(mcap_curr, 1),
+        "MCap (Cr)": int(round(mcap_curr)),
         "MCap Chg%": round(mcap_chg_pct, 2),
-        "Traded Val": round(grp_vol_curr, 2),
+        "Traded Val (Cr)": round(grp_vol_curr, 2),
         f"Vol vs {vol_lookback}P%": round(grp_vol_chg, 1),
-        "Deliv Val": round(grp_del_curr, 2),
+        "Deliv Val (Cr)": round(grp_del_curr, 2),
         f"Del vs {vol_lookback}P%": round(grp_del_chg, 1),
         "Deliv %": round(deliv_pct_curr, 1),
         **ts_d,
@@ -496,7 +496,7 @@ def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode
             return stitched, note
     return off_s, None
 
-def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None, selected_rs_sets=None):
+def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap (Cr)", selected_breadth_curves=None, selected_rs_sets=None):
     full_rs_broad = full_rs_parent = rs_norm = rs_p_norm = pd.Series(dtype=float)
     sm_ps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
     rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
@@ -530,7 +530,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
 
         piv_m = sub.pivot(index="date", columns="symbol", values="mcap_cr").sort_index().ffill().fillna(0.0)
         rasi_map = {}
-        for k, wm in [("Equal", val_m), ("MCap", piv_m.where(piv_c.notna(), 0.0)), ("Volume", piv_v), ("Delivery", piv_d)]:
+        for k, wm in [("Equal", val_m), ("MCap (Cr)", piv_m.where(piv_c.notna(), 0.0)), ("Volume", piv_v), ("Delivery", piv_d)]:
             nb = (((adv * wm).sum(axis=1) - (dec * wm).sum(axis=1)) / wm.sum(axis=1).replace(0, np.nan)) * 100.0
             rasi_map[k] = compute_zero_calibrated_rasi(nb.fillna(0.0)).reindex(px_series.iloc[-180:].index).fillna(0.0)
         rasi_eq, rasi_del = rasi_map["Equal"], rasi_map["Delivery"]
@@ -576,9 +576,9 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             fig.add_trace(go.Scatter(x=px_series.index, y=ema_series_dict[ep], name=f"EMA {ep}", line=dict(color=ema_palette.get(ep, "#2563eb"), width=1.1)), row=1, col=1)
     del_pct_arr = np.where(vol_val.values > 0, (del_val.values / vol_val.values) * 100.0, 0.0)
     bar_txt = [f"{v:.0f}%" if (show_bar_labels and is_nse and v > 0) else "" for v in del_pct_arr]
-    fig.add_trace(go.Bar(x=px_series.index, y=vol_val.values, name="Traded Val", marker=dict(color="rgba(71, 85, 105, 0.35)", line=dict(color="#475569", width=0.6)), text=bar_txt, textposition="outside", textfont=dict(size=9, color="#0f172a")), row=2, col=1)
+    fig.add_trace(go.Bar(x=px_series.index, y=vol_val.values, name="Traded Val (Cr)", marker=dict(color="rgba(71, 85, 105, 0.35)", line=dict(color="#475569", width=0.6)), text=bar_txt, textposition="outside", textfont=dict(size=9, color="#0f172a")), row=2, col=1)
     if is_nse:
-        fig.add_trace(go.Bar(x=px_series.index, y=del_val.values, name="Deliv Val", marker=dict(color="rgba(5, 150, 105, 0.90)")), row=2, col=1)
+        fig.add_trace(go.Bar(x=px_series.index, y=del_val.values, name="Deliv Val (Cr)", marker=dict(color="rgba(5, 150, 105, 0.90)")), row=2, col=1)
     fig.add_trace(go.Scatter(x=px_series.index, y=vol_val.rolling(vol_lookback).mean(), name=f"Vol {vol_lookback}P Avg", line=dict(color="#ea580c", width=1.8, dash="dot")), row=2, col=1)
     rs_norm, rs_p_norm, se_series_dict = pd.Series(dtype="float64"), pd.Series(dtype="float64"), {}
     rs_sets = selected_rs_sets if selected_rs_sets is not None else ["Broad RS", "Parent RS"]
@@ -820,9 +820,9 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
         st.download_button("📥 Export Technical Breadth (CSV)", exp_df[[c for c in _ec(tech_cols + ["Tac Stocks%", "Tac Stocks Chg", "Str Stocks%", "Str Stocks Chg", "Tac MCap%", "Tac MCap Chg", "Str MCap%", "Str MCap Chg"]) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"technical_breadth_{tf_tag}.csv", "text/csv", key="dl_tab3")
 
     with t4:
-        vol_cols = ["Name", "Stocks", "MCap", "MCap Chg%", "Traded Val", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
+        vol_cols = ["Name", "Stocks", "MCap (Cr)", "MCap Chg%", "Traded Val (Cr)", f"Vol vs {vol_lookback}P%", f"Vol>{vol_lookback}P %"]
         if is_nse:
-            vol_cols.extend(["Deliv Val", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
+            vol_cols.extend(["Deliv Val (Cr)", f"Del vs {vol_lookback}P%", f"Del>{vol_lookback}P %", "Deliv %"])
         df_t4 = res_df[[c for c in vol_cols if c in res_df.columns]]
         _render_smart_table(style_heatmap(df_t4, pct_cols, signed_cols), use_container_width=True, height=420)
         st.download_button("📥 Export Volume & Delivery (CSV)", exp_df[[c for c in _ec(vol_cols) if c in exp_df.columns]].to_csv(index=False).encode("utf-8"), f"volume_delivery_{tf_tag}.csv", "text/csv", key="dl_tab4")
@@ -890,9 +890,9 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                                 _pe_raw = _psn_e; _pm_raw = _psn_m
                                 _pe2 = _pe_raw[0] if isinstance(_pe_raw, tuple) else _pe_raw
                                 _pm2 = _pm_raw[0] if isinstance(_pm_raw, tuple) else _pm_raw
-                                for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
+                                for _px, _pmp, _bk in [("Eq", _pe2 if isinstance(_pe2,dict) else None, "Stocks"), ("MCap (Cr)", _pm2 if isinstance(_pm2,dict) else None, "MCap")]:
                                     if _pmp: _rb.update({f"{_px} Par Tac %":_pmp[f"Tac {_bk}%"],f"{_px} Par Str %":_pmp[f"Str {_bk}%"],f"{_px} Par Tac Chg":_pmp.get(f"Tac {_bk} Chg", _pmp.get("Tac Stocks Chg", 0.0)),f"{_px} Par Broad M-Str":_pmp["Broad M-Str"],f"{_px} Par Broad SE-Tac":_pmp["Broad SE-Tac"]})
-                                for _px, _mp in [("Eq", _se), ("MCap", _sm2)]:
+                                for _px, _mp in [("Eq", _se), ("MCap (Cr)", _sm2)]:
                                     for _k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac"): _rb[f"{_px} {_k}"] = _mp.get(_k, 0.0) if isinstance(_mp, dict) else 0.0
                             _srows.append({"Name": _sy, "Company": _nmap.get(_sy, _sy), **_rb})
                         return _srows
@@ -1025,7 +1025,7 @@ def render_weighting_comparison_section(res_df, df_tf, idx_raw, indices_map, met
             for nm, syms in sorted(indices_map.items()):
                 ov = get_stitched_index_series(idx_raw, nm, tf, df_tf, syms, "MCap")[0] if use_official_idx else None
                 s1 = evaluate_group_snapshot(df_tf, syms, _ew_b, _ew_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "Equal", None)
-                s2 = evaluate_group_snapshot(df_tf, syms, _mc_b, _mc_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "MCap", ov)
+                s2 = evaluate_group_snapshot(df_tf, syms, _mc_b, _mc_b, tf, vol_lookback, m_trio, se_trio, rasi_weight, is_nse, "MCap (Cr)", ov)
                 if s1: _eq_r.append({"Name": nm, **s1})
                 if s2: _mc_r.append({"Name": nm, **s2})
         elif view_mode == "All Basic Industries":
@@ -1107,7 +1107,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
         with g3:
             selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
-            rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
+            rasi_opts_p3 = ["Equal", "MCap (Cr)", "Volume", "Delivery"] if is_nse else ["Equal", "MCap (Cr)", "Volume"]
             selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
             show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
             breadth_plot_choice = st.radio("Pane 6 Breadth %", ["% Stocks", "% MCap"], index=0 if st.session_state.get("breadth_mode_choice", "% Stocks") == "% Stocks" else 1, horizontal=True)
@@ -1204,7 +1204,7 @@ def main():
             vol_lookback = st.selectbox("Vol/Del Lookback", [5, 20], index=0)
         with c_wt:
             is_nse = market == "India NSE"
-            rasi_opts = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
+            rasi_opts = ["Equal", "MCap (Cr)", "Volume", "Delivery"] if is_nse else ["Equal", "MCap (Cr)", "Volume"]
             rasi_weight = st.selectbox("RASI Weighting", rasi_opts, index=0)
         with c_dt:
             as_of_date = st.date_input("As-Of Date", value=None, help="Blank = latest date; pick a past date for historical snapshot")
@@ -1463,7 +1463,7 @@ def main():
         eq_m, mc_m = {r["Name"]: r for r in eq_l}, {r["Name"]: r for r in mc_l}
         for r in base_l:
             nm = r["Name"]
-            for px, mp in [("Eq", eq_m.get(nm, r)), ("MCap", mc_m.get(nm, r))]:
+            for px, mp in [("Eq", eq_m.get(nm, r)), ("MCap (Cr)", mc_m.get(nm, r))]:
                 for k in ("Broad M-Str","Broad SE-Tac","Peer M-Str","Peer SE-Tac","Par Tac %","Par Str %","Par Tac Chg","Par Broad M-Str","Par Broad SE-Tac"):
                     if k in mp: r[f"{px} {k}"] = mp[k]
         return base_l

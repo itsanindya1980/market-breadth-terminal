@@ -329,6 +329,13 @@ def update_nse_daily_data(hierarchy, status_obj):
         cur += timedelta(days=1)
 
     shares_map = {k: v.get("shares", 0.0) for k, v in hierarchy["stocks"].items()}
+    if not existing_df.empty and "mcap_cr" in existing_df.columns:
+        _v = existing_df[(existing_df["mcap_cr"] > 1.0) & (existing_df["close"] > 0)]
+        if not _v.empty:
+            _imp = ((_v["mcap_cr"] * 1e7) / _v["close"]).groupby(_v["symbol"]).median().to_dict()
+            for _s, _sh in _imp.items():
+                if shares_map.get(_s, 0.0) <= 1.0:
+                    shares_map[_s] = float(_sh)
     new_frames = list(bhav_frames)
 
     if not new_frames and not has_latest_price:
@@ -655,11 +662,11 @@ def build_us_hierarchy_and_update(status_obj):
                         "close": sub["Close"].values.astype("float32"),
                         "volume": sub["Volume"].fillna(0).values.astype("float32"),
                     })
-                    df_s["traded_val_cr"] = ((df_s["close"] * df_s["volume"]) / 1e6).astype("float32")
+                    df_s["traded_val_cr"] = ((df_s["close"] * df_s["volume"]) / 1e7).astype("float32")
                     df_s["deliv_qty"] = np.float32(0.0)
                     df_s["deliv_val_cr"] = np.float32(0.0)
                     df_s["deliv_pct"] = np.float32(0.0)
-                    df_s["mcap_cr"] = ((df_s["close"] * shares_map.get(sym, 0.0)) / 1e6).astype("float32")
+                    df_s["mcap_cr"] = ((df_s["close"] * shares_map.get(sym, 0.0)) / 1e7).astype("float32")
                     records.append(df_s)
                 except Exception:
                     continue
