@@ -286,7 +286,7 @@ def _eval_grp_impl(df_tf, symbols, broad_bench_px, parent_bench_px, tf, vol_look
         return None
 
     dates = sorted(sub["date"].unique())
-    if len(dates) < 3:
+    if len(dates) < 2:
         return None
 
     piv_c = sub.pivot(index="date", columns="symbol", values="close").sort_index().astype("float32")
