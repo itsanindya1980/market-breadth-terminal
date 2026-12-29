@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-28",
+  "updated_date": "2026-12-29",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -7324,6 +7324,7 @@
       "CANTABIL",
       "CAPACITE",
       "CAPILLARY",
+      "CAPITALMKT",
       "CAPITALSFB",
       "CAPLIPOINT",
       "CAPTRUST",
@@ -8164,6 +8165,7 @@
       "IVZBSEBK10",
       "IVZINGOLD",
       "IVZINNIFTY",
+      "IVZITETF",
       "IVZSENSEX",
       "IVZSILVER",
       "IWP",
@@ -8358,7 +8360,6 @@
       "LAHOTIOV",
       "LAKPRE",
       "LAKSHMIMIL",
-      "LAL",
       "LALBABA",
       "LALITHAA",
       "LALPATHLAB",
@@ -9236,6 +9237,7 @@
       "SBILIQETF",
       "SBIMID150",
       "SBIMIDMOM",
+      "SBIMSCIETF",
       "SBIN",
       "SBINEXT50",
       "SBINIFTY50",
@@ -13314,6 +13316,13 @@
       "industry": "IT - Software",
       "basic_industry": "Software Products",
       "shares": 1.0
+    },
+    "CAPITALMKT": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "CAPITALSFB": {
       "macro_sector": "Financial Services",
@@ -19195,6 +19204,13 @@
       "basic_industry": "Other",
       "shares": 0.0
     },
+    "IVZITETF": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "IVZSENSEX": {
       "macro_sector": "Other",
       "sector": "Other",
@@ -20552,13 +20568,6 @@
       "industry": "Textiles & Apparels",
       "basic_industry": "Other Textile Products",
       "shares": 1.0
-    },
-    "LAL": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 172736551.0
     },
     "LALBABA": {
       "macro_sector": "Industrials",
@@ -26693,6 +26702,13 @@
       "shares": 0.0
     },
     "SBIMIDMOM": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
+    "SBIMSCIETF": {
       "macro_sector": "Other",
       "sector": "Other",
       "industry": "Other",
