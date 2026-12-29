@@ -924,20 +924,6 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                             try: _render_smart_table(style_heatmap(_sdf_v, pct_cols, signed_cols), use_container_width=True, height=380)
                             except Exception: _render_smart_table(_sdf_v.set_index("Name"), use_container_width=True, height=380)
                         st.download_button("📥 Export Stock-Level 7-Regime Scanner (CSV)", _sdf_v.to_csv(index=False).encode("utf-8"), f"stock_regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_t5_stk")
-                    with st.expander("🆕 Fresh T-1 → T Shifts (7-Regime & Cross-Tier) & Watchlist Alerts", expanded=False):
-                        _sh_df = compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, tuple(sorted(_gsyms)), tf, vol_lookback, m_trio, se_trio, _rw, is_nse)
-                        if not _sh_df.empty:
-                            _st5 = st.pills("Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="t5_sh_type")
-                            _wl_t5 = st.text_input("Filter Watchlist Tickers (comma-separated, optional)", "", key="t5_sh_wl")
-                            _sh_v = _sh_df[_sh_df["Changed"]].copy()
-                            if _st5 != "All Shifts": _sh_v = _sh_v[_sh_v["Shift Type"] == _st5]
-                            if _wl_t5.strip():
-                                _ws5 = {x.strip().upper() for x in _wl_t5.split(",") if x.strip()}
-                                _sh_v = _sh_df[_sh_df["Name"].isin(_ws5)].copy()
-                            _sc5 = [c for c in ["Name", "Basic Industry", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction"] if c in _sh_v.columns]
-                            st.caption(f"**{len(_sh_v)}** fresh 7-Regime / Cross-Tier transitions detected on the latest **{tf}** bar.")
-                            if not _sh_v.empty: _render_smart_table(_sh_v[_sc5].set_index("Name"), use_container_width=True, height=320)
-
     with t6:
         st.subheader("⚡ 7-Regime & Cross-Tier Shift Alerts (F&O + Normal Universe)")
         st.caption(f"Timeframe: **{tf}** | Detects fresh **T-1 → T** flips across both **7-Regime** and **Cross-Tier** setups.")
