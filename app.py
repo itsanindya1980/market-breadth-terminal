@@ -226,6 +226,92 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
     d["Flow Conviction"] = np.select([hi, nr], ["🔥 High (Broad + Del/Vol)", "⚠️ Narrow / Mega-Cap Skew"], default="⚡ Moderate")
     return d
 @st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
+
+def compute_group_t1_shifts(_dft, _sm, _adf, _vm, _gc, _imap, _iraw, _uoi, _swt, _rw, _bb_lbl, _p_nm, _p_syms, _ap, tf, vol_lookback, m_trio, se_trio, is_nse, cur_df):
+    dates = sorted(_dft["date"].unique())
+    if len(dates) < 5 or cur_df.empty:
+        return pd.DataFrame()
+    _dft_prev = _dft[_dft["date"] <= dates[-2]]
+    _iraw_prev = _iraw[_iraw["date"] <= dates[-2]] if (_iraw is not None and not _iraw.empty and "date" in _iraw.columns) else _iraw
+    _be_p = resolve_benchmark_px(_bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "Equal")
+    _bm_p = resolve_benchmark_px(_bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "MCap")
+    _pe_p, _pm_p, _ps_e, _ps_m = _be_p, _bm_p, None, None
+    if _ap and _p_nm and _p_nm != _bb_lbl and _p_syms:
+        _sub_p = _dft_prev[_dft_prev["symbol"].isin(_p_syms)]
+        if not _sub_p.empty:
+            _pe_p = build_synthetic_index_series(_sub_p, "Equal")
+            _pm_p = build_synthetic_index_series(_sub_p, "MCap")
+            _ps_e = evaluate_group_snapshot(_dft_prev, _p_syms, _be_p, _be_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal", None)
+            _ps_m = evaluate_group_snapshot(_dft_prev, _p_syms, _bm_p, _bm_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap", None)
+    _prev_rows = []
+    if _vm == "All Indices Overview":
+        for nm, syms in sorted(_imap.items()):
+            ov = get_stitched_index_series(_iraw_prev, nm, tf, _dft_prev, syms, "MCap")[0] if _uoi else None
+            se = evaluate_group_snapshot(_dft_prev, syms, _be_p, _be_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal", None)
+            sm2 = evaluate_group_snapshot(_dft_prev, syms, _bm_p, _bm_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap", ov)
+            if isinstance(se, dict) and isinstance(sm2, dict):
+                rb = {"Name": nm, **se}
+                for px, mp in [("Eq", se), ("MCap", sm2)]:
+                    for k in ("Broad M-Str", "Broad SE-Tac", "Peer M-Str", "Peer SE-Tac"):
+                        rb[f"{px} {k}"] = mp.get(k, 0.0)
+                _prev_rows.append(rb)
+    else:
+        _tcol = "basic_industry" if _vm == "All Basic Industries" else _gc
+        _src_df = _sm if _vm == "All Basic Industries" else _adf
+        if _tcol not in _src_df.columns:
+            return pd.DataFrame()
+        for gn, grp in _src_df.groupby(_tcol):
+            if not str(gn).strip():
+                continue
+            syms = grp["symbol"].dropna().unique().tolist()
+            if len(syms) < 2:
+                continue
+            se = evaluate_group_snapshot(_dft_prev, syms, _be_p, _pe_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal", None)
+            sm2 = evaluate_group_snapshot(_dft_prev, syms, _bm_p, _pm_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap", None)
+            if isinstance(se, dict) and isinstance(sm2, dict):
+                rb = {"Name": str(gn), **se}
+                for px, mp in [("Eq", se), ("MCap", sm2)]:
+                    for k in ("Broad M-Str", "Broad SE-Tac", "Peer M-Str", "Peer SE-Tac"):
+                        rb[f"{px} {k}"] = mp.get(k, 0.0)
+                for px, pmp in [("Eq", _ps_e), ("MCap", _ps_m)]:
+                    for k in ("Broad M-Str", "Broad SE-Tac"):
+                        rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0
+                _prev_rows.append(rb)
+    if not _prev_rows:
+        return pd.DataFrame()
+    prev_df = _tag_regimes(pd.DataFrame(_prev_rows)).set_index("Name")
+    out_rows = []
+    for _, r in cur_df.iterrows():
+        nm = r["Name"]
+        if nm not in prev_df.index:
+            continue
+        pr = prev_df.loc[nm]
+        c_7e, p_7e = r.get("Broad (Eq-All)", ""), pr.get("Broad (Eq-All)", "")
+        c_7m, p_7m = r.get("Broad (MCap-All)", ""), pr.get("Broad (MCap-All)", "")
+        c_ce, p_ce = r.get("Cross-Tier (Eq-All)", ""), pr.get("Cross-Tier (Eq-All)", "")
+        c_cm, p_cm = r.get("Cross-Tier (MCap-All)", ""), pr.get("Cross-Tier (MCap-All)", "")
+        ch_7 = (c_7e != p_7e) or (c_7m != p_7m)
+        ch_c = (c_ce != p_ce) or (c_cm != p_cm)
+        st_lbl = "🔥 Both (7-Regime + Cross-Tier)" if (ch_7 and ch_c) else ("📊 7-Regime Shift" if ch_7 else ("🧭 Cross-Tier Shift" if ch_c else "— Unchanged"))
+        out_rows.append({
+            "Name": nm,
+            "Stocks": r.get("Stocks", 0),
+            "Changed": ch_7 or ch_c,
+            "Shift Type": st_lbl,
+            "7-Regime Shift (Eq)": f"{p_7e} → {c_7e}" if c_7e != p_7e else f"Unchanged ({c_7e})",
+            "7-Regime Shift (MCap)": f"{p_7m} → {c_7m}" if c_7m != p_7m else f"Unchanged ({c_7m})",
+            "Cross-Tier Shift (Eq)": f"{p_ce} → {c_ce}" if c_ce != p_ce else f"Unchanged ({c_ce})",
+            "Cross-Tier Shift (MCap)": f"{p_cm} → {c_cm}" if c_cm != p_cm else f"Unchanged ({c_cm})",
+            "Broad (Eq-All)": c_7e,
+            "Cross-Tier (Eq-All)": c_ce,
+            "Abs Price State": r.get("Abs Price State", ""),
+            "Action Bias": r.get("Action Bias", ""),
+            "Flow Conviction": r.get("Flow Conviction", ""),
+            "Broad SE-Tac": r.get("Broad SE-Tac", 0.0),
+            "RASI": r.get("RASI", 0.0),
+        })
+    return pd.DataFrame(out_rows)
+
 def compute_t1_shifts(_dft, _mdf, _sm, _be, _bm, gsyms_t, tf, vol_lookback, m_trio, se_trio, rw_p, is_nse, aod_p=""):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5: return pd.DataFrame()
@@ -922,7 +1008,36 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                             except Exception: _render_smart_table(_sdf_v.set_index("Name"), use_container_width=True, height=380)
                         st.download_button("📥 Export Stock-Level 7-Regime Scanner (CSV)", _sdf_v.to_csv(index=False).encode("utf-8"), f"stock_regime_{_sel_g}_{tf}.csv", "text/csv", key="dl_t5_stk")
     with t6:
-        st.subheader("⚡ 7-Regime & Cross-Tier Shift Alerts (F&O + Normal Universe)")
+        st.subheader("⚡ 7-Regime & Cross-Tier Shift Alerts (Groups + Stocks)")
+        st.caption(f"Timeframe: **{tf}** | Detects fresh **T-1 → T** flips across both **7-Regime** and **Cross-Tier setups**.")
+        _g_lvl_lbl = "Indices" if _sctx[3] == "All Indices Overview" else ("Basic Industries" if _sctx[3] == "All Basic Industries" else _sctx[4].replace("_", " ").title())
+        st.markdown(f"### 0️⃣ Group-Level Regime Shifts ({_g_lvl_lbl})")
+        if st.checkbox(f"🧭 Run {_g_lvl_lbl} Regime Shift Scan (T-1 → T)", value=False, key="t6_run_grp"):
+            _gc1, _gc2 = st.columns([1.1, 2.2])
+            _g_chg = _gc1.checkbox("Only Fresh T-1 → T Shifts", value=True, key="grp_only_chg")
+            _g_st = _gc2.pills("Group Shift Type", ["All Shifts", "🔥 Both (7-Regime + Cross-Tier)", "📊 7-Regime Shift", "🧭 Cross-Tier Shift"], default="All Shifts", key="grp_stype_pill")
+            _g_dir = st.pills("Group Direction", ["All", "Bullish", "Bearish"], default="All", key="grp_dir_pill")
+            with st.spinner(f"Evaluating T-1 → T transitions across {_g_lvl_lbl}..."):
+                _cur_gdf = df_t5 if ("df_t5" in locals() and not df_t5.empty) else res_df
+                _gdf = compute_group_t1_shifts(_sctx[0], _sctx[1], _sctx[2], _sctx[3], _sctx[4], _sctx[5], _sctx[6], _sctx[8], _sctx[9], _sctx[10], _sctx[7], _sctx[12], _sctx[13], _sctx[14], tf, vol_lookback, m_trio, se_trio, is_nse, _cur_gdf)
+                if not _gdf.empty:
+                    _gv = _gdf[_gdf["Changed"]].copy() if _g_chg else _gdf.copy()
+                    if _g_st != "All Shifts":
+                        _gv = _gv[_gv["Shift Type"] == _g_st]
+                    if _g_dir == "Bullish":
+                        _gv = _gv[_gv["Broad (Eq-All)"].str.contains(r"1\.|2\.|3\.") | _gv["Cross-Tier (Eq-All)"].str.contains("Outperformer in")]
+                    elif _g_dir == "Bearish":
+                        _gv = _gv[_gv["Broad (Eq-All)"].str.contains(r"4\.|5\.|6\.") | _gv["Cross-Tier (Eq-All)"].str.contains("Underperformer in")]
+                    _gcols = [c for c in ["Name", "Stocks", "Shift Type", "7-Regime Shift (Eq)", "7-Regime Shift (MCap)", "Cross-Tier Shift (Eq)", "Cross-Tier Shift (MCap)", "Abs Price State", "Action Bias", "Flow Conviction", "Broad SE-Tac", "RASI"] if c in _gv.columns]
+                    st.caption(f"Showing **{len(_gv)}** {_g_lvl_lbl} (of **{len(_gdf)}** evaluated).")
+                    st.download_button("📥 Download Group Shifts CSV", _gv[_gcols].to_csv(index=False).encode("utf-8-sig"), f"group_shifts_{tf}.csv", "text/csv", key="dl_grp_shifts")
+                    if _gv.empty:
+                        st.info(f"No {_g_lvl_lbl} match the active shift filters on this bar.")
+                    else:
+                        _render_smart_table(_gv[_gcols].set_index("Name"), use_container_width=True, height=360)
+                else:
+                    st.info("Not enough historical bars to evaluate group shifts.")
+        st.divider()
         st.caption(f"Timeframe: **{tf}** | Detects fresh **T-1 → T** flips across both **7-Regime** and **Cross-Tier** setups.")
         _wl_global = st.text_input("🔔 Watchlist Alert Tickers (comma-separated, applies to both scans below)", "", key="t6_wl_all")
         _wset = {x.strip().upper() for x in _wl_global.split(",") if x.strip()}
