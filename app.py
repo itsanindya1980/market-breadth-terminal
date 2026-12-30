@@ -1019,7 +1019,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             _g_dir = st.pills("Group Direction", ["All", "Bullish", "Bearish"], default="All", key="grp_dir_pill")
             with st.spinner(f"Evaluating T-1 → T transitions across {_g_lvl_lbl}..."):
                 _cur_gdf = df_t5 if ("df_t5" in locals() and not df_t5.empty) else res_df
-                _gdf = compute_group_t1_shifts(_sctx[0], _sctx[1], _sctx[2], _sctx[3], _sctx[4], _sctx[5], _sctx[6], _sctx[8], _sctx[9], _sctx[10], _sctx[7], _sctx[12], _sctx[13], _sctx[14], tf, vol_lookback, m_trio, se_trio, is_nse, _cur_gdf)
+                _gdf = compute_group_t1_shifts(_sctx[0], _sctx[1], _sctx[2], _sctx[3], _sctx[4], _sctx[5], _sctx[6], _sctx[8], _sctx[9], _sctx[10], _sctx[7], _sctx[-2], _sctx[-1], True, tf, vol_lookback, m_trio, se_trio, is_nse, _cur_gdf)
                 if not _gdf.empty:
                     _gv = _gdf[_gdf["Changed"]].copy() if _g_chg else _gdf.copy()
                     if _g_st != "All Shifts":
