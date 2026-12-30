@@ -851,7 +851,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             res_df[d_c] = res_df[s_c]
     sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
     pct_cols = ["Brd Tac %", "Brd Str %", f"RS{rs_p}>0%", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
-    signed_cols = ["Peer SE-Tac"] + [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
+    signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
 
     exp_df = res_df.copy()
     tf_tag = tf
