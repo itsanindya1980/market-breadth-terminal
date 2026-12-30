@@ -62,10 +62,7 @@ def load_market_data(market, tf="Daily"):
         idx_df["date"] = pd.to_datetime(idx_df["date"])
     return df, hier, idx_df
 
-@st.cache_data(show_spinner=False, max_entries=4)
-def resample_stock_df(_df, tf):
-    return _df
-def _unused_resample(df, tf):
+def resample_stock_df(df, tf):
     if tf == "Daily":
         return df.sort_values(["symbol", "date"]).copy()
 
