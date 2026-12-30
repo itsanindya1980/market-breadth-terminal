@@ -236,7 +236,7 @@ def compute_group_t1_shifts(_dft, _sm, _adf, _vm, _gc, _imap, _iraw, _uoi, _swt,
     _be_p = resolve_benchmark_px(_bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "Equal")
     _bm_p = resolve_benchmark_px(_bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "MCap")
     _pe_p, _pm_p, _ps_e, _ps_m = _be_p, _bm_p, None, None
-    if _ap and _p_nm and _p_nm != _bb_lbl and _p_syms:
+    if _ap and isinstance(_p_nm, str) and _p_nm and _p_nm != _bb_lbl and isinstance(_p_syms, (list, tuple, set)) and len(_p_syms) > 0:
         _sub_p = _dft_prev[_dft_prev["symbol"].isin(_p_syms)]
         if not _sub_p.empty:
             _pe_p = build_synthetic_index_series(_sub_p, "Equal")
