@@ -1,3 +1,3 @@
-import os
+import os, runpy
 os.environ["LOCKED_MARKET"] = "US Market"
-exec(open("app.py").read())
+runpy.run_path("app.py", run_name="__main__")
