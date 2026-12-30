@@ -276,6 +276,8 @@ def compute_group_t1_shifts(_dft, _sm, _adf, _vm, _gc, _imap, _iraw, _uoi, _swt,
                 for px, pmp in [("Eq", _ps_e), ("MCap", _ps_m)]:
                     for k in ("Broad M-Str", "Broad SE-Tac"):
                         rb[f"{px} Par {k}"] = pmp.get(k, 0.0) if isinstance(pmp, dict) else 0.0
+                    rb[f"{px} Par Tac %"] = pmp.get("Tac Stocks%", 50.0) if isinstance(pmp, dict) else 50.0
+                    rb[f"{px} Par Str %"] = pmp.get("Str Stocks%", 50.0) if isinstance(pmp, dict) else 50.0
                 _prev_rows.append(rb)
     if not _prev_rows:
         return pd.DataFrame()
