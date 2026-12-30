@@ -851,7 +851,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
             res_df[d_c] = res_df[s_c]
     sma_cols = [c for c in res_df.columns if c.startswith("SMA ")]
     pct_cols = ["Brd Tac %", "Brd Str %", f"RS{rs_p}>0%", "RSI>50 %", f"Vol>{vol_lookback}P %", f"Del>{vol_lookback}P %", "Deliv %"] + sma_cols
-    signed_cols = [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
+    signed_cols = ["Peer SE-Tac"] + [c for c in res_df.columns if ("RASI" in c or "Net %" in c or "M-" in c or "SE-" in c or "vs " in c or "Chg%" in c or "Chg" in c)]
 
     exp_df = res_df.copy()
     tf_tag = tf
@@ -1037,7 +1037,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     if _gv.empty:
                         st.info(f"No {_g_lvl_lbl} match the active shift filters on this bar.")
                     else:
-                        _render_smart_table(_gv[_gcols].set_index("Name"), use_container_width=True, height=360)
+                        _render_smart_table(style_heatmap(_gv[_gcols], pct_cols, signed_cols), use_container_width=True, height=360)
                 else:
                     st.info("Not enough historical bars to evaluate group shifts.")
         st.divider()
@@ -1068,7 +1068,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     st.caption(f"Showing **{len(_fv)}** F&O stocks (of **{len(_fdf)}** evaluated).")
                     st.download_button("📥 Download F&O Shifts CSV", _fv[_fcols].to_csv(index=False).encode("utf-8-sig"), f"fno_shifts_{tf}.csv", "text/csv", key="dl_fno_csv")
                     if _fv.empty: st.info("No F&O stocks match the selected filters on this bar.")
-                    else: _render_smart_table(_fv[_fcols].set_index("Name"), use_container_width=True, height=380)
+                    else: _render_smart_table(style_heatmap(_fv[_fcols], pct_cols, signed_cols), use_container_width=True, height=380)
 
         st.divider()
         st.markdown("### 2️⃣ Normal Universe — Regime Shift Scan & Alerts")
@@ -1100,7 +1100,7 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                 st.caption(f"Showing **{len(_nv)}** stocks (of **{len(_ndf)}** evaluated in **{_sel_ng}**).")
                 st.download_button("📥 Download Normal Universe Shifts CSV", _nv[_ncols].to_csv(index=False).encode("utf-8-sig"), f"normal_shifts_{_sel_ng}_{tf}.csv", "text/csv", key="dl_norm_csv")
                 if _nv.empty: st.info("No stocks in this selection match the active shift filters on this bar.")
-                else: _render_smart_table(_nv[_ncols].set_index("Name"), use_container_width=True, height=400)
+                else: _render_smart_table(style_heatmap(_nv[_ncols], pct_cols, signed_cols), use_container_width=True, height=400)
 
     st.download_button(
         label="📦 Export Full Combined Dataset (All Metrics CSV)",
