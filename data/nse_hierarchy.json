@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-29",
+  "updated_date": "2026-12-30",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -7387,7 +7387,6 @@
       "CLEANMAX",
       "CLEDUCATE",
       "CLSEL",
-      "CMICABLES",
       "CMLL",
       "CMPDI",
       "CMRGREEN",
@@ -8702,7 +8701,6 @@
       "MWL",
       "MYSORPETRO",
       "NACLIND",
-      "NAGAFERT",
       "NAGREEKCAP",
       "NAGREEKEXP",
       "NAHARCAP",
@@ -9256,6 +9254,7 @@
       "SCODATUBES",
       "SCPL",
       "SDBL",
+      "SDE",
       "SEAMECLTD",
       "SECLEDBETA",
       "SECMARK",
@@ -9507,6 +9506,7 @@
       "SUPERHOUSE",
       "SUPERSPIN",
       "SUPRAJIT",
+      "SUPREET",
       "SUPREME",
       "SUPREMEENG",
       "SUPREMEIND",
@@ -9580,6 +9580,7 @@
       "TBZ",
       "TCC",
       "TCI",
+      "TCIEXG",
       "TCIEXP",
       "TCIFINANCE",
       "TCPLPACK",
@@ -9725,7 +9726,6 @@
       "UNITECH",
       "UNITEDPOLY",
       "UNITEDTEA",
-      "UNIVAFOODS",
       "UNIVASTU",
       "UNIVCABLES",
       "UNIVPHOTO",
@@ -13757,13 +13757,6 @@
       "industry": "Agricultural Food & Other Products",
       "basic_industry": "Other Agricultural Products",
       "shares": 1.0
-    },
-    "CMICABLES": {
-      "macro_sector": "Industrials",
-      "sector": "Capital Goods",
-      "industry": "Industrial Products",
-      "basic_industry": "Cables - Electricals",
-      "shares": 0.0
     },
     "CMLL": {
       "macro_sector": "Energy",
@@ -21834,7 +21827,7 @@
       "sector": "Capital Goods",
       "industry": "Industrial Manufacturing",
       "basic_industry": "Industrial Products",
-      "shares": 0.0
+      "shares": 1.0
     },
     "MEIL": {
       "macro_sector": "Industrials",
@@ -22962,13 +22955,6 @@
       "industry": "Fertilizers & Agrochemicals",
       "basic_industry": "Pesticides & Agrochemicals",
       "shares": 1.0
-    },
-    "NAGAFERT": {
-      "macro_sector": "Commodities",
-      "sector": "Chemicals",
-      "industry": "Fertilizers & Agrochemicals",
-      "basic_industry": "Fertilizers",
-      "shares": 598065003.0
     },
     "NAGREEKCAP": {
       "macro_sector": "Financial Services",
@@ -26841,6 +26827,13 @@
       "basic_industry": "Breweries & Distilleries",
       "shares": 1.0
     },
+    "SDE": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SEAMECLTD": {
       "macro_sector": "Services",
       "sector": "Services",
@@ -28598,6 +28591,13 @@
       "basic_industry": "Auto Components & Equipments",
       "shares": 1.0
     },
+    "SUPREET": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
+    },
     "SUPREME": {
       "macro_sector": "Consumer Discretionary",
       "sector": "Realty",
@@ -29108,6 +29108,13 @@
       "industry": "Transport Services",
       "basic_industry": "Logistics Solution Provider",
       "shares": 1.0
+    },
+    "TCIEXG": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "TCIEXP": {
       "macro_sector": "Services",
@@ -30123,13 +30130,6 @@
       "industry": "Agricultural Food & Other Products",
       "basic_industry": "Tea & Coffee",
       "shares": 1.0
-    },
-    "UNIVAFOODS": {
-      "macro_sector": "Consumer Discretionary",
-      "sector": "Consumer Services",
-      "industry": "Leisure Services",
-      "basic_industry": "Hotels & Resorts",
-      "shares": 0.0
     },
     "UNIVASTU": {
       "macro_sector": "Industrials",
