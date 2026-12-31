@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-30",
+  "updated_date": "2026-12-31",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -554,6 +554,7 @@
       "DEEPAKNTR",
       "DELHIVERY",
       "DEVYANI",
+      "DHOOTTRANS",
       "DIVISLAB",
       "DIXON",
       "LALPATHLAB",
@@ -611,7 +612,6 @@
       "HDFCAMC",
       "HDFCBANK",
       "HDFCLIFE",
-      "HEGAM",
       "HFCL",
       "HAVELLS",
       "HEROMOTOCO",
@@ -1100,6 +1100,7 @@
       "DEEPAKNTR",
       "DELHIVERY",
       "DEVYANI",
+      "DHOOTTRANS",
       "DIACABS",
       "DBL",
       "DIVISLAB",
@@ -1192,7 +1193,6 @@
       "HDFCAMC",
       "HDFCBANK",
       "HDFCLIFE",
-      "HEGAM",
       "HFCL",
       "HAPPSTMNDS",
       "HAPPYFORGE",
@@ -1233,7 +1233,6 @@
       "ITI",
       "INDGN",
       "INDIACEM",
-      "INDIAGLYCO",
       "INDIAMART",
       "INDIANB",
       "IEX",
@@ -1358,6 +1357,7 @@
       "MEDPLUS",
       "MEESHO",
       "METROPOLIS",
+      "MILKYMIST",
       "MINDACORP",
       "MIDHANI",
       "MSUMI",
@@ -2365,6 +2365,7 @@
       "DEEPAKNTR",
       "DELHIVERY",
       "DEVYANI",
+      "DHOOTTRANS",
       "DIXON",
       "LALPATHLAB",
       "EIDPARRY",
@@ -2411,7 +2412,6 @@
       "GMDCLTD",
       "HBLENGINE",
       "HDBFS",
-      "HEGAM",
       "HFCL",
       "HAVELLS",
       "HEROMOTOCO",
@@ -2731,6 +2731,7 @@
       "DEEPAKNTR",
       "DELHIVERY",
       "DEVYANI",
+      "DHOOTTRANS",
       "LALPATHLAB",
       "EIDPARRY",
       "EIHOTEL",
@@ -2757,7 +2758,6 @@
       "GESHIP",
       "GMDCLTD",
       "HBLENGINE",
-      "HEGAM",
       "HFCL",
       "HSCL",
       "HOMEFIRST",
@@ -3145,7 +3145,6 @@
       "IFBIND",
       "IIFLCAPS",
       "INDGN",
-      "INDIAGLYCO",
       "IMFA",
       "INDIGOPNTS",
       "ICIL",
@@ -3186,6 +3185,7 @@
       "MASTEK",
       "MEDPLUS",
       "METROPOLIS",
+      "MILKYMIST",
       "MIDHANI",
       "BECTORFOOD",
       "NEOGEN",
@@ -3470,6 +3470,7 @@
       "UTLSOLAR",
       "GMRP&UI",
       "EBGNG",
+      "GUJENERGY",
       "GABRIEL",
       "GALLANTT",
       "GRSE",
@@ -3517,7 +3518,6 @@
       "ITI",
       "INDGN",
       "INDIACEM",
-      "INDIAGLYCO",
       "INDIAMART",
       "IEX",
       "IMFA",
@@ -5427,12 +5427,12 @@
       "VEDL"
     ],
     "Nifty Conglomerate 50": [
+      "ADANIENSOL",
       "ADANIENT",
       "ADANIGREEN",
       "ADANIPORTS",
       "ADANIPOWER",
       "ABCAPITAL",
-      "AMBUJACEM",
       "BAJAJ-AUTO",
       "BAJFINANCE",
       "BAJAJFINSV",
@@ -5715,7 +5715,9 @@
       "TECHM"
     ],
     "Nifty India Corporate Group Index - Tata Group": [
+      "ACGL",
       "ASAL",
+      "BENARAS",
       "INDHOTEL",
       "NELCO",
       "ORIENTHOT",
@@ -5853,7 +5855,6 @@
       "BPCL",
       "BHARTIARTL",
       "BIOCON",
-      "BLUESTARCO",
       "BRITANNIA",
       "CGPOWER",
       "CHOLAFIN",
@@ -5896,7 +5897,6 @@
       "ITC",
       "INDHOTEL",
       "IOC",
-      "IRFC",
       "INDUSTOWER",
       "INDUSINDBK",
       "NAUKRI",
@@ -5912,6 +5912,7 @@
       "LT",
       "LAURUSLABS",
       "LENSKART",
+      "LICI",
       "LODHA",
       "LUPIN",
       "M&M",
@@ -5921,17 +5922,18 @@
       "MFSL",
       "MAXHEALTH",
       "MPHASIS",
+      "MCX",
       "MUTHOOTFIN",
       "NHPC",
       "NMDC",
       "NTPC",
       "NATIONALUM",
+      "NAVINFLUOR",
       "NESTLEIND",
       "ONGC",
       "OIL",
       "PAYTM",
       "POLICYBZR",
-      "PIIND",
       "PERSISTENT",
       "PHOENIXLTD",
       "PIDILITIND",
@@ -8268,6 +8270,7 @@
       "KAVDEFENCE",
       "KAYA",
       "KAYNES",
+      "KBUILD",
       "KCP",
       "KCPSUGIND",
       "KDDL",
@@ -9638,6 +9641,7 @@
       "TIRUPATIFL",
       "TITAGARH",
       "TITAN",
+      "TITANSEC",
       "TMB",
       "TMCINDIA",
       "TMCV",
@@ -19925,6 +19929,13 @@
       "basic_industry": "Industrial Products",
       "shares": 1.0
     },
+    "KBUILD": {
+      "macro_sector": "Industrials",
+      "sector": "Construction",
+      "industry": "Construction",
+      "basic_industry": "Civil Construction",
+      "shares": 0.0
+    },
     "KCP": {
       "macro_sector": "Commodities",
       "sector": "Construction Materials",
@@ -26828,11 +26839,11 @@
       "shares": 1.0
     },
     "SDE": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Industrials",
+      "sector": "Capital Goods",
+      "industry": "Aerospace & Defense",
+      "basic_industry": "Aerospace & Defense",
+      "shares": 1.0
     },
     "SEAMECLTD": {
       "macro_sector": "Services",
@@ -28592,11 +28603,11 @@
       "shares": 1.0
     },
     "SUPREET": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Commodities",
+      "sector": "Chemicals",
+      "industry": "Chemicals & Petrochemicals",
+      "basic_industry": "Specialty Chemicals",
+      "shares": 1.0
     },
     "SUPREME": {
       "macro_sector": "Consumer Discretionary",
@@ -29110,11 +29121,11 @@
       "shares": 1.0
     },
     "TCIEXG": {
-      "macro_sector": "Other",
-      "sector": "Other",
-      "industry": "Other",
-      "basic_industry": "Other",
-      "shares": 0.0
+      "macro_sector": "Services",
+      "sector": "Services",
+      "industry": "Transport Services",
+      "basic_industry": "Logistics Solution Provider",
+      "shares": 1.0
     },
     "TCIEXP": {
       "macro_sector": "Services",
@@ -29514,6 +29525,13 @@
       "industry": "Consumer Durables",
       "basic_industry": "Gems Jewellery and Watches",
       "shares": 1.0
+    },
+    "TITANSEC": {
+      "macro_sector": "Other",
+      "sector": "Other",
+      "industry": "Other",
+      "basic_industry": "Other",
+      "shares": 0.0
     },
     "TMB": {
       "macro_sector": "Financial Services",
