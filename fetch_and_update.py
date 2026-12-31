@@ -637,42 +637,50 @@ def build_us_hierarchy_and_update(status_obj):
 
     records = list()
     shares_map = {k: v["shares"] for k, v in stocks_meta.items()}
-    chunk_size = 500
-
-    for idx in range(0, len(all_us_syms), chunk_size):
-        chunk = all_us_syms[idx : idx + chunk_size]
-        try:
-            raw = yf.download(
-                chunk,
-                period=period,
-                interval="1d",
-                group_by="ticker",
-                auto_adjust=True,
-                threads=True,
-                progress=False,
-            )
-            for sym in chunk:
-                try:
-                    sub = raw[sym].dropna(subset=["Close"]) if len(chunk) > 1 else raw.dropna(subset=["Close"])
-                    if sub.empty:
+    def _fetch_us_chunks(sym_list, c_size, pause_sec):
+        got = set()
+        for idx in range(0, len(sym_list), c_size):
+            chunk = sym_list[idx : idx + c_size]
+            try:
+                raw = yf.download(
+                    chunk,
+                    period=period,
+                    interval="1d",
+                    group_by="ticker",
+                    auto_adjust=True,
+                    threads=True,
+                    progress=False,
+                )
+                for sym in chunk:
+                    try:
+                        sub = raw[sym].dropna(subset=["Close"]) if len(chunk) > 1 else raw.dropna(subset=["Close"])
+                        if sub.empty:
+                            continue
+                        df_s = pd.DataFrame({
+                            "date": pd.to_datetime(sub.index).tz_localize(None),
+                            "symbol": sym,
+                            "close": sub["Close"].values.astype("float32"),
+                            "volume": sub["Volume"].fillna(0).values.astype("float32"),
+                        })
+                        df_s["traded_val_cr"] = ((df_s["close"] * df_s["volume"]) / 1e7).astype("float32")
+                        df_s["deliv_qty"] = np.float32(0.0)
+                        df_s["deliv_val_cr"] = np.float32(0.0)
+                        df_s["deliv_pct"] = np.float32(0.0)
+                        df_s["mcap_cr"] = ((df_s["close"] * shares_map.get(sym, 0.0)) / 1e7).astype("float32")
+                        records.append(df_s)
+                        got.add(sym)
+                    except Exception:
                         continue
-                    df_s = pd.DataFrame({
-                        "date": pd.to_datetime(sub.index).tz_localize(None),
-                        "symbol": sym,
-                        "close": sub["Close"].values.astype("float32"),
-                        "volume": sub["Volume"].fillna(0).values.astype("float32"),
-                    })
-                    df_s["traded_val_cr"] = ((df_s["close"] * df_s["volume"]) / 1e7).astype("float32")
-                    df_s["deliv_qty"] = np.float32(0.0)
-                    df_s["deliv_val_cr"] = np.float32(0.0)
-                    df_s["deliv_pct"] = np.float32(0.0)
-                    df_s["mcap_cr"] = ((df_s["close"] * shares_map.get(sym, 0.0)) / 1e7).astype("float32")
-                    records.append(df_s)
-                except Exception:
-                    continue
-        except Exception as exc:
-            print(f"[WARN] Chunk {idx} error: {exc}")
-        time.sleep(1.0)
+            except Exception as exc:
+                print(f"[WARN] Chunk {idx} error: {exc}")
+            time.sleep(pause_sec)
+        return got
+
+    fetched_syms = _fetch_us_chunks(all_us_syms, 150, 2.0)
+    missing_syms = [s for s in all_us_syms if s not in fetched_syms]
+    if missing_syms:
+        print(f"[US] Retrying {len(missing_syms):,} throttled tickers in smaller chunks of 60...")
+        _fetch_us_chunks(missing_syms, 60, 2.5)
 
     if records:
         added_df = pd.concat(records, ignore_index=True)
