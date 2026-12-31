@@ -663,7 +663,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         _lbl1 = "Equal-Weighted (Base 100)" if synth_wt_mode == "Equal" else "MCap-Weighted (Base 100)"
         _lbl2 = "MCap-Weighted (Base 100)" if synth_wt_mode == "Equal" else "Equal-Weighted (Base 100)"
         fig.add_trace(go.Scatter(x=_s1.index, y=_s1.values, name=_lbl1, line=dict(color="#2563eb", width=2.6)), row=1, col=1)
-        fig.add_trace(go.Scatter(x=_s2.index, y=_s2.values, name=_lbl2, line=dict(color="#d97706", width=2.4, dash="dash")), row=1, col=1)
+        fig.add_trace(go.Scatter(x=_s2.index, y=_s2.values, name=_lbl2, line=dict(color="#d97706", width=2.4)), row=1, col=1)
     else:
         _p1_nm = f"{synth_wt_mode}-Weighted" if (not is_single_stock and p1_wt_mode) else "Price/Index"
         fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name=_p1_nm, line=dict(color="#000000", width=2.8)), row=1, col=1)
@@ -714,11 +714,15 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
         if not _alt_fb.empty:
             _alt_lbl = "MCap" if synth_wt_mode == "Equal" else "Eq"
             _ams = {mp: ((_alt_fb / _alt_fb.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
+            _aw_tac = ((_ams[5] + _ams[13] + _ams[26]) / 3.0).ewm(span=5, adjust=False).mean().reindex(px_series.index)
             _aw_str = ((_ams[50] + _ams[100] + _ams[200]) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
-            fig.add_trace(go.Scatter(x=_aw_str.index, y=_aw_str.values, name=f"Broad ({_alt_lbl}) Str RS", line=dict(color="#d97706", width=2.0, dash="dash")), row=3, col=1)
+            fig.add_trace(go.Scatter(x=_aw_tac.index, y=_aw_tac.values, name=f"Broad ({_alt_lbl}) Tac RS", line=dict(color="#f59e0b", width=1.8)), row=3, col=1)
+            fig.add_trace(go.Scatter(x=_aw_str.index, y=_aw_str.values, name=f"Broad ({_alt_lbl}) Str RS", line=dict(color="#d97706", width=2.3)), row=3, col=1)
             _ase = lambda n: ((_alt_fb / _alt_fb.shift(n)) - 1.0) * 100.0
+            _ase_tac = ((_ase(5) + _ase(13) + _ase(21)) / 3.0).ewm(span=5, adjust=False).mean().reindex(px_series.index)
             _ase_str = ((_ase(34) + _ase(55) + _ase(89)) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
-            fig.add_trace(go.Scatter(x=_ase_str.index, y=_ase_str.values, name=f"Broad ({_alt_lbl}) Str SE", line=dict(color="#d97706", width=2.0, dash="dash")), row=4, col=1)
+            fig.add_trace(go.Scatter(x=_ase_tac.index, y=_ase_tac.values, name=f"Broad ({_alt_lbl}) Tac SE", line=dict(color="#f59e0b", width=1.8)), row=4, col=1)
+            fig.add_trace(go.Scatter(x=_ase_str.index, y=_ase_str.values, name=f"Broad ({_alt_lbl}) Str SE", line=dict(color="#d97706", width=2.3)), row=4, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#ea580c", width=1.8)), row=3, col=1, secondary_y=True)
