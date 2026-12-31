@@ -582,7 +582,7 @@ def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode
             return stitched, note
     return off_s, None
 
-def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None, selected_rs_sets=None, p1_wt_mode=None, alt_px_series=None, alt_rs_broad_px=None, alt_rs_parent_px=None, rs_wt_mode=None):
+def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None, selected_rs_sets=None, p1_wt_mode=None, alt_px_series=None, alt_rs_broad_px=None, alt_rs_parent_px=None, rs_wt_mode=None, rs_target_px=None):
     full_rs_broad = full_rs_parent = rs_norm = rs_p_norm = pd.Series(dtype=float)
     sm_ps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
     rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
@@ -637,8 +637,11 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     all_ema_periods = [5, 13, 26, 50, 100, 200]
     full_emas = {ep: px_series.ewm(span=ep, adjust=False).mean() for ep in all_ema_periods}
 
-    m_broad, se_broad, full_rs_broad = calc_rs_metrics(px_series, broad_bench_px, m_trio, se_trio)
-    m_parent, se_parent, full_rs_parent = calc_rs_metrics(px_series, parent_bench_px, m_trio, se_trio)
+    _rs_tgt = rs_target_px if (not is_single_stock and rs_target_px is not None and len(rs_target_px) >= 5) else px_series
+    _b_clr = "#d97706" if (not is_single_stock and rs_wt_mode == "MCap-Weighted") else "#16a34a"
+    _p_clr = "#2563eb" if (not is_single_stock and rs_wt_mode == "MCap-Weighted") else "#be185d"
+    m_broad, se_broad, full_rs_broad = calc_rs_metrics(_rs_tgt, broad_bench_px, m_trio, se_trio)
+    m_parent, se_parent, full_rs_parent = calc_rs_metrics(_rs_tgt, parent_bench_px, m_trio, se_trio)
     px_series = px_series.iloc[-180:]
     ema_series_dict = {ep: full_emas[ep].reindex(px_series.index) for ep in all_ema_periods}
     vol_val = vol_val.reindex(px_series.index).fillna(0.0)
@@ -680,7 +683,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     rs_sets = selected_rs_sets if selected_rs_sets is not None else ["Broad RS", "Parent RS"]
     if any(x in rs_sets for x in ("Broad RS", "Parent RS")):
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=3, col=1)
-    for lbl, frs, clr, dsh, ok in [("Broad", full_rs_broad, "#16a34a", "solid", "Broad RS" in rs_sets and not raw_rs_broad.empty), ("Parent", full_rs_parent, "#be185d", "solid", "Parent RS" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name)]:
+    for lbl, frs, clr, dsh, ok in [("Broad", full_rs_broad, _b_clr, "solid", "Broad RS" in rs_sets and not raw_rs_broad.empty), ("Parent", full_rs_parent, _p_clr, "solid", "Parent RS" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name)]:
         if ok:
             ms_ = {mp: ((frs / frs.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
             for w_lbl, ps_, sm_p, wd in [("Tactical RS", [5, 13, 26], 5, 1.3), ("Structural RS", [50, 100, 200], 10, 2.1)]:
@@ -697,7 +700,7 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     def _se_smooth(frs):
         se = lambda n: ((frs / frs.shift(n)) - 1.0) * 100.0
         return (sum(se(n) for n in (5,13,21))/3.0).ewm(span=5,adjust=False).mean().reindex(px_series.index), (sum(se(n) for n in (34,55,89))/3.0).ewm(span=10,adjust=False).mean().reindex(px_series.index)
-    for on, frs, lbl, clr in [("Broad RS",full_rs_broad,"Broad","#16a34a"),("Parent RS",full_rs_parent,"Parent","#be185d")]:
+    for on, frs, lbl, clr in [("Broad RS",full_rs_broad,"Broad",_b_clr),("Parent RS",full_rs_parent,"Parent",_p_clr)]:
         if on in rs_sets and frs is not None and not frs.empty and (on=="Broad RS" or parent_bench_name!=broad_bench_name):
             tac, str_se = _se_smooth(frs)
             fig.add_trace(go.Scatter(x=tac.index,y=tac.values,name=f"{lbl} Tac SE",line=dict(color=clr,width=1.3)),row=4,col=1)
@@ -1317,7 +1320,9 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
     _rb_mc = resolve_benchmark_px(broad_bench_short_name, indices_map, scoped_meta, df_tf, idx_raw, tf, use_official_idx, "MCap")
     _use_rb = _rb_mc if _c_rs_wt == "MCap" else _rb_eq
     _alt_rb = _rb_mc if _c_rs_wt == "Equal" else _rb_eq
-    _use_rp = p_px if _c_rs_wt == synth_wt_mode else (_use_rb if p_nm == broad_bench_short_name else p_px)
+    _p_syms_all = indices_map[p_nm] if p_nm in indices_map else scoped_meta[scoped_meta.apply(lambda r: p_nm in (str(r.get("macro_sector","")), str(r.get("sector","")), str(r.get("industry","")), str(r.get("basic_industry",""))), axis=1)]["symbol"].tolist()
+    _use_rp = _use_rb if p_nm == broad_bench_short_name else (build_synthetic_index_series(df_tf[df_tf["symbol"].isin(_p_syms_all)], _c_rs_wt) if _p_syms_all else p_px)
+    _rs_tgt_px = _mc_px_c if _c_rs_wt == "MCap" else _eq_px_c
     render_four_pane_chart(
         df_tf=df_tf,
         symbols=final_chart_syms,
@@ -1355,6 +1360,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             )
         ),
         rs_wt_mode=rs_wt_choice,
+        rs_target_px=_rs_tgt_px,
     )
     if stitched_res[1]:
         st.caption(stitched_res[1])
