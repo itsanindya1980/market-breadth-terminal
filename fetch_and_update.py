@@ -497,7 +497,8 @@ def build_us_hierarchy_and_update(status_obj):
     if not existing_df.empty:
         existing_df["date"] = pd.to_datetime(existing_df["date"])
         latest_saved = existing_df["date"].max().strftime("%Y-%m-%d")
-        if latest_saved >= expected_dt:
+        _latest_cnt = int((existing_df["date"] == existing_df["date"].max()).sum())
+        if latest_saved >= expected_dt and _latest_cnt >= 5500:
             print(f"[US] Already up to date ({latest_saved}). Skipping.")
             status_obj["US"] = {
                 "is_latest": True,
