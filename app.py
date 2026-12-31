@@ -723,6 +723,20 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             _ase_str = ((_ase(34) + _ase(55) + _ase(89)) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
             fig.add_trace(go.Scatter(x=_ase_tac.index, y=_ase_tac.values, name=f"Broad ({_alt_lbl}) Tac SE", line=dict(color="#f59e0b", width=1.8)), row=4, col=1)
             fig.add_trace(go.Scatter(x=_ase_str.index, y=_ase_str.values, name=f"Broad ({_alt_lbl}) Str SE", line=dict(color="#d97706", width=2.3)), row=4, col=1)
+        if "Parent RS" in (selected_rs_sets or ["Broad RS", "Parent RS"]) and alt_rs_parent_px is not None:
+            _, _, _alt_fp = calc_rs_metrics(alt_px_series, alt_rs_parent_px, m_trio, se_trio)
+            if not _alt_fp.empty:
+                _alt_lbl = "MCap" if synth_wt_mode == "Equal" else "Eq"
+                _pms = {mp: ((_alt_fp / _alt_fp.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
+                _pw_tac = ((_pms[5] + _pms[13] + _pms[26]) / 3.0).ewm(span=5, adjust=False).mean().reindex(px_series.index)
+                _pw_str = ((_pms[50] + _pms[100] + _pms[200]) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
+                fig.add_trace(go.Scatter(x=_pw_tac.index, y=_pw_tac.values, name=f"Parent ({_alt_lbl}) Tac RS", line=dict(color="#a855f7", width=1.6)), row=3, col=1)
+                fig.add_trace(go.Scatter(x=_pw_str.index, y=_pw_str.values, name=f"Parent ({_alt_lbl}) Str RS", line=dict(color="#6366f1", width=2.1)), row=3, col=1)
+                _pse = lambda n: ((_alt_fp / _alt_fp.shift(n)) - 1.0) * 100.0
+                _pse_tac = ((_pse(5) + _pse(13) + _pse(21)) / 3.0).ewm(span=5, adjust=False).mean().reindex(px_series.index)
+                _pse_str = ((_pse(34) + _pse(55) + _pse(89)) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
+                fig.add_trace(go.Scatter(x=_pse_tac.index, y=_pse_tac.values, name=f"Parent ({_alt_lbl}) Tac SE", line=dict(color="#a855f7", width=1.6)), row=4, col=1)
+                fig.add_trace(go.Scatter(x=_pse_str.index, y=_pse_str.values, name=f"Parent ({_alt_lbl}) Str SE", line=dict(color="#6366f1", width=2.1)), row=4, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#ea580c", width=1.8)), row=3, col=1, secondary_y=True)
@@ -1328,6 +1342,7 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         p1_wt_mode=p1_wt_choice,
         alt_px_series=_p1_alt,
         alt_rs_broad_px=_alt_rb,
+        alt_rs_parent_px=(_alt_rb if p_nm == broad_bench_short_name else (build_synthetic_index_series(df_tf[df_tf["symbol"].isin(p_syms)], "MCap" if _c_rs_wt == "Equal" else "Equal") if p_syms else _alt_rb)),
         rs_wt_mode=rs_wt_choice,
     )
     if stitched_res[1]:
