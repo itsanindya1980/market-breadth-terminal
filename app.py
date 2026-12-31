@@ -582,7 +582,7 @@ def get_stitched_index_series(idx_raw, label_str, tf, df_tf, syms, synth_wt_mode
             return stitched, note
     return off_s, None
 
-def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None, selected_rs_sets=None):
+def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_bench_name, parent_bench_px, parent_bench_name, tf, vol_lookback, m_trio, se_trio, is_nse, show_bar_labels, selected_rasi_modes, official_px_override=None, synth_wt_mode="Equal", selected_emas=None, breadth_mode="MCap", selected_breadth_curves=None, selected_rs_sets=None, p1_wt_mode=None, alt_px_series=None, alt_rs_broad_px=None, alt_rs_parent_px=None, rs_wt_mode=None):
     full_rs_broad = full_rs_parent = rs_norm = rs_p_norm = pd.Series(dtype=float)
     sm_ps = [12, 24, 36, 60] if tf == "Monthly" else [20, 50, 100, 200]
     rs_lbl = f"RS{21 if tf == 'Weekly' else (13 if tf == 'Monthly' else 55)}>0%"
@@ -656,10 +656,20 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
     subtitles = [p1_lbl, f"Traded & Delivery Value ({vol_lookback}P Avg)", f"Dual RS Ratio & Mansfield EMAs ({m_trio[0]}/{m_trio[1]}/{m_trio[2]})", f"StockEdge RS % ({se_trio[0]}/{se_trio[1]}/{se_trio[2]}P)"] + ([] if is_single_stock else [f"Zero-Calibrated RASI ({active_rasi_labels})", f"Breadth % Above Thresholds (% {breadth_mode})"])
     fig = make_subplots(rows=rows_cnt, cols=1, shared_xaxes=True, vertical_spacing=0.055, row_heights=heights, subplot_titles=subtitles, specs=[[{"secondary_y": (i == 2)}] for i in range(rows_cnt)])
     ema_palette = {5: "#dc2626", 13: "#ca8a04", 26: "#16a34a", 50: "#2563eb", 100: "#9333ea", 200: "#be185d"}
-    fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name="Price/Index", line=dict(color="#000000", width=2.8)), row=1, col=1)
-    for ep in (selected_emas if selected_emas is not None else all_ema_periods):
-        if ep in ema_series_dict:
-            fig.add_trace(go.Scatter(x=px_series.index, y=ema_series_dict[ep], name=f"EMA {ep}", line=dict(color=ema_palette.get(ep, "#2563eb"), width=1.1)), row=1, col=1)
+    if p1_wt_mode == "Overlay Both (Base 100)" and not is_single_stock and alt_px_series is not None and len(alt_px_series) >= 5:
+        _s1 = (px_series / float(px_series.iloc[0])) * 100.0
+        _a_re = alt_px_series.reindex(px_series.index).ffill().bfill()
+        _s2 = (_a_re / float(_a_re.iloc[0])) * 100.0
+        _lbl1 = "Equal-Weighted (Base 100)" if synth_wt_mode == "Equal" else "MCap-Weighted (Base 100)"
+        _lbl2 = "MCap-Weighted (Base 100)" if synth_wt_mode == "Equal" else "Equal-Weighted (Base 100)"
+        fig.add_trace(go.Scatter(x=_s1.index, y=_s1.values, name=_lbl1, line=dict(color="#2563eb", width=2.6)), row=1, col=1)
+        fig.add_trace(go.Scatter(x=_s2.index, y=_s2.values, name=_lbl2, line=dict(color="#d97706", width=2.4, dash="dash")), row=1, col=1)
+    else:
+        _p1_nm = f"{synth_wt_mode}-Weighted" if (not is_single_stock and p1_wt_mode) else "Price/Index"
+        fig.add_trace(go.Scatter(x=px_series.index, y=px_series.values, name=_p1_nm, line=dict(color="#000000", width=2.8)), row=1, col=1)
+        for ep in (selected_emas if selected_emas is not None else all_ema_periods):
+            if ep in ema_series_dict:
+                fig.add_trace(go.Scatter(x=px_series.index, y=ema_series_dict[ep], name=f"EMA {ep}", line=dict(color=ema_palette.get(ep, "#2563eb"), width=1.1)), row=1, col=1)
     del_pct_arr = np.where(vol_val.values > 0, (del_val.values / vol_val.values) * 100.0, 0.0)
     bar_txt = [f"{v:.0f}%" if (show_bar_labels and is_nse and v > 0) else "" for v in del_pct_arr]
     fig.add_trace(go.Bar(x=px_series.index, y=vol_val.values, name="Traded Val (Cr)", marker=dict(color="rgba(71, 85, 105, 0.35)", line=dict(color="#475569", width=0.6)), text=bar_txt, textposition="outside", textfont=dict(size=9, color="#0f172a")), row=2, col=1)
@@ -699,6 +709,16 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
             if "Individual SE (13/21/55)" in rs_sets:
                 fig.add_trace(go.Scatter(x=sv.index, y=sv.values, name=f"SE-{sp}%", line=dict(color=sc, width=1.5)), row=4, col=1)
         fig.add_hline(y=0, line_dash="solid", line_color="#64748b", row=4, col=1)
+    if rs_wt_mode == "Overlay Both" and not is_single_stock and alt_px_series is not None and len(alt_px_series) >= 5 and alt_rs_broad_px is not None:
+        _, _, _alt_fb = calc_rs_metrics(alt_px_series, alt_rs_broad_px, m_trio, se_trio)
+        if not _alt_fb.empty:
+            _alt_lbl = "MCap" if synth_wt_mode == "Equal" else "Eq"
+            _ams = {mp: ((_alt_fb / _alt_fb.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
+            _aw_str = ((_ams[50] + _ams[100] + _ams[200]) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
+            fig.add_trace(go.Scatter(x=_aw_str.index, y=_aw_str.values, name=f"Broad ({_alt_lbl}) Str RS", line=dict(color="#d97706", width=2.0, dash="dash")), row=3, col=1)
+            _ase = lambda n: ((_alt_fb / _alt_fb.shift(n)) - 1.0) * 100.0
+            _ase_str = ((_ase(34) + _ase(55) + _ase(89)) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
+            fig.add_trace(go.Scatter(x=_ase_str.index, y=_ase_str.values, name=f"Broad ({_alt_lbl}) Str SE", line=dict(color="#d97706", width=2.0, dash="dash")), row=4, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#ea580c", width=1.8)), row=3, col=1, secondary_y=True)
@@ -1207,7 +1227,9 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
             all_stock_choices = ["None (Use Group Above)"] + sorted((scoped_meta["symbol"] if "scoped_meta" in locals() else active_df["symbol"]).tolist())
             picked_stock = st.selectbox("Or Search Any Individual Stock", all_stock_choices)
         with g3:
+            p1_wt_choice = st.radio("Pane 1 Index Weighting", ["Equal-Weighted", "MCap-Weighted", "Overlay Both (Base 100)"], index=0 if synth_wt_mode == "Equal" else 1, horizontal=True)
             selected_emas = st.multiselect("Pane 1 EMAs", [5, 13, 26, 50, 100, 200], default=[5, 13, 26, 50, 100, 200])
+            rs_wt_choice = st.radio("Panes 3 & 4 RS Weighting", ["Equal-Weighted", "MCap-Weighted", "Overlay Both"], index=0 if synth_wt_mode == "Equal" else 1, horizontal=True)
             rasi_opts_p3 = ["Equal", "MCap", "Volume", "Delivery"] if is_nse else ["Equal", "MCap", "Volume"]
             selected_rasi_modes = st.multiselect("Pane 3 RASI Curves", rasi_opts_p3, default=["Equal", "Delivery"] if is_nse else ["Equal", "Volume"])
             show_bar_labels = st.checkbox("Show Deliv % on Bars", value=True)
@@ -1265,14 +1287,26 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         final_chart_syms = chart_target_syms
 
     if 'p_px' not in locals(): p_px, p_nm = parent_px_for_chart, parent_name_for_chart
-    stitched_res = get_stitched_index_series(idx_raw, final_chart_name, tf, df_tf, final_chart_syms, synth_wt_mode) if (use_official_idx and final_chart_name in indices_map) else (None, None)
+    _c_p1_wt = "MCap" if p1_wt_choice == "MCap-Weighted" else "Equal"
+    _c_rs_wt = "MCap" if rs_wt_choice == "MCap-Weighted" else "Equal"
+    _sub_c = df_tf[df_tf["symbol"].isin(final_chart_syms)]
+    stitched_res = get_stitched_index_series(idx_raw, final_chart_name, tf, df_tf, final_chart_syms, "MCap") if (use_official_idx and final_chart_name in indices_map) else (None, None)
+    _eq_px_c = build_synthetic_index_series(_sub_c, "Equal") if len(final_chart_syms) > 1 else None
+    _mc_px_c = (stitched_res[0] if (stitched_res[0] is not None and len(stitched_res[0]) >= 5) else build_synthetic_index_series(_sub_c, "MCap")) if len(final_chart_syms) > 1 else None
+    _p1_ov = _mc_px_c if _c_p1_wt == "MCap" else None
+    _p1_alt = _mc_px_c if _c_p1_wt == "Equal" else _eq_px_c
+    _rb_eq = resolve_benchmark_px(broad_bench_short_name, indices_map, scoped_meta, df_tf, idx_raw, tf, use_official_idx, "Equal")
+    _rb_mc = resolve_benchmark_px(broad_bench_short_name, indices_map, scoped_meta, df_tf, idx_raw, tf, use_official_idx, "MCap")
+    _use_rb = _rb_mc if _c_rs_wt == "MCap" else _rb_eq
+    _alt_rb = _rb_mc if _c_rs_wt == "Equal" else _rb_eq
+    _use_rp = p_px if _c_rs_wt == synth_wt_mode else (_use_rb if p_nm == broad_bench_short_name else p_px)
     render_four_pane_chart(
         df_tf=df_tf,
         symbols=final_chart_syms,
         title_name=final_chart_name,
-        broad_bench_px=broad_bench_px,
+        broad_bench_px=_use_rb,
         broad_bench_name=broad_bench_short_name,
-        parent_bench_px=p_px,
+        parent_bench_px=_use_rp,
         parent_bench_name=p_nm,
         tf=tf,
         vol_lookback=vol_lookback,
@@ -1281,10 +1315,16 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         is_nse=is_nse,
         show_bar_labels=show_bar_labels,
         selected_rasi_modes=selected_rasi_modes,
-        official_px_override=(stitched_res[0] if (use_official_idx and final_chart_name in indices_map) else None),
-        synth_wt_mode=synth_wt_mode,
+        official_px_override=_p1_ov,
+        synth_wt_mode=_c_p1_wt,
         selected_emas=selected_emas,
-        breadth_mode=breadth_mode, selected_breadth_curves=sel_b_curves, selected_rs_sets=sel_rs_sets,
+        breadth_mode=breadth_mode,
+        selected_breadth_curves=sel_b_curves,
+        selected_rs_sets=sel_rs_sets,
+        p1_wt_mode=p1_wt_choice,
+        alt_px_series=_p1_alt,
+        alt_rs_broad_px=_alt_rb,
+        rs_wt_mode=rs_wt_choice,
     )
     if stitched_res[1]:
         st.caption(stitched_res[1])
