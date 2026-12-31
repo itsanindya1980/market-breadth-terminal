@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-30",
+  "updated_date": "2026-12-31",
   "indices": {
     "All US Listed (NYSE + NASDAQ + AMEX)": [
       "A",
@@ -3664,7 +3664,6 @@
       "LFVN",
       "LFWD",
       "LGCL",
-      "LGCY",
       "LGHL",
       "LGI",
       "LGIH",
@@ -13850,7 +13849,6 @@
       "LEGO",
       "LEGO-U",
       "LEGO-W",
-      "LGCY",
       "LGL",
       "LGPS",
       "LODE",
@@ -15358,7 +15356,6 @@
       "KLC",
       "KRUS",
       "LEE",
-      "LGCY",
       "LIME",
       "LIND",
       "LION",
@@ -17091,7 +17088,6 @@
       "NTAQ",
       "NTAQU",
       "NTB",
-      "NTH",
       "NTRS",
       "NTRSO",
       "NTST",
@@ -21506,7 +21502,7 @@
       "sector": "Finance",
       "industry": "Real Estate Investment Trusts",
       "basic_industry": "Real Estate Investment Trusts",
-      "shares": 20574083.97844194
+      "shares": 21250765.19131415
     },
     "ADAMM": {
       "macro_sector": "Finance",
@@ -21898,7 +21894,7 @@
       "sector": "Finance",
       "industry": "Real Estate Investment Trusts",
       "basic_industry": "Real Estate Investment Trusts",
-      "shares": 1297689459.5
+      "shares": 1317451227.9187818
     },
     "AGNCL": {
       "macro_sector": "Finance",
@@ -24677,7 +24673,7 @@
       "sector": "Technology Services",
       "industry": "Internet Software/Services",
       "basic_industry": "Internet Software/Services",
-      "shares": 340347481.6894485
+      "shares": 342924540.57678896
     },
     "BIDWR": {
       "macro_sector": "Unclassified",
@@ -28968,7 +28964,7 @@
       "sector": "Technology Services",
       "industry": "Information Technology Services",
       "basic_industry": "Information Technology Services",
-      "shares": 103184774.21625079
+      "shares": 104452280.0241791
     },
     "DOYU": {
       "macro_sector": "Commercial Services",
@@ -29612,7 +29608,7 @@
       "sector": "Energy Minerals",
       "industry": "Oil & Gas Production",
       "basic_industry": "Oil & Gas Production",
-      "shares": 77768699.86486486
+      "shares": 77926659.30941097
     },
     "ELMT": {
       "macro_sector": "Producer Manufacturing",
@@ -36689,7 +36685,7 @@
       "sector": "Finance",
       "industry": "Financial Conglomerates",
       "basic_industry": "Financial Conglomerates",
-      "shares": 22739472.86729858
+      "shares": 23693969.25925926
     },
     "LIF": {
       "macro_sector": "Technology Services",
@@ -37816,7 +37812,7 @@
       "sector": "Consumer Non-Durables",
       "industry": "Food: Specialty/Candy",
       "basic_industry": "Food: Specialty/Candy",
-      "shares": 1290485887.8106697
+      "shares": 1301197023.671189
     },
     "MDRR": {
       "macro_sector": "Finance",
@@ -38530,7 +38526,7 @@
       "sector": "Electronic Technology",
       "industry": "Semiconductors",
       "basic_industry": "Semiconductors",
-      "shares": 49464501.02917538
+      "shares": 49534964.285103776
     },
     "MQ": {
       "macro_sector": "Commercial Services",
@@ -46531,14 +46527,14 @@
       "sector": "Finance",
       "industry": "Financial Conglomerates",
       "basic_industry": "Financial Conglomerates",
-      "shares": 266541744.32012904
+      "shares": 266918405.71313214
     },
     "STRD": {
       "macro_sector": "Finance",
       "sector": "Finance",
       "industry": "Financial Conglomerates",
       "basic_industry": "Financial Conglomerates",
-      "shares": 403719182.5038168
+      "shares": 404212877.6215225
     },
     "STRF": {
       "macro_sector": "Finance",
@@ -49933,7 +49929,7 @@
       "sector": "Finance",
       "industry": "Regional Banks",
       "basic_industry": "Regional Banks",
-      "shares": 348465012.0662461
+      "shares": 355361919.9278103
     },
     "WTG": {
       "macro_sector": "Finance",
@@ -60834,13 +60830,6 @@
       "basic_industry": "Real Estate Investment Trusts",
       "shares": 5304294.224924012
     },
-    "LGCY": {
-      "macro_sector": "Consumer Services",
-      "sector": "Consumer Services",
-      "industry": "Other Consumer Services",
-      "basic_industry": "Other Consumer Services",
-      "shares": 12943529.773462784
-    },
     "LGI": {
       "macro_sector": "Miscellaneous",
       "sector": "Miscellaneous",
@@ -63075,10 +63064,10 @@
       "shares": 39670985.48638132
     },
     "NTH": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 56929797.12460064
     },
     "NTH-W": {

@@ -12,7 +12,7 @@
     "is_latest": true,
     "latest_data_date": "2026-12-30",
     "expected_date": "2026-12-30",
-    "message": "US market data is up to date (2026-12-30).",
-    "checked_at_utc": "2026-12-31 03:15 UTC"
+    "message": "US Official Market Data (NYSE/NASDAQ/AMEX Price & Volume) updated for 2026-12-30. Next scheduled check: Next trading day at 5:00 PM EST.",
+    "checked_at_utc": "2026-12-31 03:30 UTC"
   }
 }
