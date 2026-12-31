@@ -730,13 +730,13 @@ def render_four_pane_chart(df_tf, symbols, title_name, broad_bench_px, broad_ben
                 _pms = {mp: ((_alt_fp / _alt_fp.ewm(span=mp, adjust=False).mean()) - 1.0) * 100.0 for mp in (5, 13, 26, 50, 100, 200)}
                 _pw_tac = ((_pms[5] + _pms[13] + _pms[26]) / 3.0).ewm(span=5, adjust=False).mean().reindex(px_series.index)
                 _pw_str = ((_pms[50] + _pms[100] + _pms[200]) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
-                fig.add_trace(go.Scatter(x=_pw_tac.index, y=_pw_tac.values, name=f"Parent ({_alt_lbl}) Tac RS", line=dict(color="#a855f7", width=1.6)), row=3, col=1)
-                fig.add_trace(go.Scatter(x=_pw_str.index, y=_pw_str.values, name=f"Parent ({_alt_lbl}) Str RS", line=dict(color="#6366f1", width=2.1)), row=3, col=1)
+                fig.add_trace(go.Scatter(x=_pw_tac.index, y=_pw_tac.values, name=f"Parent ({_alt_lbl}) Tac RS", line=dict(color="#2563eb", width=1.6)), row=3, col=1)
+                fig.add_trace(go.Scatter(x=_pw_str.index, y=_pw_str.values, name=f"Parent ({_alt_lbl}) Str RS", line=dict(color="#2563eb", width=2.3)), row=3, col=1)
                 _pse = lambda n: ((_alt_fp / _alt_fp.shift(n)) - 1.0) * 100.0
                 _pse_tac = ((_pse(5) + _pse(13) + _pse(21)) / 3.0).ewm(span=5, adjust=False).mean().reindex(px_series.index)
                 _pse_str = ((_pse(34) + _pse(55) + _pse(89)) / 3.0).ewm(span=10, adjust=False).mean().reindex(px_series.index)
-                fig.add_trace(go.Scatter(x=_pse_tac.index, y=_pse_tac.values, name=f"Parent ({_alt_lbl}) Tac SE", line=dict(color="#a855f7", width=1.6)), row=4, col=1)
-                fig.add_trace(go.Scatter(x=_pse_str.index, y=_pse_str.values, name=f"Parent ({_alt_lbl}) Str SE", line=dict(color="#6366f1", width=2.1)), row=4, col=1)
+                fig.add_trace(go.Scatter(x=_pse_tac.index, y=_pse_tac.values, name=f"Parent ({_alt_lbl}) Tac SE", line=dict(color="#2563eb", width=1.6)), row=4, col=1)
+                fig.add_trace(go.Scatter(x=_pse_str.index, y=_pse_str.values, name=f"Parent ({_alt_lbl}) Str SE", line=dict(color="#2563eb", width=2.3)), row=4, col=1)
     if "Raw Ratio & EMAs" in rs_sets and not raw_rs_parent.empty and parent_bench_name != broad_bench_name:
         rs_p_norm = (raw_rs_parent / raw_rs_parent.iloc[0]) * 100.0
         fig.add_trace(go.Scatter(x=rs_p_norm.index, y=rs_p_norm.values, name=f"RS vs {parent_bench_name}", line=dict(color="#ea580c", width=1.8)), row=3, col=1, secondary_y=True)
