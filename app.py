@@ -1342,7 +1342,18 @@ def render_chart_selector_section(df_tf, rows_data, chart_target_name, chart_tar
         p1_wt_mode=p1_wt_choice,
         alt_px_series=_p1_alt,
         alt_rs_broad_px=_alt_rb,
-        alt_rs_parent_px=(_alt_rb if p_nm == broad_bench_short_name else resolve_benchmark_px(p_nm, indices_map, scoped_meta, df_tf, idx_raw, tf, use_official_idx, "MCap" if _c_rs_wt == "Equal" else "Equal")),
+        alt_rs_parent_px=(
+            _alt_rb if p_nm == broad_bench_short_name else (
+                build_synthetic_index_series(
+                    df_tf[df_tf["symbol"].isin(
+                        indices_map[p_nm] if p_nm in indices_map else (
+                            scoped_meta[scoped_meta.apply(lambda r: p_nm in (str(r.get("macro_sector","")), str(r.get("sector","")), str(r.get("industry","")), str(r.get("basic_industry",""))), axis=1)]["symbol"].tolist()
+                        )
+                    )],
+                    "MCap" if _c_rs_wt == "Equal" else "Equal"
+                )
+            )
+        ),
         rs_wt_mode=rs_wt_choice,
     )
     if stitched_res[1]:
