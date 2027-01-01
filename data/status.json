@@ -6,13 +6,13 @@
     "latest_delivery_date": "2027-01-01",
     "expected_date": "2027-01-01",
     "message": "NSE price & delivery data up to date (2027-01-01).",
-    "checked_at_utc": "2027-01-01 22:00 UTC"
+    "checked_at_utc": "2027-01-01 22:23 UTC"
   },
   "US": {
     "is_latest": false,
     "latest_data_date": "2026-12-31",
     "expected_date": "2027-01-01",
     "message": "US Market Holiday or exchange data not published yet for 2027-01-01. Showing verified data up to 2026-12-31. Next automatic check: Today at 6:00 PM EST.",
-    "checked_at_utc": "2027-01-01 22:12 UTC"
+    "checked_at_utc": "2027-01-01 22:33 UTC"
   }
 }
