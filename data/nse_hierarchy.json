@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-31",
+  "updated_date": "2027-01-01",
   "indices": {
     "Nifty 50": [
       "ADANIENT",
@@ -5374,9 +5374,9 @@
       "GLOBUSSPR",
       "GODAVARIB",
       "GAEL",
-      "INDIAGLYCO",
       "KRBL",
       "PICCADIL",
+      "RADICO",
       "RENUKA",
       "TRIVENI"
     ],
@@ -29531,7 +29531,7 @@
       "sector": "Other",
       "industry": "Other",
       "basic_industry": "Other",
-      "shares": 0.0
+      "shares": 1.0
     },
     "TMB": {
       "macro_sector": "Financial Services",
@@ -30553,7 +30553,7 @@
       "sector": "Consumer Services",
       "industry": "Leisure Services",
       "basic_industry": "Hotels & Resorts",
-      "shares": 76781956.0
+      "shares": 1.0
     },
     "VIDHIING": {
       "macro_sector": "Commodities",
