@@ -227,28 +227,28 @@ def _tag_regimes(d, vol_lookback=5, is_nse=True):
     return d
 @st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
 
-def compute_group_t1_shifts(_dft, _sm, _adf, _vm, _gc, _imap, _iraw, _uoi, _swt, _rw, _bb_lbl, _p_nm, _p_syms, _ap, tf, vol_lookback, m_trio, se_trio, is_nse, cur_df):
+def compute_group_t1_shifts(_dft, _sm, _adf, vm, gc, _imap, _iraw, _uoi, _swt, rw, bb_lbl, p_nm, _p_syms, _ap, tf, vol_lookback, m_trio, se_trio, is_nse, cur_df):
     dates = sorted(_dft["date"].unique())
     if len(dates) < 5 or cur_df.empty:
         return pd.DataFrame()
     _dft_prev = _dft[_dft["date"] <= dates[-2]]
     _iraw_prev = _iraw[_iraw["date"] <= dates[-2]] if (_iraw is not None and not _iraw.empty and "date" in _iraw.columns) else _iraw
-    _be_p = resolve_benchmark_px(_bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "Equal")
-    _bm_p = resolve_benchmark_px(_bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "MCap")
+    _be_p = resolve_benchmark_px(bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "Equal")
+    _bm_p = resolve_benchmark_px(bb_lbl, _imap, _sm, _dft_prev, _iraw_prev, tf, _uoi, "MCap")
     _pe_p, _pm_p, _ps_e, _ps_m = _be_p, _bm_p, None, None
-    if _ap and isinstance(_p_nm, str) and _p_nm and _p_nm != _bb_lbl and isinstance(_p_syms, (list, tuple, set)) and len(_p_syms) > 0:
+    if _ap and isinstance(p_nm, str) and p_nm and p_nm != bb_lbl and isinstance(_p_syms, (list, tuple, set)) and len(_p_syms) > 0:
         _sub_p = _dft_prev[_dft_prev["symbol"].isin(_p_syms)]
         if not _sub_p.empty:
             _pe_p = build_synthetic_index_series(_sub_p, "Equal")
             _pm_p = build_synthetic_index_series(_sub_p, "MCap")
-            _ps_e = evaluate_group_snapshot(_dft_prev, _p_syms, _be_p, _be_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal", None)
-            _ps_m = evaluate_group_snapshot(_dft_prev, _p_syms, _bm_p, _bm_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap", None)
+            _ps_e = evaluate_group_snapshot(_dft_prev, _p_syms, _be_p, _be_p, tf, vol_lookback, m_trio, se_trio, rw, is_nse, "Equal", None)
+            _ps_m = evaluate_group_snapshot(_dft_prev, _p_syms, _bm_p, _bm_p, tf, vol_lookback, m_trio, se_trio, rw, is_nse, "MCap", None)
     _prev_rows = []
-    if _vm == "All Indices Overview":
+    if vm == "All Indices Overview":
         for nm, syms in sorted(_imap.items()):
             ov = get_stitched_index_series(_iraw_prev, nm, tf, _dft_prev, syms, "MCap")[0] if _uoi else None
-            se = evaluate_group_snapshot(_dft_prev, syms, _be_p, _be_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal", None)
-            sm2 = evaluate_group_snapshot(_dft_prev, syms, _bm_p, _bm_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap", ov)
+            se = evaluate_group_snapshot(_dft_prev, syms, _be_p, _be_p, tf, vol_lookback, m_trio, se_trio, rw, is_nse, "Equal", None)
+            sm2 = evaluate_group_snapshot(_dft_prev, syms, _bm_p, _bm_p, tf, vol_lookback, m_trio, se_trio, rw, is_nse, "MCap", ov)
             if isinstance(se, dict) and isinstance(sm2, dict):
                 rb = {"Name": nm, **se}
                 for px, mp in [("Eq", se), ("MCap", sm2)]:
@@ -256,8 +256,8 @@ def compute_group_t1_shifts(_dft, _sm, _adf, _vm, _gc, _imap, _iraw, _uoi, _swt,
                         rb[f"{px} {k}"] = mp.get(k, 0.0)
                 _prev_rows.append(rb)
     else:
-        _tcol = "basic_industry" if _vm == "All Basic Industries" else _gc
-        _src_df = _sm if _vm == "All Basic Industries" else _adf
+        _tcol = "basic_industry" if vm == "All Basic Industries" else gc
+        _src_df = _sm if vm == "All Basic Industries" else _adf
         if _tcol not in _src_df.columns:
             return pd.DataFrame()
         for gn, grp in _src_df.groupby(_tcol):
@@ -266,8 +266,8 @@ def compute_group_t1_shifts(_dft, _sm, _adf, _vm, _gc, _imap, _iraw, _uoi, _swt,
             syms = grp["symbol"].dropna().unique().tolist()
             if len(syms) < 2:
                 continue
-            se = evaluate_group_snapshot(_dft_prev, syms, _be_p, _pe_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal", None)
-            sm2 = evaluate_group_snapshot(_dft_prev, syms, _bm_p, _pm_p, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap", None)
+            se = evaluate_group_snapshot(_dft_prev, syms, _be_p, _pe_p, tf, vol_lookback, m_trio, se_trio, rw, is_nse, "Equal", None)
+            sm2 = evaluate_group_snapshot(_dft_prev, syms, _bm_p, _pm_p, tf, vol_lookback, m_trio, se_trio, rw, is_nse, "MCap", None)
             if isinstance(se, dict) and isinstance(sm2, dict):
                 rb = {"Name": str(gn), **se}
                 for px, mp in [("Eq", se), ("MCap", sm2)]:
@@ -992,16 +992,16 @@ def render_heatmap_tabs(rows_data, vol_lookback, m_trio, se_trio, is_nse, tf, al
                     _pm = get_stitched_index_series(_iraw, _sel_g, tf, _dft, _gsyms, "MCap")[0] if (_vm=="All Indices Overview" and _uoi) else build_synthetic_index_series(_dft[_dft["symbol"].isin(_gsyms)], "MCap")
                     _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                     @st.cache_data(ttl=1800, max_entries=4, show_spinner=False)
-                    def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _pe_in, _pm_in, _gsyms_t, _sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
+                    def _cached_stock_scan(_dft, _mdf, _sm, _be, _bm, _pe, _pm, _pe_in, _pm_in, gsyms_t, sel_g, tf, vol_lookback, m_trio, se_trio, _rw, is_nse):
                         _nmap = dict(zip(_mdf["symbol"], _mdf["name"])) if "name" in _mdf.columns else {}
                         _srows = []
                         _psn_e, _psn_m = _pe_in, _pm_in
                         _bi_map = dict(zip(_mdf["symbol"], _mdf["basic_industry"])) if "basic_industry" in _mdf.columns else {}
                         _bi_cache = {}
-                        if _sel_g not in ("🌐 All Scoped Stocks", "All NSE Listed (EQ)") and len(_gsyms_t) <= 600:
-                            _psn_e = evaluate_group_snapshot(_dft, _gsyms_t, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
-                            _psn_m = evaluate_group_snapshot(_dft, _gsyms_t, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
-                        for _sy in sorted(_gsyms_t):
+                        if sel_g not in ("🌐 All Scoped Stocks", "All NSE Listed (EQ)") and len(gsyms_t) <= 600:
+                            _psn_e = evaluate_group_snapshot(_dft, gsyms_t, _be, _be, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "Equal")
+                            _psn_m = evaluate_group_snapshot(_dft, gsyms_t, _bm, _bm, tf, vol_lookback, m_trio, se_trio, _rw, is_nse, "MCap")
+                        for _sy in sorted(gsyms_t):
                             if _sy in _bi_map:
                                 _sbi = _bi_map[_sy]
                                 if _sbi not in _bi_cache:
