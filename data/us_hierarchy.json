@@ -1,5 +1,5 @@
 {
-  "updated_date": "2027-01-01",
+  "updated_date": "2027-01-02",
   "indices": {
     "All US Listed (NYSE + NASDAQ + AMEX)": [
       "A",
@@ -16598,7 +16598,6 @@
       "FERA",
       "FFBC",
       "FFIN",
-      "FFM",
       "FG",
       "FGBI",
       "FGBIP",
@@ -16918,7 +16917,6 @@
       "LANDO",
       "LANDP",
       "LARK",
-      "LARSU",
       "LATA",
       "LATAU",
       "LAZ",
@@ -30777,10 +30775,10 @@
       "shares": 56936088.41254182
     },
     "FFM": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 7499999.929577465
     },
     "FFR": {
@@ -36286,10 +36284,10 @@
       "shares": 6409009.796806967
     },
     "LARSU": {
-      "macro_sector": "Finance",
-      "sector": "Finance",
-      "industry": "Financial Conglomerates",
-      "basic_industry": "Financial Conglomerates",
+      "macro_sector": "Unclassified",
+      "sector": "Unclassified",
+      "industry": "Unclassified",
+      "basic_industry": "Unclassified",
       "shares": 15597499.999999998
     },
     "LASE": {
