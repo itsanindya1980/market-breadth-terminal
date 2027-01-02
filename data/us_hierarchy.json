@@ -16598,6 +16598,7 @@
       "FERA",
       "FFBC",
       "FFIN",
+      "FFM",
       "FG",
       "FGBI",
       "FGBIP",
@@ -16917,6 +16918,7 @@
       "LANDO",
       "LANDP",
       "LARK",
+      "LARSU",
       "LATA",
       "LATAU",
       "LAZ",
@@ -30775,10 +30777,10 @@
       "shares": 56936088.41254182
     },
     "FFM": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
+      "macro_sector": "Finance",
+      "sector": "Finance",
+      "industry": "Financial Conglomerates",
+      "basic_industry": "Financial Conglomerates",
       "shares": 7499999.929577465
     },
     "FFR": {
@@ -36284,10 +36286,10 @@
       "shares": 6409009.796806967
     },
     "LARSU": {
-      "macro_sector": "Unclassified",
-      "sector": "Unclassified",
-      "industry": "Unclassified",
-      "basic_industry": "Unclassified",
+      "macro_sector": "Finance",
+      "sector": "Finance",
+      "industry": "Financial Conglomerates",
+      "basic_industry": "Financial Conglomerates",
       "shares": 15597499.999999998
     },
     "LASE": {
